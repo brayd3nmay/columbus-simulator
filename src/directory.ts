@@ -72,6 +72,8 @@ export function isBuckeyeDonuts(v:Venue) {
 export function shopEntrance(v:Venue):Venue['front'] {
   if(!v.front)return v.front
   const offset=isBuckeyeDonuts(v)?1.5:
+    v.building==='a3121854264'&&v.name==='Waffle House'?-2.73:
+    v.building==='a3121854264'&&v.name==='Blaze Pizza'?.95:
     v.building==='a783199046'&&v.name==="Moy's Chinese Restaurant"?-1.8:
     v.building==='a3121807168'&&v.name==='Millions of Milk Tea'?2.16:0
   if(!offset)return v.front

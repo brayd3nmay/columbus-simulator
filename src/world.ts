@@ -8,6 +8,7 @@ import { createHighStreet } from './landmarks/highStreet'
 import { createWexner } from './landmarks/wexner'
 import { createRooftops } from './rooftops'
 import { storefronts } from './stores'
+import { alignEntrances } from './entrances'
 import { createRPAC } from './landmarks/rpac'
 import { createPlaza, addOvalTrees } from './landmarks/plaza'
 import { createArenaDistrict } from './landmarks/arena'
@@ -68,8 +69,7 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   const woods=foliage(city.trees,leaves,uniforms)
   const roofs=createRooftops(city.buildings,modeled,uniforms)
   scene.add(roofs.group)
-  for(const v of city.venues??[])if(v.building&&modeled.has(v.building))v.front=undefined
-  const shops=storefronts(city,uniforms,modeled)
+  const shops=storefronts(city,uniforms,alignEntrances(city,modeled))
   scene.add(shops.group)
   const blocks=buildings(city.buildings,uniforms)
   scene.add(land.group,woods.group,blocks)
