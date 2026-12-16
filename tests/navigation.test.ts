@@ -112,6 +112,24 @@ test('every generated shop approach stops at its own front door at running speed
   }
 })
 
+test('walking arrivals stay on the sidewalk when traffic crosses the approach',()=>{
+  const data={...empty,venues:[{name:'Test café',x:0,z:0,front:[0,0,0,1,7] as [number,number,number,number,number],accent:'',kind:'Cafe' as const}]}
+  let occupied=true
+  const c=new Controller(data,undefined,(_x,z)=>occupied&&z>3&&z<5)
+  const shop=c.directory.venues[0]
+  c.go(shop,true)
+  c.change('Walk',true)
+  assert.ok(c.camera.position.z<=3&&c.camera.position.z>1.64)
+  assert.equal(c.entrance,shop)
+  occupied=false
+  c.go(shop,true)
+  c.change('Walk')
+  occupied=true
+  while(c.moving)c.update(.05)
+  assert.ok(c.camera.position.z<=3&&c.camera.position.z>1.64)
+  assert.equal(c.entrance,shop)
+})
+
 test('search accepts punctuation variants, Greek nicknames, and venue categories',()=>{
   const c=new Controller(city)
   const search=searchIndex(c.directory)

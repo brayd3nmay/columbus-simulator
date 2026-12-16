@@ -223,6 +223,23 @@ export class Controller {
     this.distance=260
     this.travel(this.pose(),reset)
   }
+  private sidewalk(x:number,z:number){
+    const front=this.place?.business&&shopEntrance(this.place.business)
+    if(front&&this.vehicle){
+      const [a,b,nx,nz]=front
+      const end=(x-a)*nx+(z-b)*nz
+      // Land on the door side of a passing vehicle. A radial search from
+      // the lane can displace the player in front of a neighbouring shop.
+      if(end>1.6&&end<7&&Math.abs((x-a)*nz-(z-b)*nx)<.12){
+        for(let d=1.68;d<end+.08;d+=.08){
+          if(!this.vehicle(a+nx*d,b+nz*d))continue
+          const t=Math.max(1.65,d-.2)
+          return this.nav.landing(a+nx*t,b+nz*t,this.vehicle)
+        }
+      }
+    }
+    return this.nav.landing(x,z,this.vehicle)
+  }
   change(mode:Mode,instant=false){
     if(this.inside||this.busy)return
     if(mode===this.mode){
@@ -239,7 +256,7 @@ export class Controller {
         x=a;z=b
         this.yaw=Math.atan2(a-c,b-d)
       }
-      const land=this.nav.landing(x,z,this.vehicle)
+      const land=this.sidewalk(x,z)
       eye.set(land.x,1.68+elevation(land.x,land.z),land.z)
       this.pitch=this.place?.name==='Mirror Lake'?-.12:this.place?.room ? .18 : .045
       if(this.place?.category==='Greek'){
@@ -471,8 +488,8 @@ export class Controller {
       if(t>=1){
         this.flight=undefined
         // A vehicle may have reached the landing site during the flyover.
-        if(this.mode==='Walk'&&this.vehicle?.(eye.x,eye.z)){
-          const land=this.nav.landing(eye.x,eye.z,this.vehicle)
+        if(this.mode==='Walk'&&this.vehicle){
+          const land=this.sidewalk(eye.x,eye.z)
           eye.set(land.x,1.68+elevation(land.x,land.z),land.z)
         }
       }
