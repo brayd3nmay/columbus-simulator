@@ -3,7 +3,7 @@ import { random } from '../../data'
 
 type Pen = CanvasRenderingContext2D
 export type UV = [number,number,number,number]
-const W=1536,H=1024
+const W=1536,H=1152
 function region(x:number,y:number,w=256,h=192):UV{
   return [(x+2)/W,1-(y+h-2)/H,(x+w-2)/W,1-(y+2)/H]
 }
@@ -16,6 +16,8 @@ export const curtain=region(0,448), door=region(256,448), glassBlock=region(512,
 export const greenhouse=region(768,448), clear=region(1024,448), fins=region(1280,448)
 export const fan=region(1248,672,216,216), ivy=region(1220,904,300,112)
 export const blank:UV=[1224/W,1-663/H,1224/W,1-663/H]
+export const solar=region(1220,1027,298,121)
+export const ruby:UV=[1462/W,1-661/H,1462/W,1-661/H]
 const light:UV=[1507/W,1-661/H,1507/W,1-661/H]
 
 function canvas(bg:string) {
@@ -42,6 +44,13 @@ export function finishes(){
   const rng=random(1902)
   const {p,map}=canvas('#fff'),{p:e,map:emissiveMap}=canvas('#000')
   fill(e,'#ffecce',1492,648,31,34)
+  fill(e,'#ff1007',1448,648,29,23)
+  fill(p,'#bb160d',1448,648,29,23)
+  fill(p,'#6e8292',1220,1027,298,121)
+  for(let j=0;j<8;j++)for(let i=0;i<17;i++){
+    fill(p,(j+i)%5?'#223854':'#304867',1220+i*17.53,1027+j*15.125,16.3,14)
+  }
+  for(let i=0;i<4;i++)fill(p,'#adc1c8',1220+i*74,1027,2,121)
   fill(p,'#ac8980',0,0,512,256)
   for(let i=0;i<48;i++){
     const y=i*256/48
