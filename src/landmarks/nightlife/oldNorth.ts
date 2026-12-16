@@ -213,28 +213,70 @@ export function kerouac(s:Shop){
   s.box(l+.23,-1.08,.498,.561,.335,0x957451)
 }
 
+// September street photographs at 2590 N High show six octagonal
+// display windows and two smaller upper sashes on either side of the blade.
 export function spacebar(s:Shop){
-  const {l,r,p,h}=s
-  s.wall(0x3b383c)
-  for(let x=l+.11;x<r;x+=.338)s.face(x,x+.017,.039,3.073,.058,0x292830)
-  s.entry(1.256,dark,p.pane,true)
-  for(const x of [-6.486,-3.271,2.684,5.322]){
-    s.bay(x-.514,x+.514,.966,2.609,p.bar,1)
-    s.face(x-.471,x+.471,1.044,2.463,.124,0x241d25)
+  const {l,r,p,h,mid}=s
+  s.wall(p.brick)
+  s.box(l,r,.586,3.134,.096,0x868488)
+  for(const [a,b] of [[l,-6.956],[-5.72,-.971],[.971,4.466],[5.693,r]])s.box(a,b,.542,.648,.196,0xa5a09a)
+  s.canopy(l+.016,r-.018,3.187,1.483)
+  const numbers=s.mark('2 5 9 0',cream)
+  s.face(-.502,.502,2.881,3.159,1.495,numbers,.922)
+  // The central steel doors lead into the listening room. The secondary
+  // bays show fixed steel-frame glass with a matching inset lower panel.
+  s.entry(1.774,dark,p.bar)
+  for(const x of [-6.338,5.081]){
+    s.box(x-.603,x+.603,0,2.547,.197,dark)
+    s.face(x-.497,x+.497,.826,2.419,.212,p.pane,-.213)
+    s.box(x-.502,x+.502,.189,.697,.207,0x343339)
+    s.box(x-.465,x+.47,.994,1.036,.246,steel,.192)
   }
-  s.awning(l+.1,r-.11,3.789,2.942,1.21,dark,.219)
-  const marquee=s.art(248,237,(c,w,h)=>{
-    fill(c,w,h,black)
-    c.fillStyle='#dfd5ad';c.beginPath();c.arc(w/2,58,39,0,2*Math.PI);c.fill()
-    print(c,'SPACEBAR',w/2,56,196,25,cream,'italic 900 100px Arial',black)
-    c.fillStyle='#eee7d1';c.fillRect(6,113,w-12,h-119)
-    for(const [i,txt] of ['2590 N HIGH','LIVE MUSIC','COLUMBUS OH'].entries()){
-      print(c,txt,124,135+37*i,153,22,black,'bold 100px monospace')
-      c.fillStyle='#4d4643';c.fillRect(6,117+37*i,w-12,1)
+  const posters=s.art(203,109,(c,w,h)=>{
+    for(const [i,word] of ['LIVE','VINYL','SHOWS'].entries()){
+      const x=i*68
+      c.fillStyle=['#ecc49a','#a34443','#3c384f'][i]
+      c.fillRect(x,0,w/3,h)
+      const ink=i?cream:black
+      print(c,word,x+33,16,55,17,ink,book)
+      c.fillStyle=ink;c.beginPath();c.arc(x+33,55,21,0,Math.PI*2);c.fill()
+      c.fillStyle=['#d85233','#462324','#ce5221'][i]
+      c.beginPath();c.arc(x+33,55,7,0,Math.PI*2);c.fill()
+      print(c,'SPACEBAR',x+33,88,49,8,ink)
+      print(c,'2590 N HIGH',x+33,99,37,5,ink)
     }
   })
-  s.sign(-4.663,3.54,5.293,2.891,marquee,1.218,.994)
-  s.face(-2.137,2.137,3.858,h-.125,.156,s.mark('SPACEBAR',cream,'bold italic 100px Arial'),1.123)
-  s.neon('LIVE',2.693,1.84,.83)
-  s.box(l,r,h-.13,h,.19,steel)
+  for(const [i,x] of [-8.056,-4.568,-2.208,1.798,3.377,6.489].entries()){
+    const y=1.698
+    const point=(k:number,r:number):[number,number,number]=>[
+      x+Math.cos((k+.5)*Math.PI/4)*r,y+Math.sin((k+.5)*Math.PI/4)*r,.169]
+    for(let k=0;k<8;k++){
+      s.quad(point(k,.744),point(k+1,.744),point(k+1,.607),point(k,.607),0x363339)
+      s.quad(point(k,.607),point(k+1,.607),[x,y,.163],[x,y,.163],0x15161c,-.173)
+    }
+    const w=posters.w/3
+    s.face(x-.214,x+.214,y-.371,y+.291,.195,{...posters,x:posters.x+i%3*w,w:w-1},.411)
+  }
+  for(let i=0;i<6;i++){
+    const x=l+s.w*(i+.5)/6,small=i===1||i===4
+    const w=small?.431:.66,b=small?4.698:4.112
+    s.bay(x-w,x+w,b,h-.615,p.pane,1,dark,-.134)
+    s.box(x-w,x+w,(b+h-.615)/2-.031,(b+h-.615)/2+.04,.156,dark)
+    s.box(x-w-.173,x+w+.173,b-.159,b+.006,.206,ivory)
+  }
+  const marquee=s.art(218,206,(c,w,h)=>{
+    fill(c,w,h,black)
+    c.fillStyle='#dfd5ad';c.beginPath();c.arc(w/2,49,34,0,2*Math.PI);c.fill()
+    print(c,'SPACEBAR',w/2,51,174,24,cream,'italic 900 100px Arial',black)
+    c.fillStyle='#eee7d1';c.fillRect(6,94,w-12,h-99)
+    for(const [i,txt] of ['2590 N HIGH','LIVE MUSIC','COLUMBUS OH'].entries()){
+      print(c,txt,w/2,114+33*i,137,19,black,'bold 100px monospace')
+      c.fillStyle='#4d4643';c.fillRect(6,98+33*i,w-12,1)
+    }
+  })
+  s.sign(mid,3.449,4.98,2.181,marquee,1.062,.573)
+  s.box(mid-.088,mid+.088,3.436,5.012,2.209,0xb87a82,2.15,.472)
+  s.quad([l,h-.104,.067],[r,h-.104,.067],[mid,h+.232,.067],[mid,h+.232,.067],0x703a2a)
+  for(const edge of [l,r])s.quad([edge,h-.119,.183],[mid,h+.206,.183],
+    [mid,h+.321,.183],[edge,h-.012,.183],steel)
 }

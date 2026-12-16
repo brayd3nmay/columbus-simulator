@@ -1,49 +1,154 @@
+import { shopEntrance } from '../../directory'
 import { print } from '../campusShops/glass'
 import { type Shop, dark, steel, cream, scarlet, bold, book, script, ivory, fill, black } from './shop'
 
-// The single-story common parapet immediately beside Newport Music Hall.
+// Distinguish the open griddle and counter stools at #1712 from the
+// next-door pastry case at #1710 and the hearth further down the block.
+function kitchen(s:Shop,diner:boolean){
+  return s.p.art(512,145,(c,w,h)=>{
+    const grad=c.createLinearGradient(0,0,0,h)
+    grad.addColorStop(0,diner?'#6b584a':'#201d25')
+    grad.addColorStop(.367,diner?'#ffefbe':'#80543d')
+    grad.addColorStop(1,'#271918')
+    c.fillStyle=grad;c.fillRect(0,0,w,h)
+    for(let k=0;k<3;k++){
+      const x=30+k*164
+      c.fillStyle=diner?'#f2d682':'#22181a';c.fillRect(x,13,104,33)
+      c.fillStyle=diner?'#522b1d':'#ffd5a3'
+      for(let i=0;i<5;i++){
+        c.fillRect(x+6,18+i*5,49+i%3*7,2)
+        c.fillRect(x+85,18+i*5,14,2)
+      }
+      c.fillStyle='#e9cc9a';c.fillRect(x-6,6,108,3)
+      c.fillStyle='#22191c';c.fillRect(x+132,0,2,35)
+      const g=c.createRadialGradient(x+132,35,1,x+132,35,46)
+      g.addColorStop(0,'#fff4c7');g.addColorStop(.32,'#ffbe7388');g.addColorStop(1,'#ffb45500')
+      c.fillStyle=g;c.fillRect(x+84,0,93,89)
+      c.fillStyle=diner?'#f8e4c0':'#ab3418'
+      c.beginPath();c.arc(x+132,34,12,Math.PI,2*Math.PI);c.fill()
+    }
+    if(diner){
+      c.fillStyle='#796e6a';c.fillRect(4,55,w,20)
+      for(let x=8;x<w;x+=31){
+        c.fillStyle='#46352e';c.fillRect(x,55,30,14)
+        c.fillStyle='#cdb395';c.fillRect(x,55,27,2)
+        c.fillStyle='#efe5cc';c.fillRect(x+20,55,7,8)
+      }
+    }else{
+      for(const x of [77,243,407]){
+        c.beginPath();c.arc(x,74,43,Math.PI,Math.PI*2);c.fillStyle='#313333';c.fill()
+        const g=c.createRadialGradient(x,74,3,x,74,29)
+        g.addColorStop(0,'#ffe49c');g.addColorStop(.48,'#f68b30');g.addColorStop(1,'#a22e1b')
+        c.beginPath();c.arc(x,74,29,Math.PI,Math.PI*2);c.fillStyle=g;c.fill()
+        c.fillStyle='#743014'
+        for(let j=-2;j<=2;j++)c.fillRect(x+10*j-3,69,7,6)
+      }
+    }
+    c.fillStyle=diner?'#8e5736':'#252225';c.fillRect(0,76,w,37)
+    c.fillStyle='#221719';c.fillRect(0,79,w,12)
+    c.fillStyle='#f8d597';c.fillRect(0,81,w,3)
+    for(let x=20;x<w;x+=55){
+      c.fillStyle=diner?'#cac3af':'#1a1819';c.fillRect(x+8,114,4,30)
+      c.fillStyle=diner?'#9c1c1f':'#e36a24'
+      c.beginPath();c.roundRect(x-6,diner?111:96,34,diner?11:30,4);c.fill()
+      c.fillStyle=diner?'#eb8d78':'#f4ae3a';c.fillRect(x-3,diner?112:98,27,2)
+      c.fillStyle='#ead4a1';c.fillRect(x+5,68,8,11)
+      c.fillStyle='#ad3022';c.fillRect(x+15,66,4,13)
+    }
+    c.fillStyle='#111a2c57';c.fillRect(0,0,w,h)
+  })
+}
+
+// High Street storefronts between Newport and the alley. The contractor
+// photo shows the higher center parapet, ribbon windows and orange canopy.
+// https://www.fredolivieri.com/assets/Projects-Slides/Dunkin-Columbus-Ohio-High-Street-Ohio-State-University.jpg
+// https://www.univdistcol.com/pizza1.html
+function gooseneck(s:Shop,x:number,y:number) {
+  s.box(x-.052,x+.052,y-.076,y+.076,.12,dark)
+  const tube=(z:number,u:number,d:number,v:number)=>{
+    s.quad([x-.021,u,z],[x+.021,u,z],[x+.021,v,d],[x-.021,v,d],dark)
+    s.quad([x,u-.021,z],[x,u+.021,z],[x,v+.021,d],[x,v-.021,d],dark)
+  }
+  tube(.12,y,.396,y+.174)
+  tube(.396,y+.174,.575,y+.16)
+  tube(.575,y+.16,.645,y-.013)
+  for(let i=0;i<8;i++){
+    const edge=(a:number,r:number,h:number):[number,number,number]=>[
+      x+Math.cos(a*Math.PI/4)*r,h,.645+Math.sin(a*Math.PI/4)*r]
+    s.quad(edge(i,.184,y-.147),edge(i+1,.184,y-.147),
+      edge(i+1,.057,y-.016),edge(i,.057,y-.016),dark)
+    s.quad(edge(i,.172,y-.147),edge(i+1,.172,y-.147),
+      edge(i+1,.05,y-.183),edge(i,.05,y-.183),0xffd68d,1.841)
+  }
+}
+
 export function row(s:Shop){
   const {v,l,r,p,h,mid}=s
+  const [x,z,nx,nz]=v.front!,door=shopEntrance(v)!
+  const offset=(door[0]-x)*nz-(door[1]-z)*nx
   const waffle=v.name==='Waffle House',dunkin=v.name.startsWith('Dunkin')
+  const view=dunkin?p.bakery:kitchen(s,waffle)
+  const trim=0x98948b
+  const left=l+(dunkin?1.081:.629),right=r-(dunkin?.971:.571)
   s.wall(p.brick)
-  s.bay(l+.18,-.93,.151,2.526,p.bakery,3,steel,-.836)
-  s.bay(.966,r-.226,.145,2.526,p.bakery,3,steel,-.828)
-  s.entry(1.566,dark,p.bakery)
-  const n=waffle?3:2
-  for(let i=0;i<n;i++){
-    const a=l+i*s.w/n,b=l+(i+1)*s.w/n
-    s.awning(a+.048,b-.048,2.854,2.556,1.03,dark,.096)
-    s.box(a+.04,a+.134,.087,2.765,.23,0x835640)
+  s.box(l,r,0,.582,.071,0xd8c5ad)
+  for(const [a,b] of [[left,offset-.574],[offset+.574,right]]){
+    if(b-a<.35)continue
+    s.bay(a,b,.093,3.164,view,Math.max(1,Math.round((b-a)/1.026)),trim,-.82)
+    for(const y of [.623,2.453])s.box(a,b,y-.019,y+.023,.15,trim,.112)
   }
+  s.entry(1.019,trim,view,false,offset)
+  s.bay(offset-.566,offset+.566,2.56,3.164,p.pane,1,trim,-.352)
+  const crown=dunkin?h+1.72:h
+  s.box(l,r,crown-.069,crown+.017,.115,dark,-.398)
+  if(dunkin){
+    // Concealed brick upstand with steel coping above the adjacent units.
+    s.box(l,r,h-.083,crown-.036,.023,0x753929,-.352)
+    s.tile(l,r,h,crown-.044,.04,p.brick,3.24,2.85)
+    s.bay(left+.061,right-.032,4.141,5.239,p.pane,6,trim,-.143)
+    s.canopy(left-.137,right+.075,3.404,1.15,0xf8741a)
+    for(let i=0;i<4;i++)gooseneck(s,left+.531+(right-left-1.062)*i/3,3.71)
+    const sign=s.art(313,72,(c,w,h)=>{
+      fill(c,w,h,'#fff1d7')
+      print(c,'DUNKIN',w/2-5,h/2,w-91,38,'#ff7221',bold,'#613324')
+      print(c,'’',w-44,23,13,17,'#e02975',bold)
+    })
+    s.box(mid-1.953,mid+1.957,5.583,6.521,.211,ivory)
+    s.face(mid-1.936,mid+1.936,5.611,6.497,.221,sign,.823)
+    return
+  }
+  const edges=[left-.25,left+(right-left)*.306,left+(right-left)*.709,right+.224]
+  for(let i=0;i<3;i++){
+    s.awning(edges[i]+.054,edges[i+1]-.053,3.876,2.761,1.051,dark,.053)
+  }
+  for(let i=0;i<4;i++)gooseneck(s,left+.412+(right-left-.824)*i/3,4.085)
   if(waffle){
-    const letters=s.mark('W A F F L E   H O U S E','#ffdb29',bold,undefined,black)
-    s.face(mid-3.702,mid+3.702,2.818,h-.062,.156,letters,.983)
-    for(let i=-2;i<=2;i++){
-      const x=mid+i*1.58
-      s.box(x-.032,x+.032,h-.076,h-.015,.53,dark)
-      s.box(x-.099,x+.099,h-.103,h-.056,.558,dark,.442)
-      s.face(x-.058,x+.058,h-.147,h-.10,.545,0xffdb84,2.119)
-    }
+    const letters=s.mark('WAFFLE HOUSE','#ffdb29',bold,undefined,black)
+    s.face(mid-3.412,mid+3.412,4.394,h-.092,.158,letters,.939)
     s.face(-1.997,-1.161,1.837,2.18,.153,p.open,1.32)
-  }else if(dunkin){
-    const sign=s.art(313,61,(c,w,h)=>{
-      print(c,'DUNKIN',w/2-6,h/2,w-36,47,'#ff7e21',bold,cream)
-      print(c,'’',w-16,16,14,19,'#ff276b',bold)
-    })
-    s.face(-1.603,1.603,2.799,h-.017,.143,sign,.987)
-    s.face(l+.48,-1.198,.48,.63,.18,0xff4f21,.921)
-    s.face(1.198,r-.324,.48,.63,.18,0xd62563,.918)
   }else{
-    const title=s.art(318,86,(c,w)=>{
-      print(c,'F A S T  •  F I R E ’ D',w*.5,13,137,13,cream)
-      print(c,'BLAZE',78,53,137,52,cream,'italic 900 100px Arial')
-      print(c,'PIZZA',241,53,131,52,cream,'italic 900 100px Arial')
-      c.beginPath();c.ellipse(161,53,17,24,0,0,Math.PI*2)
+    const title=s.art(314,124,(c,w)=>{
+      c.fillStyle='#381614';c.fillRect(2,24,w-4,96)
+      c.fillStyle='#1c181a';c.fillRect(114,3,182,22)
+      print(c,'F A S T  •  F I R E ’ D',204,14,159,13,cream)
+      print(c,'BLAZE',71,72,120,74,cream,'italic 900 100px Arial')
+      print(c,'PIZZA',243,72,117,74,cream,'italic 900 100px Arial')
+      c.beginPath();c.ellipse(158,72,22,25,0,0,Math.PI*2)
       c.fillStyle='#fe281b';c.fill()
-      print(c,'♦',161,56,16,28,'#ffce83')
+      print(c,'♦',158,71,17,30,'#ffdb98')
     })
-    s.face(mid-2.273,mid+2.273,2.727,h+.03,.197,title,1.31)
-    s.face(l+.193,r-.194,.048,.127,.176,0xd85b27)
+    s.face(mid-1.591,mid+1.591,4.273,h-.067,.199,title,1.189)
+    const round=s.art(100,100,(c,w,h)=>{
+      c.beginPath();c.arc(w/2,h/2,46,0,Math.PI*2)
+      c.fillStyle='#e9311a';c.fill();c.strokeStyle=cream;c.lineWidth=3;c.stroke()
+      print(c,'BLAZE',50,44,61,38,cream,'italic 900 100px Arial')
+      print(c,'PIZZA',50,73,38,12,cream)
+    })
+    for(const y of [3.244,3.637])s.box(r-.347,r-.291,y,y+.042,1.005,dark)
+    s.blade(r-.324,2.957,3.895,.498,1.441,.081,round,1.123)
+    const rim=(x:number,n:number):[number,number,number]=>[
+      r-.324+x,3.426+.432*Math.sin(n*Math.PI/8),.969+.432*Math.cos(n*Math.PI/8)]
+    for(let j=0;j<16;j++)s.quad(rim(-.081,j),rim(-.081,j+1),rim(.081,j+1),rim(.081,j),0x8c2318)
   }
 }
 

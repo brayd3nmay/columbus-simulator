@@ -19,7 +19,7 @@ export class Shop extends Front {
   readonly h:number
   readonly mid:number
   readonly w:number
-  constructor(readonly v:Venue,readonly p:Palette,b:Building,left:number,right:number,top=4.52){
+  constructor(readonly v:Venue,readonly p:Palette,readonly b:Building,left:number,right:number,top=4.52){
     super()
     const [x,z,nx,nz,width]=v.front!
     // The venue points give the actual walk-in doors. Expand past the generic
@@ -46,7 +46,7 @@ export class Shop extends Front {
   // Signs are drawn in a common design grid. Pack at a slightly lower
   // resolution to keep the entire corridor on one 2048px atlas.
   art(w:number,h:number,paint:Paint){
-    const scale=w>100?.84:1
+    const scale=w>100?.795:1
     const width=Math.round(w*scale),height=Math.round(h*scale)
     return this.p.art(width,height,c=>{
       c.scale(width/w,height/h)
@@ -70,12 +70,12 @@ export class Shop extends Front {
   }
   // The same central axis is used by directory.ts and the collision solver.
   // All eye-level frames stay inside the existing sidewalk safety margin.
-  entry(width=1.24,frame=dark,glass=this.p.bar,solid=false){
+  entry(width=1.24,frame=dark,glass=this.p.bar,solid=false,offset=0){
     const a=width/2,twin=width>1.46
-    this.box(-a-.075,a+.075,0,2.49,.164,frame)
-    this.box(-a-.076,a+.076,0,.055,.285,steel)
+    this.box(offset-a-.075,offset+a+.075,0,2.49,.164,frame)
+    this.box(offset-a-.076,offset+a+.076,0,.055,.285,steel)
     for(const side of twin?[-1,1]:[1]){
-      const l=twin&&side===1?.028:-a,r=twin&&side<0?-.028:a
+      const l=offset+(twin&&side===1?.028:-a),r=offset+(twin&&side<0?-.028:a)
       this.face(l,r,.075,2.302,.171,frame)
       if(!solid){
         const view=glass.w<500?glass:{
@@ -87,13 +87,13 @@ export class Shop extends Front {
         this.box(l+.135,r-.135,.211,.734,.188,frame,.174)
       }
       this.box(l+.06,r-.06,.108,.212,.189,0x858379,.172)
-      const x=side*(twin?.135:a-.154)
+      const x=offset+side*(twin?.135:a-.154)
       this.box(x-.023,x+.024,.919,1.372,.264,ivory,.222,.13)
       for(const y of [.964,1.34])this.box(x-.018,x+.018,y-.015,y+.015,.252,steel,.174)
       if(!solid)this.box(l+.069,r-.069,.95,1.019,.196,frame,.172)
     }
     const number=this.v.address?.match(/^\d+/)?.[0]
-    if(number)this.face(-.231,.231,2.31,2.47,.18,this.art(88,32,(c,w,h)=>{
+    if(number)this.face(offset-.231,offset+.231,2.31,2.47,.18,this.art(88,32,(c,w,h)=>{
       fill(c,w,h,'#231b17')
       print(c,number,w*.5,h*.5,number.length*14,21,cream)
     }),.77)
@@ -151,12 +151,12 @@ export class Shop extends Front {
     const hh=.5*width*a.h/a.w
     this.face(x-width*.5,x+width*.5,y-hh,y+hh,.159,a,1.67)
   }
-  festoon(l:number,r:number,y:number,d:number,count=18,sag=.36){
+  festoon(l:number,r:number,y:number,d:number,count=18,sag=.36,colors=[0xffbf63]){
     const step=(r-l)/count
     for(let i=0;i<count;i++){
       const x=l+i*step,b=y-sag*Math.sin(i*Math.PI/count),t=y-sag*Math.sin((i+1)*Math.PI/count)
       this.quad([x,b,d],[x+step,t,d],[x+step,t+.017,d],[x,b+.017,d],dark)
-      this.box(x-.031,x+.031,b-.105,b-.017,d+.026,0xffbf63,d-.026,2.65)
+      this.box(x-.031,x+.031,b-.105,b-.017,d+.026,colors[i%colors.length],d-.026,2.65)
     }
   }
 }
