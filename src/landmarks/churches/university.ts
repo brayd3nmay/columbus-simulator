@@ -16,8 +16,8 @@ export function kingAvenue(m:Church){
   m.window(north[4],0,2.97,6.36,9.89,'round',trim,3)
   m.wing(.12,15.62,46.29,13.04,10.41,0xb19a82,0xa5a59e,3)
   m.wing(16.03,15.49,14.12,13.21,12.99,tan.base,0x868584,3)
-  const walls=m.box(.64,-3.97,30.21,26.62,-2.6,10.89,tan)
-  m.hip(.64,-3.97,30.21,26.62,10.89,17.06,brown)
+  const walls=m.box(.64,-2.35,30.21,23.1,-2.6,10.89,tan)
+  m.hip(.64,-2.35,30.21,23.1,10.89,17.06,brown)
   const gable=m.nave(-.11,-5.5,17.46,21.64,10.97,17.28,tan,brown,0,'round')
   m.nave(.38,-4.56,29.95,15.59,10.95,17.31,tan,brown,0,'round',true)
   const x=17.06,z=-9.61
@@ -36,13 +36,13 @@ export function kingAvenue(m:Church){
     m.box(x+a*2.95,z+b*2.95,.96,.96,18.15,26.02,tan)
     m.box(x+a*2.95,z+b*2.95,1.14,1.14,26.02,26.3,trim)
   }
-  m.window(walls[1],4.86,6.12,2.67,10.44,'round',trim,4)
+  m.window(walls[1],3.24,6.12,2.67,10.44,'round',trim,4)
   m.rose(gable.front,0,13.22,1.65,trim)
   m.buttress(north[2],0,.82,10.81,tan,trim,.47)
   for(const side of [-1,1])m.buttress(north[2],side*6.54,.74,10.62,tan,trim,.48)
-  m.rose(walls[1],4.86,7.63,1.57,trim,.25)
+  m.rose(walls[1],3.24,7.63,1.57,trim,.25)
   m.hip(.56,-4.56,5,5,17.01,18.21,lead)
-  for(const i of [-1,1])m.buttress(walls[1],4.86+i*3.95,.8,10.75,tan,trim,.64)
+  for(const i of [-1,1])m.buttress(walls[1],3.24+i*3.95,.8,10.75,tan,trim,.64)
 }
 
 export function indianola(m:Church){
@@ -180,9 +180,9 @@ export function annunciation(m:Church){
     m.rose(w,0,16.19,1.28,trim)
     if(m.detail)for(const sign of [-1,1])w.relief(sign*2.21,.58,-1.9,18.8,.19,buff)
   }
-  const cap=m.round(9.56,31.23,2.77,18.58,24.01,buff,8)
+  const cap=m.round(9.56,31.23,2.77,18.56,24.01,buff,8)
   for(const w of cap)m.window(w,0,1.43,19.23,23.33,'round',trim,1,lit(0x30231e,0x936340))
-  m.dome(9.56,31.23,2.83,24.03,25.23)
+  m.dome(9.56,31.23,2.83,24.01,25.23)
   m.cross(9.56,31.23,26.4,1.42)
   // The social hall, arcade and western wing follow the off-axis OSM perimeter.
   m.wing(-.59,12.42,11.12,57.9,4.92,buff.base,brown,1)
@@ -199,4 +199,89 @@ export function annunciation(m:Church){
     m.loft(rotated(a,b,w+.14,d+.14),rotated(a,b,Math.max(.09,w-d),Math.max(.09,d-w)),h,top,brown)
   }
   m.wing(2.74,-38.16,5.07,24.61,8.11,buff.base,0x9b928a)
+}
+
+// King Avenue at the western corner of the sanctuary. The chime tower has
+// horizontal louvres and a level parapet. Its shallow twin is on the east.
+export function stNicholas(m:Church){
+  const wall=brick(0x9e7958),roof=0x876a53
+  const {front}=m.nave(.85,-6.55,13.82,22.92,10.05,14.22,wall,roof)
+  const crossing=m.nave(.34,-4.56,19.35,11.06,10.08,14.38,wall,roof,0,'point',true)
+  const west=m.box(-6.26,-15.93,5.18,5.85,-2.45,19.42,wall)
+  const east=m.box(7.08,-16.32,4.39,5.27,-2.35,12.5,wall)
+  m.box(-6.26,-15.93,5.45,6.08,19.42,19.69,ashlar,slate)
+  m.box(7.08,-16.32,4.58,5.46,12.51,12.72,ashlar,slate)
+  for(const face of west){
+    m.window(face,0,2.2,4.17,6.15,'point',limestone,3)
+    m.window(face,0,1.58,9.12,11.98,'point',limestone,2)
+    m.window(face,0,2.33,13.85,18.42,'point',limestone,2,lead)
+    if(m.detail){
+      for(let y=14.05;y<=17.24;y+=.26)face.panel(0,2.02,y,y+.13,.158,limestone)
+      for(const sign of [-1,1])face.relief(sign*(face.length/2-.27),.51,.22,19.95,.14,wall)
+      for(const y of [2.5,7.07,18.78])face.relief(0,face.length+.22,y,y+.19,.23,limestone)
+    }
+  }
+  for(const face of [front,crossing.front,crossing.back]){
+    m.window(face,0,5.82,3.36,11.87,'point',limestone,4)
+    m.buttress(face,3.32,.66,10.26,wall)
+    m.buttress(face,-3.32,.66,10.26,wall)
+    face.panel(0,face.length,-2.62,2.53,.027,ashlar)
+  }
+  m.door(east[0],0,2.78,.78,4.95)
+  m.stairs(east[0],0,3.97,.78,2.2)
+  m.window(east[0],0,1.84,7.4,11.24,'point',limestone,2)
+  m.wing(.04,10.41,21.44,17.38,9.24,wall.base,roof)
+  m.hip(.04,10.41,21.44,17.38,9.24,14.23,roof)
+  m.round(.34,-4.56,1.06,13.98,15.73,copper,8)
+  m.dome(.34,-4.56,1.17,15.72,16.44)
+  m.cross(.34,-4.56,17.65,1.42)
+  m.box(-6.26,-15.93,5.32,5.98,19.69,20.2,limestone,slate)
+}
+
+// Former Holy Name, East Patterson. A carved stone wheel fills the central
+// roundel above three recessed entrances.
+export function guadalupe(m:Church){
+  const buff=stone(0xd2c8b5,4.53),trim=0xe7ddc9,tile=0x9a5641,x=.48
+  const {front,sides}=m.nave(x,-2.68,17.04,32.13,16.36,20.75,buff,tile,0,'round',false,trim)
+  const transept=m.nave(x,4.88,21.48,7.76,16.28,19.22,buff,tile,0,'round',true,trim)
+  for(const wall of [transept.front,transept.back]){
+    for(const sign of [-1,0,1]){
+      m.window(wall,sign*1.76,1.21,9.56,sign?13.22:14.63,'round',trim)
+      m.window(wall,sign*.79,.69,16.18,17.68,'round',trim)
+    }
+  }
+  for(const face of sides)for(const i of [-1,0,1]){
+    const u=(face===sides[0]?-1:1)*(5.69+i*4.84)
+    for(const sign of [-1,1])m.window(face,u+sign*.62,.98,10.88,14.47,'round',trim)
+  }
+  for(const sign of [-1,1]){
+    const a=x+sign*8.12
+    const base=m.box(a,-16.13,3.85,4.95,-2.43,9.26,buff)
+    const turrets=m.round(a,-16.13,1.69,9.22,16.51,buff,8)
+    m.round(a,-16.13,1.83,16.51,16.78,trim,8)
+    for(const w of turrets)m.window(w,0,.88,14.13,15.73,'round',trim,1,iron)
+    m.window(base[0],0,.88,3.46,5.99,'round',trim)
+    const aisle=m.box(x+sign*9.11,-3.62,2.07,22.17,-2.43,9.29,buff)
+    for(let i=-4;i<=4;i++)m.window(aisle[sign>0?1:3],i*2.16,1.03,5.22,8.34,'round',trim)
+    m.buttress(front,sign*5.59,.71,17.08,buff,trim,.19)
+  }
+  for(const i of [-1,0,1])m.door(front,i*2.77,2.42,2.37,6.95,'round',trim,0x765642)
+  m.stairs(front,0,10.27,2.37,4.86)
+  front.relief(0,11.33,7.44,7.73,.23,trim)
+  front.disk(0,11.77,3.44,.076,ashlar)
+  front.disk(0,11.77,3.21,.118,trim)
+  front.disk(0,11.77,2.83,.15,0xbfb8a8)
+  if(m.detail){
+    for(let i=0;i<20;i++){
+      const a=i*Math.PI*.1
+      front.disk(Math.cos(a)*2.32,11.77+Math.sin(a)*2.32,.33,.17,trim,10)
+    }
+    for(let i=-6;i<=6;i++)m.window(front,i*.73,.67,15.69,17.14,'round',trim,1,0x9c9180)
+  }
+  m.cross(x,-18.65,21.78,1.38,trim)
+  m.wing(-1.64,13.53,24.1,10.13,6.06,buff.base,slate,2)
+  m.round(x,12.73,5.55,6.03,16.41,buff,16)
+  m.dome(x,12.73,5.69,16.34,18.89,copper)
+  m.box(-5.15,11.56,1.44,1.56,6.06,24.04,buff)
+  m.box(-5.15,11.56,1.65,1.73,24.04,24.3,ashlar)
 }

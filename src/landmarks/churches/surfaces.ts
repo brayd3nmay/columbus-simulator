@@ -29,11 +29,11 @@ export function churchMaterial(lighting?:Lighting) {
         float glass=mix(.91,pen.x*pen.y,visibility);
         float shade=texture2D(townGrain,(floor(q)+.5)/256.).r;
         vec3 pane=mix(vec3(.07,.178,.27),vec3(.16,.34,.48),shade);
-        if(shade>.82)pane=shade>.93?vec3(.74,.28,.115):vec3(.43,.092,.059);
+        if(shade>.91)pane=shade>.957?vec3(.74,.28,.115):vec3(.43,.092,.059);
         pane=mix(vec3(.169,.212,.26),pane,visibility);
-        diffuseColor.rgb=pane*.41*(.23+.77*glass);
+        diffuseColor.rgb=pane*.36*(.23+.77*glass);
         specularStrength=.26;
-        totalEmissiveRadiance=glass*mix(vec3(.008,.013,.024),pane*vec3(1.64,1.04,.88),night);
+        totalEmissiveRadiance=glass*mix(vec3(.008,.013,.024),pane*vec3(1.79,1.14,.91),night);
       } else if(finish > 1.0) {
         // Recessed joints in running bond. Mottled ashlar and clay brick use
         // their own dimensions and mortar tones.

@@ -190,9 +190,9 @@ export function sacredHeart(m:Church){
     m.window(face,0,.54,11.31,14.72,'round',ashlar)
     for(const y of [9,16.55])face.relief(0,face.length+.16,y,y+.21,.1,limestone)
   }
-  const top=m.belfry(11.97,9.95,4.44,17.2,22.95,buff,limestone,'point',2)
+  const top=m.belfry(11.97,9.95,4.44,17.01,22.95,buff,limestone,'point',2)
   crown(m,top,23.07,24.4,buff,limestone)
-  m.spire(11.97,9.95,2.47,23.25,28.07,slate)
+  m.spire(11.97,9.95,2.47,23.13,28.07,slate)
   m.cross(11.97,9.95,29.4,1.6)
 }
 
@@ -202,15 +202,22 @@ export function holyCross(m:Church){
   m.wing(0,17.35,19.37,8.27,12.7,red.base,slate,3)
   const z=-17.85
   const tower=m.box(0,z,6.09,7.25,-2.6,18.63,red)
-  m.window(tower[0],0,2.77,7.9,15.86,'point',limestone,2)
+  m.window(tower[0],0,2.77,7.85,13.08,'point',limestone,2)
+  m.window(tower[0],0,1.61,13.82,17.71,'point',limestone,2)
+  tower[0].relief(0,5.92,7.03,7.21,.35,limestone)
   m.door(tower[0],0,3.54,.89,6.52)
   m.stairs(tower[0],0,5.43,.89,2.21)
   const cap=m.belfry(0,z,5.85,18.6,24.56,red,limestone,'point',2)
   crown(m,cap,24.59,27.88,red,limestone)
-  m.spire(0,z,3.12,24.63,43.29,0x525861)
+  m.spire(0,z,3.12,24.63,43.29,0x6e7981)
+  if(m.detail)for(const face of cap)clock(face,24.86,.92)
   m.cross(0,z,45.4,2.37)
   for(const side of [-1,1]){
-    m.window(front,side*6.02,2.28,3.1,12.38,'point',limestone,2)
+    m.window(front,side*6.02,2.44,6.74,12.35,'point',limestone,2)
+    m.door(front,side*6.02,2.46,.82,5.64,'point',limestone)
+    m.stairs(front,side*6.02,3.62,.82,2.18)
+    m.spire(side*8.92,-21.35,.62,12.47,15.28,slate)
+    m.cross(side*8.92,-21.35,16.06,.94,limestone)
     for(const u of [3.17,8.95])m.buttress(front,side*u,.88,16.2-u*.41,red)
   }
 }
@@ -245,7 +252,7 @@ export function stFrancis(m:Church){
   m.rose(front,0,9.78,1.42)
   m.cross(1.18,-12.3,13.84,1.68)
   m.round(1.1,5.23,5.75,8.52,12.64,brickwork,16)
-  m.dome(1.1,5.23,5.95,12.69,17.54)
+  m.dome(1.1,5.23,5.95,12.64,17.54)
   m.round(1.1,5.23,.82,17.52,18.43,copper,8)
   m.spire(1.1,5.23,.96,18.36,19.35,copper)
   m.cross(1.1,5.23,20,.83)

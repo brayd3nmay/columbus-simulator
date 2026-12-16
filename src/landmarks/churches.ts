@@ -3,9 +3,9 @@ import type { City } from '../data.ts'
 import type { Lighting } from '../sky.ts'
 import { churchMaterial } from './churches/surfaces.ts'
 import { Church } from './churches/architecture.ts'
-import { broadMethodist, broadPresbyterian, central, firstCongregational, stJoseph } from './churches/broadStreet.ts'
+import { broadMethodist, broadPresbyterian, central, firstCongregational, moundStreet, stJoseph } from './churches/broadStreet.ts'
 import { holyCross, holyFamily, oldTrinity, sacredHeart, stFrancis, stJohn, stMary, stPatrick } from './churches/parishes.ts'
-import { annunciation, indianola, kingAvenue, stGregory, stStephen } from './churches/university.ts'
+import { annunciation, guadalupe, indianola, kingAvenue, stGregory, stNicholas, stStephen } from './churches/university.ts'
 
 // X/Z in the city's east/south metre grid. Yaw turns a local -Z street front.
 // OSM walls, 2025 Columbus orthophotos and OH_StatewideP3_5_B21 surface returns
@@ -22,6 +22,9 @@ const sites:Site[]=[
   ['a1001000500','Greek Orthodox Church of the Annunciation',708.9,1307.19,98.6,26.4,annunciation],
   ['a1654214870','King Avenue United Methodist Church',-183.24,-578.57,7.8,26.3,kingAvenue],
   ['a1054359064','Indianola Presbyterian Church',586.03,-2021.23,213.8,21.2,indianola],
+  ['a1660122804','St. Nicholas the Wonderworker Orthodox Church',29.93,-561.84,-1.53,20.2,stNicholas],
+  ['a498608558','Our Lady of Guadalupe Catholic Church',500.98,-2789.28,177.22,24.3,guadalupe],
+  ['a161351716',"St. John's Evangelical Protestant Church",1250.47,3360.72,8.61,27,moundStreet],
   ['a2349809160','St. Gregory of Nyssa Orthodox Church',946.75,-2644.9,-92.78,12.8,stGregory],
   ['a15618711',"Saint Stephen's Episcopal Church",203.64,-2121.65,177.03,17.7,stStephen],
   ['a462462954','Holy Cross Catholic Church',1613.55,2948.61,98.4,45.4,holyCross],

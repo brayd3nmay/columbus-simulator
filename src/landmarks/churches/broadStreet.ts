@@ -1,5 +1,5 @@
 import { lit, rect } from '../downtown/masonry.ts'
-import { Church, stone, limestone, ashlar, slate, copper, iron, lead, gold } from './architecture.ts'
+import { Church, brick, stone, limestone, ashlar, slate, copper, iron, lead, gold } from './architecture.ts'
 
 export function stJoseph(m:Church) {
   const stonework=stone(0xc1a674,2.36), trim=0xd9c49c,wallRoof=0x73736e, x=-24.94
@@ -90,8 +90,11 @@ export function firstCongregational(m:Church) {
     for(const offset of [-4.88,4.88])m.buttress(end,offset,1,16,rough,trim)
   }
   m.rose(front,0,14.11,4.14,trim,.1,12)
+  m.surround(front,0,9.55,7.88,19.25,'round',trim,.19)
+  m.surround(front,0,9.03,7.77,18.97,'round',ashlar,.23)
   front.relief(0,9.1,7.36,7.74,.6,trim)
   for(const sign of [-1,1])m.buttress(front,sign*4.06,.84,7.4,rough,trim,.73)
+  m.surround(front,0,7.19,1.04,7.39,'point',trim,.35)
   m.door(front,0,6.84,1.04,7.13,'point',trim,0x503125)
   m.stairs(front,0,8.87,1.04,3)
   // Slim copper fleche with an open lantern over the crossing.
@@ -152,13 +155,13 @@ export function broadPresbyterian(m:Church) {
     if(m.detail)for(const y of [5.76,15.66,19.92])face.relief(0,5.83,y,y+.18,.14,red)
   }
   m.stairs(shaft[0],0,4.18,.75,1.97)
-  const bells=m.belfry(x,z,5.29,20,31.21,buff,red,'round',2)
+  const bells=m.belfry(x,z,5.29,19.94,31.21,buff,red,'round',2)
   for(const b of bells){
     b.pediment(0,5.35,31.24,34.46,.09,buff)
     m.window(b,0,1.1,30.95,32.92,'round',red)
     for(const sign of [-1,1])b.brace(0,34.46,sign*2.68,31.24,.24,.14,red)
   }
-  m.spire(x,z,3.11,31.46,45.32,0x819b95)
+  m.spire(x,z,3.11,31.39,45.32,0x819b95)
   m.cross(x,z,46.2,1.21,lead)
   m.box(18.66,-4.81,3.41,3.65,-2,15.95,buff)
   m.belfry(18.66,-4.81,3.21,15.88,18.23,buff,red,'round',1)
@@ -195,7 +198,7 @@ export function broadMethodist(m:Church){
     w.pediment(0,5.15,21.01,24.18,.06,green)
     m.window(w,0,.83,21.41,22.91,'point',trim)
   }
-  m.spire(16.48,-30.82,2.99,21.12,34.22,0xd6d8d6)
+  m.spire(16.48,-30.82,2.99,21.1,34.22,0xd6d8d6)
   m.cross(16.48,-30.82,35.1,1.14,iron)
   m.box(-5.31,-27.91,5.05,4.7,-2,10.88,green)
   m.spire(-5.31,-27.91,2.86,10.88,18.83,slate)
@@ -213,10 +216,11 @@ export function central(m:Church){
   m.hip(0,20.7,19.13,14.47,9.26,11.76)
   m.door(front,0,3.87,.28,6.78,'round')
   m.window(front,0,3.69,8.15,17.43,'round',limestone,2)
-  m.rose(front,0,18.91,.74)
+
   m.stairs(front,0,4.63,.28,.89)
-  const parapet=m.box(0,-26.64,8.23,2.08,18.96,20.48,buff)
+  const parapet=m.box(0,-26.68,8.64,2.32,16.88,20.48,buff)
   m.battlements(parapet[0],20.48,4,buff,ashlar)
+  m.rose(parapet[0],0,18.96,.74)
   for(const sign of [-1,1]){
     const x=sign*6.9, w=sign>0?6.52:5.12, z=-25.47, high=sign>0?27.4:24.81
     const walls=m.box(x,z,w,w,-2,high,buff)
@@ -232,4 +236,35 @@ export function central(m:Church){
     m.loft(rect(x,z,w*.37,w*.37),rect(x,z,.11,.11),high+2.36,high+6.12,copper)
     m.round(x,z,.083,high+6.02,high+7.1,lead,5)
   }
+}
+
+// St John's on East Mound. The bell tower is on the opposite side of the
+// ridge from the main street. A lower education wing turns around the west.
+export function moundStreet(m:Church){
+  const ochre=brick(0xb88e67),trim=0xcfc6b7,x=1.44
+  const {front,sides}=m.nave(x,0,13.77,31.33,13.42,17.84,ochre,copper)
+  for(const side of sides)for(let i=-3;i<=3;i++)
+    m.window(side,i*3.95,1.94,10.19,12.93,'round',trim,2)
+  const aisle=m.nave(10.5,4.27,9.1,17.5,8.5,11.2,ochre,copper,0,'round',true)
+  for(const u of [-2.21,0,2.21])m.window(aisle.walls[0],u,1.37,2.91,7.04,'round',trim)
+  m.window(aisle.front,0,4.62,2.14,8.07,'round',trim,3)
+  m.nave(-8.86,2.74,8.5,13.91,8.53,11.68,ochre,copper,0,'round',true)
+  m.wing(-9.47,-8.99,11.43,9.17,8.89,0xab9174,0x9b9b93,2)
+  m.wing(-3.96,13.51,5.87,4.15,9.4,0xab9174,0x9b9b93,2)
+  for(let i=-1;i<=1;i++){
+    m.door(front,i*3.01,2.59,.85,5.11,'round',trim)
+    m.window(front,i*2.32,2,6.14,i?11.4:12.53,'round',trim,2)
+  }
+  m.rose(front,0,14.67,1.42,trim)
+  m.stairs(front,0,11.64,.85,2.46)
+  for(const side of [-1,1])m.buttress(front,side*5.85,.89,13.78,ochre,trim,.67)
+  const z=14.57
+  const t=m.box(8.08,z,4.55,4.49,-2,18.46,ochre)
+  for(const face of t){
+    m.window(face,0,1.18,10.03,15.82,'round',trim)
+    face.relief(0,4.68,15.95,16.16,.14,trim)
+  }
+  m.belfry(8.08,z,4.59,18.39,23.23,ochre,trim,'round',2)
+  m.hip(8.08,z,4.82,4.76,23.4,25.37,copper)
+  m.cross(8.08,z,27,1.89,gold)
 }

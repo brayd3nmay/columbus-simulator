@@ -39,7 +39,7 @@ export class Church extends Masonry {
     }
     this.arch(w,u,width-a*2,lo+a,hi-a*1.47,depth+.092,style,glass)
     if(!this.detail)return
-    const sill=lo+a, spring=hi-width*(style==='point'?.72:.5)-a
+    const sill=lo+a, spring=hi-width*(style==='point' ? .72 : .5)-a
     w.relief(u,width+.14,lo-.07,lo+a,depth+.16,trim)
     for(let i=1;i<lights;i++) {
       const dx=(width-a*2)*(i/lights-.5)
@@ -48,9 +48,9 @@ export class Church extends Masonry {
     }
     if(width>2.5 && lights>1) {
       const r=width*.126
-      this.rose(w,u,hi-width*(style==='point'?.32:.26),r,trim,depth+.14,6)
+      this.rose(w,u,hi-width*(style==='point' ? .32 : .26),r,trim,depth+.14,6)
     }
-    if(width>.9) {
+    if(width>.9 && glass===darkGlass) {
       const lines=Math.floor((spring-sill)/1.16)
       for(let j=1;j<=lines;j++){
         const h=sill+(spring-sill)*j/(lines+.6)
@@ -97,7 +97,7 @@ export class Church extends Masonry {
       }
       for(let i=0;i<count;i++){
         const block=[at(i+.006,0),at(i+.006,.16),at(i+.96,.16),at(i+.96,0)]
-        this.face(sign<0?block.reverse():block,i%3?trim:ashlar)
+        this.face(sign>0?block.reverse():block,i%3?trim:ashlar)
       }
       w.relief(u+sign*(a+.063),.16,lo,spring,depth,trim)
       w.relief(u+sign*(a+.063),.34,spring-.12,spring+.08,depth+.07,trim)
@@ -168,7 +168,12 @@ export class Church extends Masonry {
     const f=walls[across?1:0],b=walls[across?3:2], span=f.length
     for(const g of [f,b]) {
       g.pediment(0,span,eave,peak,0,wall)
-      if(this.detail)for(const sign of [-1,1])g.brace(0,peak,sign*span/2,eave,.235,.115,trim)
+      if(this.detail)for(const sign of [-1,1]){
+        const e=g.at(sign*(span*.5+.18),.128),ridge=g.at(0,.128)
+        const cap=[vertex(e,eave),vertex(ridge,peak+.126),vertex(ridge,peak-.17),vertex(e,eave-.29)]
+        this.face(sign<0?cap:cap.reverse(),lead)
+        g.brace(0,peak,sign*span/2,eave,.235,.14,trim)
+      }
     }
     for(const sign of [-1,1]) {
       const points=[vertex(f.at(sign*(span/2+.18),.128),eave),vertex(b.at(-sign*(span/2+.18),.128),eave),
@@ -177,7 +182,7 @@ export class Church extends Masonry {
     }
     const side1=walls[across?0:1],side2=walls[across?2:3]
     for(const side of [side1,side2]){
-      const d=side.length, pitch=d/bays
+      const d=side.length, pitch=d/Math.max(1,bays)
       if(this.detail){
         side.relief(0,d+.16,eave-.32,eave,.21,lead)
         side.relief(0,d,eave-.49,eave-.31,.125,trim)
