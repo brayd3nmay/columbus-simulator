@@ -1,0 +1,166 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { BoxGeometry, Group, Mesh, Vector3 } from 'three'
+import { Controller } from '../src/controller.ts'
+import type { City, Building } from '../src/data.ts'
+import { places, interiors } from '../src/places.ts'
+import { contains, navigation, onField } from '../src/navigation.ts'
+import { barriers } from '../src/barriers.ts'
+import { Tour } from '../src/tour.ts'
+import { searchIndex } from '../src/search.ts'
+
+function read(name:string){
+  const file=readFileSync(new URL('../public/'+name+'.bin',import.meta.url))
+  return JSON.parse(gunzipSync(file).toString('utf8'))
+}
+const city:City={...read('city'),...read('venues')}
+Object.assign(globalThis,{innerWidth:730,innerHeight:1076,matchMedia:()=>({matches:false})})
+const empty:City={buildings:[],paths:[],roads:[],water:[],trees:[],lamps:[],signals:[]}
+const block:Building={
+  id:'courtyard',h:18,l:5,s:1,gable:false,name:'Test',
+  p:[0,0,20,0,20,20,0,20,5,5,5,15,15,15,15,5],holes:[4],i:[]
+}
+
+test('walls have thickness, including corners and the edge of a courtyard',()=>{
+  assert.equal(contains(block,10,10,.48),false)
+  assert.equal(contains(block,5.1,10,.48),true)
+  assert.equal(contains(block,1,1),true)
+  assert.equal(contains(block,-.2,-.2,.48),true)
+  assert.equal(contains(block,-.5,-.5,.48),false)
+  const nav=navigation({...empty,buildings:[block]})
+  const land=nav.landing(3,2)
+  assert.ok(nav.walkable(land.x,land.z))
+  assert.ok(!nav.walkable(3072,0))
+})
+
+test('a bridge allows crossing a water polygon and goals have clearance on the field',()=>{
+  const nav=navigation({...empty,water:[block],roads:[{
+    p:[-10,2,30,2],kind:'secondary',bridge:true,one:false,w:2
+  }]})
+  assert.ok(nav.walkable(3,2))
+  assert.ok(!nav.walkable(3,7))
+  assert.ok(onField(-660.665,-1850.675))
+  assert.ok(!onField(-700,-1850))
+})
+
+test('a custom facade beyond its map footprint blocks a walker and the camera',()=>{
+  const g=new Group()
+  const wall=new Mesh(new BoxGeometry(8,4,.2))
+  wall.position.set(3,2,4)
+  g.add(wall)
+  g.rotation.y=Math.PI/2
+  g.position.x=7
+  const roof=new Mesh(new BoxGeometry(4,.25,4))
+  roof.position.set(3,16,8)
+  g.add(roof)
+  const solid=barriers([g],empty)
+  const nav=navigation(empty,solid)
+  assert.ok(!nav.walkable(11.4,-3))
+  assert.ok(nav.walkable(11.62,-3))
+  assert.ok(nav.walkable(15,-3))
+  assert.ok(nav.airspace(15,-3)>16)
+  assert.ok(nav.airspace(11,-3)>4)
+})
+
+test('walking and running at low fps cannot tunnel through a thin wall',()=>{
+  const c=new Controller(empty,(x,z)=>Math.abs(x+190)<.1)
+  c.go(places.find(p=>p.room==='thompson')!,true)
+  c.change('Walk',true)
+  c.keys.add('KeyW')
+  c.keys.add('ShiftLeft')
+  for(let i=0;i<100;i++)c.update(.06)
+  assert.ok(c.camera.position.x>-190 && c.camera.position.x<-189.7)
+  assert.ok(c.camera.position.z>-1593,'sliding parallel to a wall must remain possible')
+})
+
+test('walking, running and holding W through a featured doorway activate the correct room once',()=>{
+  const c=new Controller(city)
+  const nav=navigation(city)
+  for(const place of interiors)for(const dt of [1/120,1/30,.06]){
+    c.go(place,true)
+    c.change('Walk',true)
+    c.keys.add('KeyW')
+    if(dt>.03)c.keys.add('ShiftLeft')
+    let activated=''
+    c.onDoor=p=>{activated=p.name}
+    for(let i=0;i<12/dt&&!activated;i++){
+      c.update(dt)
+      const {x,z}=c.camera.position
+      assert.ok(nav.walkable(x,z),place.name+' entered the exterior mesh')
+    }
+    assert.equal(activated,place.name)
+    assert.equal(c.keys.size,0)
+    assert.equal(c.entrance?.room,place.room)
+  }
+})
+
+test('every generated shop approach stops at its own front door at running speed',()=>{
+  const c=new Controller(city)
+  const venues=c.directory.venues.filter(p=>p.room==='shop')
+  assert.ok(venues.length>1000)
+  for(const place of venues){
+    c.go(place,true)
+    c.change('Walk',true)
+    c.keys.add('KeyW')
+    c.keys.add('ShiftLeft')
+    let activated=''
+    c.onDoor=p=>{activated=p.name}
+    for(let i=0;i<32&&!activated;i++)c.update(.06)
+    assert.equal(activated,place.name)
+  }
+})
+
+test('search accepts punctuation variants, Greek nicknames, and venue categories',()=>{
+  const c=new Controller(city)
+  const search=searchIndex(c.directory)
+  assert.equal(search('bars','out r inn',0,-1600)[0].name,'Out-R-Inn')
+  assert.equal(search('greek','axo',0,-1600)[0].name,'Alpha Chi Omega')
+  assert.equal(search('food','buckeye donuts',0,-1600)[0].building,'a783199046')
+  assert.equal(search('shops','Target',0,-1600)[0].business?.address,'1892 North High Street')
+  assert.equal(search('inside','thompson',0,-1600)[0].room,'thompson')
+  assert.equal(search('bars','Thompson Library',0,-1600).length,0)
+})
+
+test('camera avoids the Riffe Center throughout a Statehouse orbit, zoom and flight',()=>{
+  const c=new Controller(city),nav=navigation(city)
+  const statehouse=places.find(p=>p.room==='rotunda')!
+  function step(){
+    c.update(1/40)
+    const {x,y,z}=c.camera.position
+    assert.ok(y>=nav.airspace(x,z,1.05)-.01,`Camera at ${x}, ${y}, ${z}`)
+  }
+  // This used to be a camera inside the adjacent office tower.
+  c.go({...statehouse,eye:[971,69,2735]})
+  while(c.moving)step()
+  for(let i=0;i<650;i++){
+    c.turn(-4,i<70?-1:0)
+    if(i>275&&i<310)c.wheel(-80)
+    if(i>450&&i<510)c.wheel(65)
+    step()
+  }
+  c.go(statehouse,true)
+  c.change('Fly',true)
+  for(const key of ['ShiftLeft','KeyQ','KeyW'])c.keys.add(key)
+  for(let i=0;i<75;i++)step()
+})
+
+test('tour and every featured destination remain clear of roofs',()=>{
+  const nav=navigation(city),c=new Controller(city)
+  const tour=new Tour()
+  const target=new Vector3(),eye=new Vector3()
+  for(let i=0;i<=6000;i++){
+    tour.progress=i/6000
+    tour.sample(0,eye,target)
+    assert.ok(eye.y>nav.airspace(eye.x,eye.z,1.5),tour.name)
+  }
+  for(const place of places){
+    c.go(place)
+    do{
+      c.update(1/60)
+      const {x,y,z}=c.camera.position
+      assert.ok(y+.01>=nav.airspace(x,z,1.1),place.name)
+    }while(c.moving)
+  }
+})
