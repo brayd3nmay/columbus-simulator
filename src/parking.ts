@@ -3,6 +3,7 @@ import { random, type City } from './data'
 import { elevation } from './elevation'
 import { heightShader, heightUniforms } from './heightMap'
 import { model } from './traffic/models'
+import { innovationParking } from './landmarks/innovation/parking'
 
 const stallWidth = 2.75
 const skew = .14
@@ -67,10 +68,7 @@ type Cell = {bounds: T.Box3, spaces: Stall[], poses?: Float32Array}
 function unpack(data: DataView) {
   const rng = random(42)
   const cells = new Map<number, Cell>()
-  for (let i = 0; i < data.byteLength; i += 12) {
-    const x0 = data.getFloat32(i,true), z0 = data.getFloat32(i+4,true)
-    const angle = data.getInt16(i+8,true) / 10000
-    const count = data.getUint16(i+10,true)
+  function row(x0: number, z0: number, angle: number, count: number) {
     const dx = Math.cos(angle), dz = Math.sin(angle)
     const density = .39 + rng()*.42
     for (let j = 0; j < count; j++) {
@@ -91,6 +89,13 @@ function unpack(data: DataView) {
       })
     }
   }
+  for (let i = 0; i < data.byteLength; i += 12) {
+    const x0 = data.getFloat32(i,true), z0 = data.getFloat32(i+4,true)
+    const angle = data.getInt16(i+8,true) / 10000
+    const count = data.getUint16(i+10,true)
+    row(x0,z0,angle,count)
+  }
+  innovationParking(row)
   return cells
 }
 
