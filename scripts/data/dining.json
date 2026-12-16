@@ -1,0 +1,939 @@
+[
+  {
+    "name": "698 Restaurant",
+    "address": "698 N High St",
+    "x": 746.24,
+    "z": 929.57,
+    "source": "https://698restaurant.com/",
+    "kind": "Restaurant",
+    "aliases": "The 698|698 Asian Kitchen"
+  },
+  {
+    "name": "Aracri Pizzeria",
+    "address": "51 E Gay St",
+    "x": 1081.16,
+    "z": 2368.48,
+    "source": "https://aracripizzeria.com/about/",
+    "kind": "Restaurant",
+    "aliases": "Aracri Pizzeria On Gay|Cafe Phenix"
+  },
+  {
+    "name": "Auntie Anne’s & Cinnabon",
+    "address": "1619 N High St",
+    "x": 397.69,
+    "z": -1125.4,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1066",
+    "kind": "Cafe",
+    "aliases": "Auntie Anne's|Cinnabon",
+    "accent": "#18478e"
+  },
+  {
+    "name": "Barrel & Boar",
+    "address": "59 Spruce St",
+    "x": 644.37,
+    "z": 1457.67,
+    "source": "https://northmarket.org/merchant/barrel-boar/",
+    "kind": "Restaurant",
+    "aliases": "Market & Boar"
+  },
+  {
+    "name": "bd's Mongolian Grill",
+    "address": "295 Marconi Blvd",
+    "x": 547.17,
+    "z": 1871.92,
+    "source": "https://614now.com/2022/food-drink/build-your-own-mongolian-stir-fry-spot-closes-in-arena-district",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Beep! Beep!",
+    "address": "1086 N 4th St",
+    "x": 1109.87,
+    "z": -26.4,
+    "source": "https://budddairyfoodhall.com/budd-dairy-food-halls-boni-to-become-beep-beep/",
+    "kind": "Restaurant",
+    "aliases": "Boni Filipino Street Food|Bon Filipino Street Food",
+    "accent": "#dd662b"
+  },
+  {
+    "name": "Black Radish Creamery",
+    "address": "59 Spruce St",
+    "x": 658.51,
+    "z": 1483.82,
+    "source": "https://northmarket.org/merchant/black-radish-creamery/",
+    "kind": "Shop",
+    "aliases": "Brc At Nm"
+  },
+  {
+    "name": "Borgata Pizza",
+    "address": "1086 N 4th St",
+    "x": 1141.55,
+    "z": -17.81,
+    "source": "https://614now.com/2025/food-drink/one-of-budd-dairy-food-halls-original-chef-partners-is-closing",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Boston’s Pizza",
+    "address": "191 W Nationwide Blvd",
+    "x": 421.77,
+    "z": 1864.66,
+    "source": "https://www.bostons.com/locations/columbus.html",
+    "kind": "Restaurant",
+    "aliases": "Boston’s Restaurant & Sportsbar",
+    "accent": "#b6352d"
+  },
+  {
+    "name": "Bottoms Up Coffee",
+    "address": "1069 W Broad St",
+    "x": -1460.08,
+    "z": 2929.35,
+    "source": "https://columbusunderground.com/bottoms-up-coffee-to-close-original-location-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Brioso Coffee",
+    "address": "53 N High St",
+    "x": 933.85,
+    "z": 2395.53,
+    "source": "https://briosocoffee.com/pages/locations",
+    "kind": "Cafe",
+    "aliases": "Cafe Brioso"
+  },
+  {
+    "name": "Bubbles Tea & Juice",
+    "address": "59 Spruce St",
+    "x": 651.76,
+    "z": 1438.31,
+    "source": "https://northmarket.org/merchant/bubbles-the-tea-juice-company/",
+    "kind": "Cafe",
+    "aliases": "Bubbles: The Tea and Juice Co.|Bubbles Tea Company"
+  },
+  {
+    "name": "Buckeye Bargains",
+    "address": "53 W 11th Ave",
+    "x": 278.91,
+    "z": -1126.03,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/998",
+    "kind": "Shop"
+  },
+  {
+    "name": "Buckeye Donuts",
+    "address": "59 Spruce St",
+    "x": 650.44,
+    "z": 1473.54,
+    "source": "https://northmarket.org/merchant/buckeye-donuts/",
+    "kind": "Cafe",
+    "aliases": "Buckeye Donuts North Market",
+    "accent": "#bf2834"
+  },
+  {
+    "name": "Café Napolitana",
+    "address": "40 N High St",
+    "x": 975.92,
+    "z": 2419.45,
+    "source": "https://614now.com/2022/food-drink/iconic-downtown-pizzeria-reopens-at-new-location-under-new-name",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Cocky’s Bagel Sandwiches",
+    "address": "1484 N High St",
+    "x": 482.39,
+    "z": -846.19,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1106",
+    "kind": "Restaurant",
+    "aliases": "Cocky's Bagel Sanwiches|Cocky's Bagels",
+    "accent": "#c75a24"
+  },
+  {
+    "name": "COLO Burger & Oyster Bar",
+    "address": "59 Spruce St",
+    "x": 668.25,
+    "z": 1424.7,
+    "source": "https://northmarket.org/merchant/coastal-local-seafood/",
+    "kind": "Restaurant",
+    "aliases": "Colo Market & Oyster Bar"
+  },
+  {
+    "name": "Cousins Maine Lobster",
+    "address": "1086 N 4th St",
+    "x": 1129.07,
+    "z": -29.83,
+    "source": "https://614now.com/2024/food-drink/award-winning-lobster-restaurant-closing-sole-columbus-location-new-concept-moving-in",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Daydreamer Coffee",
+    "address": "222 W Lane Ave",
+    "x": -342.63,
+    "z": -2388.35,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1088",
+    "kind": "Cafe",
+    "accent": "#315f49"
+  },
+  {
+    "name": "Destination Donuts",
+    "address": "59 Spruce St",
+    "x": 650.44,
+    "z": 1473.54,
+    "source": "https://columbusunderground.com/dodo-donuts-joining-north-market-downtown-sp1/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Donatos Pizza",
+    "address": "2084 N High St",
+    "x": 282.13,
+    "z": -2201.11,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/72",
+    "kind": "Restaurant",
+    "accent": "#aa222d"
+  },
+  {
+    "name": "Due Amici",
+    "address": "67 E Gay St",
+    "x": 1120.99,
+    "z": 2370.31,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Dunkin'",
+    "address": "1710 N High St",
+    "x": 397.45,
+    "z": -1356.5,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1083",
+    "kind": "Cafe",
+    "accent": "#d75c0f"
+  },
+  {
+    "name": "Elevated Pizza Kitchen",
+    "address": "1086 N 4th St",
+    "x": 1106.03,
+    "z": -25.21,
+    "source": "https://budddairyfoodhall.com/",
+    "kind": "Restaurant",
+    "aliases": "Elevated Wood Fired Pizza",
+    "accent": "#974524"
+  },
+  {
+    "name": "Emi Pet Salon & Boutique",
+    "address": "743 N High St",
+    "x": 694.83,
+    "z": 828.83,
+    "source": "https://shortnorth.com/AtoZDirectoryClosed.html",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "Flavor & Fire",
+    "address": "59 Spruce St",
+    "x": 658.29,
+    "z": 1473.71,
+    "source": "https://614now.com/2025/food-drink/columbus-hot-sauce-company-closes-two-locations",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "For the Love of Dough",
+    "address": "710 Grandview Crossing Way",
+    "x": -2396.21,
+    "z": 1386.11,
+    "source": "https://ftlodcookies.com/local-stores/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Fox’s Bagel & Deli",
+    "address": "59 Spruce St",
+    "x": 668.25,
+    "z": 1424.7,
+    "source": "https://northmarket.org/merchant/foxs-bagel-deli/",
+    "kind": "Restaurant",
+    "aliases": "Foxs Bagel & Deli North Market"
+  },
+  {
+    "name": "Gant's Pizza",
+    "address": "710 Grandview Crossing Way",
+    "x": -2394.21,
+    "z": 1367.14,
+    "source": "https://bluewaterhealthyliving.com/news/national-news/ohio/sextons-pizza-a-columbus-favorite-will-join-the-little-grand-market/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Gata Mágica Café and Lounge",
+    "address": "1762 N High St",
+    "x": 379.6,
+    "z": -1479.81,
+    "source": "https://614now.com/2026/food-drink/popular-cat-themed-cafe-announces-closure",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Hai Poké",
+    "address": "647 N High St",
+    "x": 724.35,
+    "z": 1020.7,
+    "source": "https://614now.com/2023/food-drink/after-adding-bridge-park-eatery-this-restaurant-closes-its-short-north-storefront",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Happy Go Lucky",
+    "address": "962 N High St",
+    "x": 660.21,
+    "z": 333.66,
+    "source": "https://columbusunderground.com/happy-go-lucky-to-close-by-end-of-month-ak1/",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "Harvest Pizza",
+    "address": "495 S 4th St",
+    "x": 1481.89,
+    "z": 3611.42,
+    "source": "https://columbusunderground.com/german-village-home-to-new-ramen-restaurant-ak1/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Hillel Bagel Cafe",
+    "address": "46 E 16th Ave",
+    "x": 397.67,
+    "z": -1789.34,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/74",
+    "kind": "Cafe"
+  },
+  {
+    "name": "Hiraeth",
+    "address": "36 E Lincoln St",
+    "x": 807.91,
+    "z": 877.52,
+    "source": "https://breakfastwithnick.com/2025/12/23/what-opened-what-closed-and-what-moved-or-expanded-in-2025/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Honey Boy Pizzeria",
+    "address": "1568 N High St",
+    "x": 492.99,
+    "z": -1018.3,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "accent": "#b82d20"
+  },
+  {
+    "name": "Hot Chicken Takeover",
+    "address": "1417 W 5th Ave",
+    "x": -2748.01,
+    "z": -397.17,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Hot Chicken Takeover",
+    "address": "59 Spruce St",
+    "x": 666.36,
+    "z": 1484.84,
+    "source": "https://breakfastwithnick.com/2025/12/23/what-opened-what-closed-and-what-moved-or-expanded-in-2025/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Kroger",
+    "address": "1350 N High St",
+    "x": 559.66,
+    "z": -502.22,
+    "source": "https://www.kroger.com/stores/grocery/oh/columbus/short-north-kroger-587/016/00587",
+    "kind": "Shop",
+    "aliases": "412|Kroger Pharmacy|Short North Kroger",
+    "accent": "#195da4"
+  },
+  {
+    "name": "Kung Fu Tea",
+    "address": "2202 N High St",
+    "x": 229.3,
+    "z": -2466.1,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/976",
+    "kind": "Cafe",
+    "accent": "#a32425"
+  },
+  {
+    "name": "Lan Zhou Noodles",
+    "address": "10 E 12th Ave",
+    "x": 422.76,
+    "z": -1323.3,
+    "source": "https://www.restaurantji.com/oh/columbus/lan-zhou-noodles-/",
+    "kind": "Restaurant",
+    "aliases": "Chinese Beef Noodles"
+  },
+  {
+    "name": "Lemongrass Fusion Bistro",
+    "address": "641 N High St",
+    "x": 731.51,
+    "z": 1072.71,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Littleton’s Market Bakery",
+    "address": "59 Spruce St",
+    "x": 668.25,
+    "z": 1424.7,
+    "source": "https://northmarket.org/merchant/littletons-market-bakery/",
+    "kind": "Cafe",
+    "aliases": "Littletons Market Bakery"
+  },
+  {
+    "name": "Love Riley Cakes",
+    "address": "1089 W 1st Ave",
+    "x": -1841.28,
+    "z": 602.02,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Cafe",
+    "aliases": "Love Riley",
+    "accent": "#bb4872"
+  },
+  {
+    "name": "Maison Skalli",
+    "address": "662 N High St",
+    "x": 761.31,
+    "z": 1006.31,
+    "source": "https://columbusunderground.com/maison-skalli-quietly-closes-short-north-location-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Marlow’s Cheesesteaks",
+    "address": "1086 N 4th St",
+    "x": 1121.44,
+    "z": -15.22,
+    "source": "https://budddairyfoodhall.com/",
+    "kind": "Restaurant",
+    "aliases": "Marlow's Cheesesteaks"
+  },
+  {
+    "name": "Marlow’s Cheesesteaks",
+    "address": "59 Spruce St",
+    "x": 668.25,
+    "z": 1424.7,
+    "source": "https://northmarket.org/merchant/marlows-cheesesteaks/",
+    "kind": "Restaurant",
+    "aliases": "Marlow’s Cheesesteaks North Market"
+  },
+  {
+    "name": "Messobe",
+    "address": "1223 Goodale Blvd",
+    "x": -2071.26,
+    "z": 1171.86,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "aliases": "Nile Vegan|Flare",
+    "accent": "#a86323"
+  },
+  {
+    "name": "Mid High Market",
+    "address": "1758 N High St",
+    "x": 383.33,
+    "z": -1471.76,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1019",
+    "kind": "Shop"
+  },
+  {
+    "name": "Mitchell's Steakhouse",
+    "address": "45 N 3rd St",
+    "x": 1160.65,
+    "z": 2377.03,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Mizu No Kaori",
+    "address": "495 S 4th St",
+    "x": 1486.2,
+    "z": 3617.32,
+    "source": "https://columbusunderground.com/german-village-home-to-new-ramen-restaurant-ak1/",
+    "kind": "Restaurant",
+    "aliases": "Mizuno Kaori",
+    "accent": "#34585d"
+  },
+  {
+    "name": "Mochinut",
+    "address": "994 W 5th Ave",
+    "x": -1769.5,
+    "z": -390.08,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1078",
+    "kind": "Cafe"
+  },
+  {
+    "name": "Modern Southern Table",
+    "address": "1086 N 4th St",
+    "x": 1148.89,
+    "z": -33.02,
+    "source": "https://budddairyfoodhall.com/",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Nada",
+    "address": "220 W Nationwide Blvd",
+    "x": 360.34,
+    "z": 1831.82,
+    "source": "https://www.arenadistrict.com/news/viva-mexican-kitchen-opens-in-arena-district/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Noodles & Company",
+    "address": "1390 W 5th Ave",
+    "x": -2674.29,
+    "z": -434.33,
+    "source": "https://locations.noodles.com/oh/columbus/1390-w-5th-ave",
+    "kind": "Restaurant",
+    "aliases": "Noodles World Kitchen"
+  },
+  {
+    "name": "North Market Butchery",
+    "address": "59 Spruce St",
+    "x": 656.11,
+    "z": 1424.72,
+    "source": "https://northmarket.org/merchant/north-market-butchery/",
+    "kind": "Shop",
+    "aliases": "COLO Butcher & Deli"
+  },
+  {
+    "name": "Ochoa Mexican Grill",
+    "address": "113 E Main St",
+    "x": 1344.02,
+    "z": 3187.46,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "aliases": "Ochoa",
+    "accent": "#b54d2c"
+  },
+  {
+    "name": "Ohio State Team Shop",
+    "address": "9 E 15th Ave",
+    "x": 375.12,
+    "z": -1651.59,
+    "source": "https://ohiostatebuckeyes.com/news/2025/5/28/general-ohio-state-team-shop-expands-with-new-campus-area-location",
+    "kind": "Shop",
+    "aliases": "University Square South Team Shop",
+    "accent": "#bb1624"
+  },
+  {
+    "name": "Omega Artisan Bakery",
+    "address": "59 Spruce St",
+    "x": 642.42,
+    "z": 1490.55,
+    "source": "https://columbusunderground.com/littletons-market-bakery-opening-at-north-market-downtown-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Pablo’s Havana Café",
+    "address": "710 Grandview Crossing Way",
+    "x": -2369.91,
+    "z": 1392.84,
+    "source": "https://thelittlegrandmarket.com/eat",
+    "kind": "Restaurant",
+    "aliases": "Pablo's Havanna Cafe"
+  },
+  {
+    "name": "Parable",
+    "address": "149 S High St",
+    "x": 1003.3,
+    "z": 2889.66,
+    "source": "https://breakfastwithnick.com/2025/12/23/what-opened-what-closed-and-what-moved-or-expanded-in-2025/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Paris Baguette",
+    "address": "1369 W Lane Ave",
+    "x": -2969.15,
+    "z": -2415.1,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1093",
+    "kind": "Cafe"
+  },
+  {
+    "name": "Park Service Coffee",
+    "address": "19 W Russell St",
+    "x": 700.67,
+    "z": 1065.78,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Park Service Coffee",
+    "address": "36 E Lincoln St",
+    "x": 807.55,
+    "z": 884.7,
+    "source": "https://columbusunderground.com/new-daytime-cafe-launches-inside-metsis-ak1/",
+    "kind": "Cafe",
+    "accent": "#2d674c"
+  },
+  {
+    "name": "Park Street Poultry & Game",
+    "address": "59 Spruce St",
+    "x": 656.11,
+    "z": 1424.72,
+    "source": "https://columbusunderground.com/north-market-vendor-rebrands-adding-butcher-poultry-prepared-foods-sp1/",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "Penny's Meats",
+    "address": "59 Spruce St",
+    "x": 658.57,
+    "z": 1465.32,
+    "source": "https://columbusunderground.com/north-market-vendor-rebrands-adding-butcher-poultry-prepared-foods-sp1/",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "Pet Valu",
+    "address": "1004 N High St",
+    "x": 644.18,
+    "z": 232.55,
+    "source": "https://shortnorth.com/AtoZDirectoryClosed.html",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "Pie of the Tiger",
+    "address": "674 N High St",
+    "x": 754.01,
+    "z": 978.55,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Piece of Cake",
+    "address": "772 N High St",
+    "x": 747.75,
+    "z": 753.47,
+    "source": "https://columbusunderground.com/abrupt-closure-for-long-running-short-north-bakery-sp1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Pitaya",
+    "address": "1618 N High St",
+    "x": 435.74,
+    "z": -1144.5,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/647",
+    "kind": "Shop"
+  },
+  {
+    "name": "Pizza Rustica",
+    "address": "17 S High St",
+    "x": 955.0,
+    "z": 2577.74,
+    "source": "https://columbusunderground.com/50-bars-and-restaurants-in-columbus-that-closed-in-2024-ak1/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Pizzeria Padrino",
+    "address": "20 E 13th Ave",
+    "x": 433.59,
+    "z": -1443.29,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1059",
+    "kind": "Restaurant",
+    "aliases": "Pizza Padrino"
+  },
+  {
+    "name": "PJ's",
+    "address": "15 E Frambes Ave",
+    "x": 313.1,
+    "z": -2200.23,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "PJ's Sandwiches",
+    "address": "15 E Frambes Ave",
+    "x": 313.23,
+    "z": -2199.96,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Plantain Café",
+    "address": "77 E Gay St",
+    "x": 1142.33,
+    "z": 2366.57,
+    "source": "https://columbusunderground.com/gay-street-area-hit-hard-by-four-restaurant-closures-sp1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Pokebap",
+    "address": "1086 N 4th St",
+    "x": 1131.14,
+    "z": -16.62,
+    "source": "https://budddairyfoodhall.com/wp-content/uploads/2025/06/Budd-Dairy-Food-Hall-swaps-vendors-Ravellos-Coffee-opens.pdf",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Preston’s: A Burger Joint",
+    "address": "710 Grandview Crossing Way",
+    "x": -2363.7,
+    "z": 1378.0,
+    "source": "https://thelittlegrandmarket.com/eat",
+    "kind": "Restaurant",
+    "accent": "#b12b36"
+  },
+  {
+    "name": "Pure Green Juice Bar",
+    "address": "1475 N High St",
+    "x": 448.93,
+    "z": -818.56,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1057",
+    "kind": "Cafe",
+    "accent": "#28794c"
+  },
+  {
+    "name": "Red Rabbit Ramen",
+    "address": "1282 Essex Ave",
+    "x": 2131.0,
+    "z": -587.83,
+    "source": "https://www.aol.com/articles/relocating-earlier-central-ohio-ramen-143000000.html",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "SAGE",
+    "address": "114 N 3rd St",
+    "x": 1177.25,
+    "z": 2235.14,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "aliases": "Rishi Sushi Kitchen & Bar|Rishi Sushi",
+    "accent": "#455343"
+  },
+  {
+    "name": "Savvy Sliders",
+    "address": "2106 N High St",
+    "x": 272.12,
+    "z": -2257.03,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Seoul Food on the Go",
+    "address": "710 Grandview Crossing Way",
+    "x": -2373.79,
+    "z": 1391.32,
+    "source": "https://thelittlegrandmarket.com/eat",
+    "kind": "Restaurant",
+    "aliases": "Seoul Food"
+  },
+  {
+    "name": "Sexton’s Pizza",
+    "address": "710 Grandview Crossing Way",
+    "x": -2423.64,
+    "z": 1370.62,
+    "source": "https://thelittlegrandmarket.com/eat",
+    "kind": "Restaurant",
+    "aliases": "Sextons Pizza",
+    "accent": "#a7272c"
+  },
+  {
+    "name": "Shake No. 8",
+    "address": "1537 N High St",
+    "x": 427.18,
+    "z": -950.82,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/990",
+    "kind": "Cafe",
+    "aliases": "Shake No Eight"
+  },
+  {
+    "name": "Sweetwaters Coffee & Tea",
+    "address": "15 E 17th Ave",
+    "x": 348.07,
+    "z": -1863.67,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/966",
+    "kind": "Cafe",
+    "accent": "#aa2137"
+  },
+  {
+    "name": "Taesty's",
+    "address": "710 Grandview Crossing Way",
+    "x": -2363.7,
+    "z": 1378.0,
+    "source": "https://thelittlegrandmarket.com/eat",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "Tasi",
+    "address": "680 N Pearl St",
+    "x": 823.46,
+    "z": 945.92,
+    "source": "https://columbusunderground.com/caffe-pelino-to-open-in-short-north-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "The Boat House at Confluence Park",
+    "address": "679 W Spring St",
+    "x": -523.56,
+    "z": 2243.66,
+    "source": "https://www.boathouserestaurantoh.com/",
+    "kind": "Restaurant",
+    "aliases": "Confluence Park Restaurant",
+    "accent": "#375b71"
+  },
+  {
+    "name": "The Brown Sugar Collab",
+    "address": "664 N High St",
+    "x": 760.7,
+    "z": 1001.11,
+    "source": "https://columbusunderground.com/shop-talk-short-north-home-to-new-scent-boutique-ak1/",
+    "kind": "Shop",
+    "aliases": "Rose Bredl",
+    "accent": "#874536"
+  },
+  {
+    "name": "The Cheesecake Girl",
+    "address": "1086 N 4th St",
+    "x": 1119.1,
+    "z": -28.47,
+    "source": "https://budddairyfoodhall.com/",
+    "kind": "Cafe",
+    "aliases": "Bdfh/ Stall 10",
+    "accent": "#962d58"
+  },
+  {
+    "name": "The Jerk Spot",
+    "address": "1086 N 4th St",
+    "x": 1106.03,
+    "z": -25.21,
+    "source": "https://budddairyfoodhall.com/",
+    "kind": "Restaurant",
+    "aliases": "Hatch – The Jerk Spot",
+    "accent": "#456c3d"
+  },
+  {
+    "name": "The Pearl Market",
+    "address": "N Pearl St & E Gay St",
+    "x": 1041.95,
+    "z": 2436.56,
+    "source": "https://breakfastwithnick.com/2025/12/23/what-opened-what-closed-and-what-moved-or-expanded-in-2025/",
+    "kind": "Shop",
+    "closed": true
+  },
+  {
+    "name": "The Plant Gays",
+    "address": "1257 Grandview Ave",
+    "x": -2824.05,
+    "z": 177.83,
+    "source": "https://www.theplantgays.com/shop",
+    "kind": "Shop",
+    "accent": "#3b744a"
+  },
+  {
+    "name": "The Purple Door Cafe",
+    "address": "1393 N 4th St",
+    "x": 1067.07,
+    "z": -729.79,
+    "source": "https://columbusunderground.com/zoras-house-announces-cafe-closure-and-staff-reduction-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Tikka N Kabab",
+    "address": "2412 N High St",
+    "x": 161.18,
+    "z": -2952.57,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1079",
+    "kind": "Restaurant",
+    "aliases": "Tikka & Kebab"
+  },
+  {
+    "name": "Uncle Frico’s Pizza",
+    "address": "200 W Lane Ave",
+    "x": -299.26,
+    "z": -2385.53,
+    "source": "https://www.columbusnavigator.com/new-restaurants-columbus/",
+    "kind": "Restaurant",
+    "accent": "#c34620"
+  },
+  {
+    "name": "University Flower Shop",
+    "address": "254 W 10th Ave",
+    "x": -177.16,
+    "z": -1051.74,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/216",
+    "kind": "Shop"
+  },
+  {
+    "name": "Vivi Bubble Tea",
+    "address": "2408 N High St",
+    "x": 163.83,
+    "z": -2938.6,
+    "source": "https://buckid.osu.edu/merchants/Home/Details/1021",
+    "kind": "Cafe"
+  },
+  {
+    "name": "Woodhouse Vegan",
+    "address": "19 W Russell St",
+    "x": 716.88,
+    "z": 1063.64,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Yats",
+    "address": "1386 Grandview Ave",
+    "x": -2777.34,
+    "z": -107.38,
+    "source": "https://www.columbusnavigator.com/columbus-restaurants-closures/",
+    "kind": "Restaurant",
+    "closed": true
+  },
+  {
+    "name": "ZC Tea",
+    "address": "808 N High St",
+    "x": 725.92,
+    "z": 673.8,
+    "source": "https://columbusunderground.com/zc-tea-brings-matcha-to-moxy-ak1/",
+    "kind": "Cafe",
+    "aliases": "ZenCha Tea Salon|ZC Tea House",
+    "accent": "#42684e"
+  },
+  {
+    "name": "ZenCha Tea Salon",
+    "address": "982 N High St",
+    "x": 653.82,
+    "z": 289.87,
+    "source": "https://columbusunderground.com/zc-tea-brings-matcha-to-moxy-ak1/",
+    "kind": "Cafe",
+    "closed": true
+  },
+  {
+    "name": "Zoup!",
+    "address": "41 S High St",
+    "x": 967.88,
+    "z": 2668.9,
+    "source": "https://columbusunderground.com/trio-of-restaurants-announce-closures-sp1/",
+    "kind": "Restaurant",
+    "closed": true
+  }
+]

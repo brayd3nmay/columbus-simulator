@@ -1,0 +1,1665 @@
+[
+  {
+    "name": "Press Pub on 5th",
+    "address": "1505 W 5th Ave",
+    "x": -2957.62,
+    "z": -423.46,
+    "source": "https://www.presscolumbus.com/contact-press/"
+  },
+  {
+    "name": "Yogi’s Bar & Grill",
+    "address": "955 W 5th Ave",
+    "x": -1664.75,
+    "z": -332.89,
+    "source": "https://yogiscolumbus.com/contact/",
+    "aliases": "Yogis",
+    "accent": "#ca482e"
+  },
+  {
+    "name": "Endeavor Brewing & Spirits",
+    "address": "909 W 5th Ave",
+    "x": -1571.88,
+    "z": -325.1,
+    "source": "https://uppergrandviewrecord.com/articles/endeavor-brewing-closes-grandview-area-taproom-oct-29-mvknkgla",
+    "aliases": "Endeavor Brewing Company",
+    "closed": true
+  },
+  {
+    "name": "Service Bar",
+    "address": "1230 Courtland Ave",
+    "x": 626.24,
+    "z": -287.99,
+    "source": "https://www.opentable.com/restaurant/profile/990829",
+    "aliases": "Middle West Spirits"
+  },
+  {
+    "name": "Bada Bean Bada Booze",
+    "address": "535 W 5th Ave",
+    "x": -702.04,
+    "z": -278.94,
+    "source": "https://www.badabeanbadabooze.com/locations/",
+    "aliases": "Harrison West",
+    "accent": "#b26c39"
+  },
+  {
+    "name": "The Vic Village Tavern",
+    "address": "251 W 5th Ave",
+    "x": -43.54,
+    "z": -251.78,
+    "source": "https://www.thevvtavern.com/about",
+    "aliases": "Vic Village Tavern"
+  },
+  {
+    "name": "Players Cafe",
+    "address": "17 W 5th Ave",
+    "x": 503.56,
+    "z": -226.18,
+    "source": "https://playerscafe.com/locations/ohio",
+    "kind": "Shop"
+  },
+  {
+    "name": "DFQ Beer Co.",
+    "address": "1205 N High St",
+    "x": 541.96,
+    "z": -213.33,
+    "source": "https://columbusunderground.com/dfq-beer-relocates-from-short-north-after-less-than-a-year-ak1/",
+    "aliases": "Dafuque on High|Dafuque Beer Company|Two Truths",
+    "closed": true
+  },
+  {
+    "name": "K VIDA!",
+    "address": "119 E 5th Ave",
+    "x": 832.13,
+    "z": -209.07,
+    "source": "https://www.kvidabar.com/",
+    "aliases": "K Vida Modern Mexican Bar|Zaftig Brewing",
+    "accent": "#ce7031"
+  },
+  {
+    "name": "Local Cantina",
+    "address": "1423B Grandview Ave",
+    "x": -2798.58,
+    "z": -206.89,
+    "source": "https://www.localcantina.com/grandview",
+    "aliases": "Local Cantina Grandview",
+    "accent": "#d12e4d"
+  },
+  {
+    "name": "Cap City Fine Diner & Bar",
+    "address": "1299 Olentangy River Rd",
+    "x": -1103.92,
+    "z": -161.4,
+    "source": "https://capcityfinediner.com/locations-menus/grandview/",
+    "aliases": "Cap City Grandview",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "BrewDog Short North",
+    "address": "1175 N High St",
+    "x": 552.15,
+    "z": -145.8,
+    "source": "https://homewithhood.com/blog/the-short-norths-storefronts-arent-going-dark-this-year-theyre-changing-shape",
+    "aliases": "BrewDog|OX-B’s|OX-B’s Chicken",
+    "closed": true
+  },
+  {
+    "name": "Midnight Hookah",
+    "address": "1167 Mount Pleasant Ave",
+    "x": 659.11,
+    "z": -143.36,
+    "source": "https://www.shisha.com/listing/ohio/columbus/midnight-hookah-lounge-mediterranean-cuisines/",
+    "aliases": "Midnight Hookah Lounge"
+  },
+  {
+    "name": "The Wag",
+    "address": "1330 Norton Ave",
+    "x": -1692.45,
+    "z": -143.32,
+    "source": "https://www.itsthewag.com/",
+    "aliases": "The Wag Dog Bar"
+  },
+  {
+    "name": "Skully’s Music-Diner",
+    "address": "1151 N High St",
+    "x": 558.53,
+    "z": -100.83,
+    "source": "https://www.ticketmaster.com/skullys-music-diner-tickets-columbus/venue/41608",
+    "aliases": "Skully’s Music Diner|Skullys"
+  },
+  {
+    "name": "Aurora Nightlife",
+    "address": "1025 E 5th Ave",
+    "x": 2965.55,
+    "z": -94.77,
+    "source": "https://614now.com/2026/hot-topics/columbus-shuts-down-east-side-nightclub-following-history-of-crime-and-after-hours-liquor-sales",
+    "aliases": "Starlit Entertainment|Venue on 5th",
+    "closed": true
+  },
+  {
+    "name": "Duecento",
+    "address": "200 E 4th Ave",
+    "x": 1043.72,
+    "z": -85.62,
+    "source": "https://bar200.com/",
+    "aliases": "Bar 200"
+  },
+  {
+    "name": "Seventh Son Brewing",
+    "address": "1101 N 4th St",
+    "x": 1052.46,
+    "z": -50.5,
+    "source": "https://www.seventhsonbrewing.com/info",
+    "aliases": "Seventh Son Brewing Company|Seventh Son",
+    "accent": "#c04b35"
+  },
+  {
+    "name": "Black Sheep",
+    "address": "1124 N High St",
+    "x": 597.67,
+    "z": -39.2,
+    "source": "https://columbusunderground.com/black-sheep-to-close-bar-and-restaurant-space-ak1/",
+    "aliases": "Bristol Republic|Black Sheep Kitchen & Spirits",
+    "closed": true
+  },
+  {
+    "name": "Budd Dairy Food Hall",
+    "address": "1086 N 4th St",
+    "x": 1107.07,
+    "z": -25.37,
+    "source": "https://budddairyfoodhall.com/bars/",
+    "aliases": "Budd Dairy|Main Floor Bar|Rooftop Bar|Second Floor Bar|Simon’s Bar|Hatch Pop Up Kitchen",
+    "accent": "#bc423c"
+  },
+  {
+    "name": "Barrel & Taps",
+    "address": "1380 W 3rd Ave",
+    "x": -2607.58,
+    "z": -17.65,
+    "source": "https://www.barrelandtaps.com/visit",
+    "aliases": "Barrel & Tap"
+  },
+  {
+    "name": "Fours on High",
+    "address": "1120 N High St",
+    "x": 601.08,
+    "z": -17.6,
+    "source": "https://614now.com/2026/food-drink/cant-justify-keeping-our-doors-open-after-deadly-in-short-north-neighboring-bar-announces-closure",
+    "aliases": "Fours|Four’s on High",
+    "closed": true
+  },
+  {
+    "name": "Standard Live",
+    "address": "1112 N High St",
+    "x": 602.93,
+    "z": -4.42,
+    "source": "https://standardhall.com/live/",
+    "aliases": "Short North Food Hall",
+    "accent": "#bb5335"
+  },
+  {
+    "name": "Grandview Café",
+    "address": "1455 W 3rd Ave",
+    "x": -2783.58,
+    "z": -2.28,
+    "source": "https://www.grandviewcafe.com/contact",
+    "aliases": "Grandview Cafe",
+    "accent": "#345a48"
+  },
+  {
+    "name": "Byrne’s Pub",
+    "address": "1248 W 3rd Ave",
+    "x": -2304.68,
+    "z": 4.23,
+    "source": "https://byrnespub.com/contact/",
+    "accent": "#18714a"
+  },
+  {
+    "name": "Woodlands Tavern",
+    "address": "1200 W 3rd Ave",
+    "x": -2178.8,
+    "z": 5.68,
+    "source": "https://woodlandstavern.com/",
+    "aliases": "Woodland’s Tavern"
+  },
+  {
+    "name": "Standard Hall",
+    "address": "1100 N High St",
+    "x": 606.98,
+    "z": 22.24,
+    "source": "https://standardhall.com/contact/",
+    "aliases": "Standard Complex",
+    "accent": "#b74935"
+  },
+  {
+    "name": "The Ohio Taproom",
+    "address": "1291 W 3rd Ave",
+    "x": -2394.39,
+    "z": 26.09,
+    "source": "https://www.theohiotaproom.com/",
+    "aliases": "Ohio Taproom"
+  },
+  {
+    "name": "St. James Tavern",
+    "address": "1057 N 4th St",
+    "x": 1086.39,
+    "z": 39.89,
+    "source": "https://www.poolhalls.org/bar/st-james-tavern-columbus-oh/",
+    "aliases": "St James"
+  },
+  {
+    "name": "Standard Annex",
+    "address": "1088 N High St",
+    "x": 632.76,
+    "z": 45.88,
+    "source": "https://standardannex.com/",
+    "aliases": "Standard VIP",
+    "accent": "#b74935"
+  },
+  {
+    "name": "Privé VIP Lounge",
+    "address": "1079 N High St",
+    "x": 580.44,
+    "z": 53.99,
+    "source": "https://www.aol.com/articles/short-north-bar-shooting-leaves-131448000.html",
+    "aliases": "Prive Members Lounge|Prive"
+  },
+  {
+    "name": "Boom Boom Room",
+    "address": "1084 N High St",
+    "x": 633.97,
+    "z": 54.1,
+    "source": "https://standardannex.com/",
+    "aliases": "The Boom Boom Room",
+    "accent": "#ba3e60"
+  },
+  {
+    "name": "Coldbar",
+    "address": "1049 N 4th St",
+    "x": 1088.99,
+    "z": 58.85,
+    "source": "https://www.columbusnavigator.com/coldbar-italian-village-opens/",
+    "status": "planned"
+  },
+  {
+    "name": "Brothers Drake Meadery",
+    "address": "1025 W 3rd Ave",
+    "x": -1768.45,
+    "z": 61.58,
+    "source": "https://www.brothersdrake.com/",
+    "aliases": "Brothers Drake"
+  },
+  {
+    "name": "Santos",
+    "address": "1079 N High St",
+    "x": 583.72,
+    "z": 74.2,
+    "source": "https://www.santos614.com/",
+    "aliases": "Santos Short North|Chophouse 614|Terrace Bar",
+    "accent": "#46704c"
+  },
+  {
+    "name": "Market Bar Vinoteca",
+    "address": "1306 Grandview Ave",
+    "x": -2789.63,
+    "z": 82.1,
+    "source": "https://www.mbvinoteca.com/grandview_home",
+    "aliases": "Vinoteca Grandview"
+  },
+  {
+    "name": "Zeno’s",
+    "address": "384 W 3rd Ave",
+    "x": -282.96,
+    "z": 119.24,
+    "source": "https://www.zenoscolumbus.com/",
+    "aliases": "Zenos",
+    "accent": "#176551"
+  },
+  {
+    "name": "Saucy Brew Works",
+    "address": "443 W 3rd Ave",
+    "x": -424.07,
+    "z": 131.93,
+    "source": "https://columbusunderground.com/events/saucy-brew-works-columbus-brewpub-coffee-shops-last-day/",
+    "aliases": "Saucy Brew Works Columbus|Saucy Coffee"
+  },
+  {
+    "name": "The Yard Milkshake Bar",
+    "address": "1055 N High St",
+    "x": 594.73,
+    "z": 132.68,
+    "source": "https://www.theyardmilkshakebar.com/",
+    "aliases": "The Yard",
+    "kind": "Cafe"
+  },
+  {
+    "name": "Bodega",
+    "address": "1044 N High St",
+    "x": 624.65,
+    "z": 142.62,
+    "source": "https://www.columbusbodega.com/",
+    "aliases": "Bodega by Cilantro"
+  },
+  {
+    "name": "Tre Kitchen & Bar",
+    "address": "335 W 3rd Ave",
+    "x": -169.24,
+    "z": 147.13,
+    "source": "https://columbusunderground.com/first-look-tre-kitchen-bar-ak1/",
+    "aliases": "Tre",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Oddfellows Liquor Bar",
+    "address": "1038 N High St",
+    "x": 628.64,
+    "z": 160.75,
+    "source": "https://www.oddfellowsbar.com/",
+    "aliases": "Odd Fellows Liquor Bar|Oddfellows",
+    "accent": "#b34336"
+  },
+  {
+    "name": "Drunch Eatery + Bar",
+    "address": "995 N 4th St",
+    "x": 1085.55,
+    "z": 165.93,
+    "source": "https://www.druncheatery.com/hours-contact",
+    "aliases": "Drunch Eatery",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Grandview Theater & Drafthouse",
+    "address": "1247 Grandview Ave",
+    "x": -2824.82,
+    "z": 203.87,
+    "source": "https://www.atomtickets.com/theaters/grandview-theater-drafthouse/42919",
+    "aliases": "Grandview Theatre"
+  },
+  {
+    "name": "The Go Go",
+    "address": "987 N 4th St",
+    "x": 1083.16,
+    "z": 204.88,
+    "source": "https://www.waze.com/live-map/directions/us/oh/columbus/the-go-go?to=place.ChIJ89RUZM6POIgRuoye4_0XSkQ",
+    "aliases": "Go Go",
+    "accent": "#c23467"
+  },
+  {
+    "name": "Thirsty’s Pub on 2nd",
+    "address": "944 N 4th St",
+    "x": 1147.48,
+    "z": 303.17,
+    "source": "https://www.thirstyscolumbus.com/italianvillage",
+    "aliases": "Thirsty’s Pub Italian Village|Little Rock Bar",
+    "accent": "#b83444"
+  },
+  {
+    "name": "Voodoo Brewing Co.",
+    "address": "958 N High St",
+    "x": 656.47,
+    "z": 341.52,
+    "source": "https://columbus.voodoobrewery.com/",
+    "aliases": "Voo Doo Brewing Co|Voodoo Brewery",
+    "accent": "#7058b5"
+  },
+  {
+    "name": "Echo Bar & Lounge",
+    "address": "797 St Clair Ave",
+    "x": 2712.42,
+    "z": 410.71,
+    "source": "https://columbus.legistar.com/LegislationDetail.aspx?GUID=CD26B200-EB0D-4717-B2BC-7E278D277ECB&ID=7720371&Options=&Search=",
+    "aliases": "NV Bar & Lounge"
+  },
+  {
+    "name": "Local Bar",
+    "address": "913 N High St",
+    "x": 616.95,
+    "z": 423.53,
+    "source": "https://shortnorth.org/businesses/local-bar/"
+  },
+  {
+    "name": "Black Brick",
+    "address": "914 N High St",
+    "x": 669.3,
+    "z": 427.64,
+    "source": "https://shortnorth.org/businesses/black-brick/",
+    "aliases": "Black Brick Bar"
+  },
+  {
+    "name": "The Daily Bar",
+    "address": "883 N 4th St",
+    "x": 1120.27,
+    "z": 431.8,
+    "source": "https://thedaily.bar/",
+    "aliases": "Daily Bar",
+    "accent": "#ae5038"
+  },
+  {
+    "name": "Good Night John Boy",
+    "address": "906 N High St",
+    "x": 672.43,
+    "z": 441.85,
+    "source": "https://goodnightjb.com/columbus",
+    "aliases": "Good Night Johnboy",
+    "accent": "#d27334"
+  },
+  {
+    "name": "Welcome to the Farm",
+    "address": "906 N High St",
+    "x": 672.95,
+    "z": 444.82,
+    "source": "https://welcometothefarm.com/",
+    "aliases": "Seesaw Kitchen|WTF",
+    "accent": "#af402c"
+  },
+  {
+    "name": "Galla Park Social",
+    "address": "900 N High St",
+    "x": 674.82,
+    "z": 471.88,
+    "source": "https://gallapark.com/",
+    "aliases": "Galla Park"
+  },
+  {
+    "name": "Bada Bean Bada Booze",
+    "address": "233 E 1st Ave",
+    "x": 1215.26,
+    "z": 500.1,
+    "source": "https://www.badabeanbadabooze.com/location/italian-village/",
+    "aliases": "Italian Village",
+    "accent": "#b26c39"
+  },
+  {
+    "name": "Hoof Hearted Brewery & Kitchen",
+    "address": "850 N 4th St",
+    "x": 1181.75,
+    "z": 508.76,
+    "source": "https://www.bizjournals.com/columbus/news/2024/08/20/italian-village-hoof-hearted-restaurant-closes.html",
+    "aliases": "Hoof Hearted Brewery and Kitchen",
+    "closed": true
+  },
+  {
+    "name": "Arch City Tavern",
+    "address": "862 N High St",
+    "x": 687.35,
+    "z": 555.61,
+    "source": "https://archcitytavern.com/contact-us/",
+    "aliases": "Arch City",
+    "accent": "#af4633"
+  },
+  {
+    "name": "The Derby",
+    "address": "1111 W 1st Ave",
+    "x": -1897.17,
+    "z": 590.79,
+    "source": "https://www.restaurantji.com/oh/grandview-heights/the-derby-grandview-/",
+    "aliases": "The Derby Grandview"
+  },
+  {
+    "name": "Bobcat Sports Bar",
+    "address": "1099 W 1st Ave",
+    "x": -1869.62,
+    "z": 592.82,
+    "source": "https://www.bobcatgrandview.com/",
+    "aliases": "Bobcat Grandview",
+    "accent": "#277653"
+  },
+  {
+    "name": "The Alibi",
+    "address": "843 N High St",
+    "x": 665.11,
+    "z": 604.05,
+    "source": "https://alibicolumbus.com/contact-us",
+    "aliases": "The Alibi Bourbon & Cocktail Lounge|Bourbon & Barley Saloon"
+  },
+  {
+    "name": "DraftKings Sports & Social",
+    "address": "840 N High St",
+    "x": 694.96,
+    "z": 605.71,
+    "source": "https://sportsandsocial.com/columbus/venue/draftkings-sports-social-columbus/",
+    "aliases": "Draft Kings Sports & Social|Sports and Social",
+    "accent": "#31924d"
+  },
+  {
+    "name": "Bar Moxy",
+    "address": "808 N High St",
+    "x": 709.01,
+    "z": 676.34,
+    "source": "https://www.marriott.com/en-us/hotels/cmhox-moxy-columbus-short-north/dining/",
+    "aliases": "Moxy Bar"
+  },
+  {
+    "name": "Mandrake Rooftop",
+    "address": "810 N High St",
+    "x": 707.79,
+    "z": 687.69,
+    "source": "https://www.mandrakerooftop.com/",
+    "aliases": "Mandrake"
+  },
+  {
+    "name": "TownHall",
+    "address": "792 N High St",
+    "x": 718.2,
+    "z": 707.1,
+    "source": "https://www.townhallornowhere.com/contact-us",
+    "aliases": "Town Hall"
+  },
+  {
+    "name": "Wine on High",
+    "address": "789 N High St",
+    "x": 683.27,
+    "z": 723.31,
+    "source": "https://www.wineonhigh.com/contact/",
+    "accent": "#a53654"
+  },
+  {
+    "name": "Union Café",
+    "address": "782 N High St",
+    "x": 724.82,
+    "z": 733.86,
+    "source": "https://www.unioncafe.com/",
+    "aliases": "Union Cafe",
+    "accent": "#c64b7e"
+  },
+  {
+    "name": "Short North Pint House",
+    "address": "780 N High St",
+    "x": 716.7,
+    "z": 745.78,
+    "source": "https://shortnorthpinthouse.com/",
+    "aliases": "The Pint House|Pint House",
+    "accent": "#b98733"
+  },
+  {
+    "name": "Axis Nightclub",
+    "address": "775 N High St",
+    "x": 653.06,
+    "z": 764.87,
+    "source": "https://www.axisonhigh.com/",
+    "aliases": "Axis on High|Axis",
+    "accent": "#7d49aa"
+  },
+  {
+    "name": "Half Baked",
+    "address": "765 N High St",
+    "x": 690.21,
+    "z": 767.53,
+    "source": "https://stepoutcolumbus.com/business/half-baked/",
+    "aliases": "Pocket Bar|Half Baked Brew",
+    "accent": "#427741"
+  },
+  {
+    "name": "Homage Bar",
+    "address": "750 N High St",
+    "x": 724.41,
+    "z": 799.45,
+    "source": "https://www.hilton.com/en/hotels/cmhclgu-graduate-columbus/dining/?y_source=1_MTA2Njc4ODcxOC00ODMtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
+    "aliases": "Graduate Columbus"
+  },
+  {
+    "name": "City Tavern",
+    "address": "697 N 4th St",
+    "x": 1182.47,
+    "z": 857.71,
+    "source": "https://citytaverncolumbus.com/"
+  },
+  {
+    "name": "Mike’s Grill",
+    "address": "724 N High St",
+    "x": 735.77,
+    "z": 874.1,
+    "source": "https://shortnorth.org/businesses/mikes-grill/"
+  },
+  {
+    "name": "Ginger Rabbit",
+    "address": "17 Buttles Ave",
+    "x": 674.35,
+    "z": 878.65,
+    "source": "https://www.gingerrabbitjazz.com/",
+    "aliases": "Ginger Rabbit Jazz Lounge",
+    "accent": "#d87531"
+  },
+  {
+    "name": "Lincoln Social Rooftop",
+    "address": "711 N High St",
+    "x": 714.18,
+    "z": 904.95,
+    "source": "https://lincolnsocialrooftop.com/hours-location/",
+    "aliases": "Lincoln Social",
+    "accent": "#4d5877"
+  },
+  {
+    "name": "Mac’s Proper Pub",
+    "address": "693 N High St",
+    "x": 718.25,
+    "z": 932.3,
+    "source": "https://www.tripadvisor.com/Restaurant_Review-g50226-d403056-Reviews-Mac_s_a_Proper_Pub-Columbus_Ohio.html",
+    "aliases": "Mac’s Cafe|Mac’s A Proper Pub",
+    "accent": "#236145"
+  },
+  {
+    "name": "Short North Tavern",
+    "address": "674 N High St",
+    "x": 751.47,
+    "z": 980.69,
+    "source": "https://shortnorth.org/businesses/short-north-tavern/",
+    "accent": "#ac352c"
+  },
+  {
+    "name": "Gallery Cocktails & Bites",
+    "address": "642 N High St",
+    "x": 762.96,
+    "z": 1055.59,
+    "source": "https://www.bizjournals.com/columbus/news/2026/10/04/gallery-cocktails-bites-coming-to-the-short-north.html",
+    "aliases": "Gallery Cocktails and Bites",
+    "status": "planned"
+  },
+  {
+    "name": "Bernard’s Tavern",
+    "address": "630 N High St",
+    "x": 766.5,
+    "z": 1079.64,
+    "source": "https://bernardscolumbus.com/contact-us/",
+    "accent": "#30643c"
+  },
+  {
+    "name": "Bar Room",
+    "address": "632 Park St",
+    "x": 637.56,
+    "z": 1099.29,
+    "source": "https://shortnorth.org/businesses/bar-room/",
+    "aliases": "Bar Room at the Pizzuti"
+  },
+  {
+    "name": "Soul at The Joseph",
+    "address": "620 N High St",
+    "x": 770.43,
+    "z": 1104.98,
+    "source": "https://www.soulatthejoseph.com/visit",
+    "aliases": "Soul"
+  },
+  {
+    "name": "Wiseguy Lounge",
+    "address": "608 N High St",
+    "x": 774.29,
+    "z": 1128.6,
+    "source": "https://www.eventbrite.com/e/superior-rye-whiskey-tasting-short-north-columbus-tickets-2005060856998?aff=ebdssbcategorybrowse",
+    "aliases": "Goodfellas Pizzeria"
+  },
+  {
+    "name": "Hofbräuhaus Columbus",
+    "address": "800 Goodale Blvd",
+    "x": -1031.14,
+    "z": 1182.81,
+    "source": "https://www.hofbrauhauscolumbus.com/contact-us/",
+    "aliases": "Hofbrauhaus",
+    "accent": "#215395"
+  },
+  {
+    "name": "High Bank Distillery",
+    "address": "1051 Goodale Blvd",
+    "x": -1663.69,
+    "z": 1201.15,
+    "source": "https://www.highbankco.com/grandview",
+    "aliases": "High Bank Distillery Co."
+  },
+  {
+    "name": "Parlay Sporting Club + Kitchen",
+    "address": "570 N High St",
+    "x": 793.24,
+    "z": 1215.01,
+    "source": "https://parlaycolumbus.com/",
+    "aliases": "Parlay Sporting Club and Kitchen"
+  },
+  {
+    "name": "Callahan’s",
+    "address": "520 Park St",
+    "x": 647.29,
+    "z": 1361.0,
+    "source": "https://www.restaurantji.com/oh/columbus/callahans-columbus-/",
+    "aliases": "Callahan’s Bar & Rooftop|Callahan’s Columbus",
+    "closed": true
+  },
+  {
+    "name": "Astra Rooftop",
+    "address": "517 Park St",
+    "x": 618.26,
+    "z": 1370.01,
+    "source": "https://astracolumbus.com/",
+    "aliases": "Lumin Sky Bar & Kitchen|Lumin Skybar",
+    "accent": "#176e8a"
+  },
+  {
+    "name": "The Little Grand Market Bar",
+    "address": "710 Grandview Crossing Way",
+    "x": -2424.23,
+    "z": 1370.36,
+    "source": "https://thelittlegrandmarket.com/visit/"
+  },
+  {
+    "name": "Spruce Street Sporting",
+    "address": "511 Park St",
+    "x": 617.46,
+    "z": 1383.7,
+    "source": "https://sprucecolumbus.com/",
+    "aliases": "Spruce St Sporting",
+    "accent": "#27784c"
+  },
+  {
+    "name": "Sugar Restaurant & Bar",
+    "address": "504 Park St",
+    "x": 646.19,
+    "z": 1391.62,
+    "source": "https://sugarcolumbus.com/contact/",
+    "aliases": "Granero Lounge",
+    "accent": "#ad506e"
+  },
+  {
+    "name": "Park Street Tavern",
+    "address": "501 Park St",
+    "x": 617.55,
+    "z": 1404.9,
+    "source": "https://parkstreettavern.com/columbus-park-street-tavern-about",
+    "aliases": "Park St Tavern",
+    "accent": "#a54439"
+  },
+  {
+    "name": "Satori Ramen Bar",
+    "address": "59 Spruce St",
+    "x": 654.13,
+    "z": 1418.21,
+    "source": "https://northmarket.org/merchant/satori-ramen-bar/",
+    "aliases": "Satori",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "The Barrel and Bottle",
+    "address": "59 Spruce St",
+    "x": 667.84,
+    "z": 1418.94,
+    "source": "https://northmarket.org/merchant/the-barrel-and-bottle/",
+    "aliases": "The Barrel & Bottle"
+  },
+  {
+    "name": "CBUS Tap Room",
+    "address": "500 N High St",
+    "x": 850.8,
+    "z": 1419.0,
+    "source": "https://columbusconventions.com/attendees/food-convention-center/"
+  },
+  {
+    "name": "Spice Restaurant & Bar",
+    "address": "491 Park St",
+    "x": 616.48,
+    "z": 1426.6,
+    "source": "https://www.comingsoonproject.com/project/spice-restaurant-bar-columbus-afd34f/?f=dImv15JPQJBun4uO",
+    "aliases": "Spice",
+    "status": "planned"
+  },
+  {
+    "name": "Park Street Cantina",
+    "address": "491 Park St",
+    "x": 616.42,
+    "z": 1427.81,
+    "source": "https://columbusunderground.com/spice-restaurant-returning-to-park-street-next-spring-ak1/",
+    "closed": true
+  },
+  {
+    "name": "Novak’s Tavern & Patio",
+    "address": "475 N High St",
+    "x": 790.03,
+    "z": 1441.47,
+    "source": "https://novakstavern.com/location-hours/",
+    "aliases": "Novak’s Tavern",
+    "accent": "#206441"
+  },
+  {
+    "name": "GasWerks",
+    "address": "487 Park St",
+    "x": 602.82,
+    "z": 1444.11,
+    "source": "https://www.gaswerksbar.com/",
+    "aliases": "Gas Werks",
+    "accent": "#bf4428"
+  },
+  {
+    "name": "Barley’s Brewing Company",
+    "address": "467 N High St",
+    "x": 791.47,
+    "z": 1450.95,
+    "source": "https://barleysbrewing.com/",
+    "aliases": "Barley’s Brewing Co",
+    "accent": "#a87837"
+  },
+  {
+    "name": "Denmark on High",
+    "address": "463 N High St",
+    "x": 793.38,
+    "z": 1463.62,
+    "source": "https://www.denmarkonhigh.com/",
+    "aliases": "Denmark"
+  },
+  {
+    "name": "The Escape Room USA",
+    "address": "459 N High St",
+    "x": 794.54,
+    "z": 1471.19,
+    "source": "https://escaperoomusa.com/oh/columbus/lounge",
+    "aliases": "The Escape Room Columbus|Escape Room USA"
+  },
+  {
+    "name": "Brothers Bar & Grill",
+    "address": "477 Park St",
+    "x": 598.69,
+    "z": 1476.79,
+    "source": "https://www.brothersbar.com/columbus",
+    "aliases": "Brothers of Columbus",
+    "accent": "#a92c31"
+  },
+  {
+    "name": "Sacred Palm",
+    "address": "457 N High St",
+    "x": 795.84,
+    "z": 1479.55,
+    "source": "https://www.sacred-palm.com/",
+    "aliases": "The Sacred Palm",
+    "accent": "#149072"
+  },
+  {
+    "name": "Species X Beer Project",
+    "address": "408 N 6th St",
+    "x": 1630.52,
+    "z": 1482.66,
+    "source": "https://columbusunderground.com/species-x-says-goodbye-ak1/",
+    "aliases": "Platform Beer Co.|Platform Brewing",
+    "closed": true
+  },
+  {
+    "name": "BBR",
+    "address": "106 Vine St",
+    "x": 554.52,
+    "z": 1487.8,
+    "source": "https://columbusunderground.com/two-arena-district-bars-closing-next-month-sp1/",
+    "aliases": "BBR Columbus",
+    "closed": true
+  },
+  {
+    "name": "Dahlia Nightclub",
+    "address": "147 Vine St",
+    "x": 472.77,
+    "z": 1501.95,
+    "source": "https://columbusunderground.com/two-arena-district-bars-closing-next-month-sp1/",
+    "aliases": "Dahlia",
+    "closed": true
+  },
+  {
+    "name": "Char Bar",
+    "address": "439 N High St",
+    "x": 803.02,
+    "z": 1523.56,
+    "source": "https://www.columbusnavigator.com/char-bar-reopened/",
+    "accent": "#b1393f"
+  },
+  {
+    "name": "Stories on High",
+    "address": "402 N High St",
+    "x": 842.17,
+    "z": 1571.76,
+    "source": "https://hiltoncolumbusdowntown.com/wp-content/uploads/Private-Dining_Stories.pdf#page=1",
+    "accent": "#8d567b"
+  },
+  {
+    "name": "Moran’s Bar & Grille",
+    "address": "415 N Front St",
+    "x": 642.46,
+    "z": 1580.5,
+    "source": "https://www.moransbarandgrille.com/",
+    "aliases": "The Half Pint|Morans Bar and Grille",
+    "accent": "#317454"
+  },
+  {
+    "name": "Spark",
+    "address": "404 N High St",
+    "x": 843.49,
+    "z": 1585.84,
+    "source": "https://hiltoncolumbusdowntown.com/dining/",
+    "aliases": "Spark Bar"
+  },
+  {
+    "name": "R Bar Arena",
+    "address": "413 N Front St",
+    "x": 645.59,
+    "z": 1589.01,
+    "source": "https://www.rbararena.com/location/r-bar-arena/",
+    "aliases": "R Bar",
+    "accent": "#274178"
+  },
+  {
+    "name": "Woodlands Backyard",
+    "address": "668 Grandview Ave",
+    "x": -2790.67,
+    "z": 1620.94,
+    "source": "https://www.woodlandsbackyard.com/",
+    "aliases": "Woodland’s Backyard"
+  },
+  {
+    "name": "The Big Bang",
+    "address": "401 N Front St",
+    "x": 672.87,
+    "z": 1667.71,
+    "source": "https://614now.com/2021/food-drink/high-energy-dueling-piano-bar-opening-university-district-location-this-weekend",
+    "aliases": "Big Bang Dueling Piano Bar",
+    "closed": true
+  },
+  {
+    "name": "Fanatics Sportsbook",
+    "address": "401 N Front St",
+    "x": 673.73,
+    "z": 1673.04,
+    "source": "https://www.arenadistrict.com/listing/fanatics-sportsbook/",
+    "aliases": "Fanatics Sportsbook Bar",
+    "accent": "#b73746"
+  },
+  {
+    "name": "Big Bar on 2",
+    "address": "350 N High St",
+    "x": 862.96,
+    "z": 1706.34,
+    "source": "https://www.hyatt.com/hyatt-regency/en-US/cmhrc-hyatt-regency-columbus/dining",
+    "aliases": "Big Bar"
+  },
+  {
+    "name": "A&R Music Bar",
+    "address": "391 Neil Ave",
+    "x": 189.49,
+    "z": 1730.55,
+    "source": "https://promowestlive.com/index.php/our-venues/a-and-r-music-bar",
+    "aliases": "A & R Music Bar|Express Live - A & R Music Bar",
+    "accent": "#b93629"
+  },
+  {
+    "name": "Whistle & Keg",
+    "address": "343 N Front St",
+    "x": 684.1,
+    "z": 1743.56,
+    "source": "https://whistlekeg.com/contact",
+    "aliases": "Whistle and Keg"
+  },
+  {
+    "name": "Goodale Station",
+    "address": "77 E Nationwide Blvd",
+    "x": 1040.33,
+    "z": 1793.3,
+    "source": "https://goodalestation.com/",
+    "aliases": "Goodale Station Rooftop"
+  },
+  {
+    "name": "Flatiron Tavern",
+    "address": "129 E Nationwide Blvd",
+    "x": 1184.38,
+    "z": 1800.25,
+    "source": "https://flatirontavern.com/",
+    "aliases": "Flat Iron Tavern"
+  },
+  {
+    "name": "The Kee",
+    "address": "225 Neilston St",
+    "x": 1485.05,
+    "z": 1898.99,
+    "source": "https://www.opentable.com/r/the-kee-columbus",
+    "accent": "#2e6851"
+  },
+  {
+    "name": "No Soliciting",
+    "address": "119 E Chestnut St",
+    "x": 1171.59,
+    "z": 1901.7,
+    "source": "https://stepoutcolumbus.com/business/no-soliciting-bar/"
+  },
+  {
+    "name": "Waves Bar & Kitchen",
+    "address": "828 E Long St",
+    "x": 2805.33,
+    "z": 1933.89,
+    "source": "https://www.restaurants10.com/US/Columbus/109815038875067/Waves-Bar-And-Kitchen",
+    "aliases": "Waves Bar and Kitchen"
+  },
+  {
+    "name": "Betty’s Bar",
+    "address": "435 W Nationwide Blvd",
+    "x": -142.13,
+    "z": 1939.33,
+    "source": "https://stepoutcolumbus.com/business/bettys-bar/"
+  },
+  {
+    "name": "Canabar",
+    "address": "859 E Long St",
+    "x": 2900.15,
+    "z": 1945.07,
+    "source": "https://www.restaurantji.com/oh/columbus/canabar-/",
+    "aliases": "The Canabar"
+  },
+  {
+    "name": "Wolf’s Ridge Brewing",
+    "address": "215 N 4th St",
+    "x": 1255.02,
+    "z": 1964.72,
+    "source": "https://www.wolfsridgebrewing.com/taproom-main",
+    "aliases": "Wolfs Ridge",
+    "accent": "#39624b"
+  },
+  {
+    "name": "Pickle Park + Pub",
+    "address": "600 W Nationwide Blvd",
+    "x": -511.32,
+    "z": 1990.5,
+    "source": "https://www.pickleparkandpub.com/",
+    "aliases": "Pickle Park and Pub",
+    "status": "planned"
+  },
+  {
+    "name": "Bloom Bar",
+    "address": "165 N 5th St",
+    "x": 1392.82,
+    "z": 2067.51,
+    "source": "https://posh.vip/e/haus-of-enjoyment-after-party",
+    "aliases": "FOMO Columbus|Bloombar"
+  },
+  {
+    "name": "Jackie O’s on Fourth",
+    "address": "171 N 4th St",
+    "x": 1274.22,
+    "z": 2082.07,
+    "source": "https://jackieos.com/location/columbus/",
+    "aliases": "Jackie Os Brewery|Jackie O’s",
+    "accent": "#366b41"
+  },
+  {
+    "name": "District West",
+    "address": "145 N 5th St",
+    "x": 1398.54,
+    "z": 2103.07,
+    "source": "https://districtwest614.com/",
+    "accent": "#924d9c"
+  },
+  {
+    "name": "Pins Mechanical Co.",
+    "address": "141 N 4th St",
+    "x": 1279.45,
+    "z": 2128.64,
+    "source": "https://www.pinsbar.com/locations/columbus",
+    "aliases": "Pins Mechanical Company",
+    "accent": "#c2482b"
+  },
+  {
+    "name": "Cure Coffee & Cocktails",
+    "address": "154 N 3rd St",
+    "x": 1158.27,
+    "z": 2129.4,
+    "source": "https://cure614.com/",
+    "aliases": "Cure 614"
+  },
+  {
+    "name": "Slammers",
+    "address": "202 E Long St",
+    "x": 1394.65,
+    "z": 2143.74,
+    "source": "https://slammersbar.com/",
+    "accent": "#bd3663"
+  },
+  {
+    "name": "Elevator Brewery & Draught Haus",
+    "address": "161 N High St",
+    "x": 895.02,
+    "z": 2144.18,
+    "source": "https://www.elevatorbrewing.com/",
+    "aliases": "Elevator Brewing"
+  },
+  {
+    "name": "Taboa",
+    "address": "40 E Long St",
+    "x": 1028.57,
+    "z": 2197.54,
+    "source": "https://www.eventbrite.com/e/columbus-bollywood-comeback-taboa-nightclub-tickets-2005120526471?aff=ebdssbcategorybrowse",
+    "aliases": "Taboa Bar|Taboa Nightclub"
+  },
+  {
+    "name": "The Forum",
+    "address": "144 N Wall St",
+    "x": 849.77,
+    "z": 2201.38,
+    "source": "https://www.forumcolumbus.com/contact",
+    "aliases": "The Forum Columbus",
+    "accent": "#6942bb"
+  },
+  {
+    "name": "Matt & Tony’s Kitchen x Tavern",
+    "address": "340 E Gay St",
+    "x": 1721.48,
+    "z": 2237.13,
+    "source": "https://mattandtonyskitchenandtavern.com/",
+    "aliases": "Matt and Tony’s Kitchen and Tavern"
+  },
+  {
+    "name": "Buckeye Bourbon House",
+    "address": "36 E Gay St",
+    "x": 1032.7,
+    "z": 2348.86,
+    "source": "https://www.buckeyebourbonhouse.com/location/buckeye-bourbon-house/",
+    "accent": "#a97438"
+  },
+  {
+    "name": "Tip Top Kitchen & Cocktails",
+    "address": "73 E Gay St",
+    "x": 1130.93,
+    "z": 2362.6,
+    "source": "https://downtowncolumbus.com/experiences/tip-top-kitchen-cocktails/",
+    "aliases": "Tip Top"
+  },
+  {
+    "name": "Hank’s Low Country Seafood",
+    "address": "6 W Gay St",
+    "x": 918.12,
+    "z": 2364.3,
+    "source": "https://www.hanksseafoodrestaurant.com/location/columbus/",
+    "aliases": "Hanks Seafood & Raw Bar|Hank’s Seafood",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Bar 41",
+    "address": "50 N 3rd St",
+    "x": 1190.71,
+    "z": 2368.81,
+    "source": "https://www.marriott.com/en-us/hotels/cmhbr-renaissance-columbus-downtown-hotel/dining/"
+  },
+  {
+    "name": "The Bluestone",
+    "address": "583 E Broad St",
+    "x": 2304.08,
+    "z": 2370.16,
+    "source": "https://liveatthebluestone.com/contact/",
+    "aliases": "The Bluestone LLC"
+  },
+  {
+    "name": "Pub Mahone",
+    "address": "31 E Gay St",
+    "x": 1038.51,
+    "z": 2376.47,
+    "source": "https://columbusunderground.com/bites-sips-expanding-chains-announce-locations-restaurants-close-plus-bourbon-brunch-more-sp1/",
+    "aliases": "Esco Restaurant and Tapas",
+    "closed": true
+  },
+  {
+    "name": "Latitude 41",
+    "address": "50 N 3rd St",
+    "x": 1193.96,
+    "z": 2392.84,
+    "source": "https://www.marriott.com/en-us/hotels/cmhbr-renaissance-columbus-downtown-hotel/dining/",
+    "aliases": "Renaissance Lattitude 41|Renaissance Latitude 41",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "The Citizens Trust",
+    "address": "11 W Gay St",
+    "x": 903.09,
+    "z": 2396.83,
+    "source": "https://www.thecitizenstrust.com/visit",
+    "aliases": "Citizens Trust",
+    "accent": "#9f7548"
+  },
+  {
+    "name": "Palma’s Tropical Escape",
+    "address": "46 N High St",
+    "x": 969.27,
+    "z": 2409.65,
+    "source": "https://www.tripadvisor.com/Restaurant_Review-g50226-d23555004-Reviews-Palmas_Tropical_Escape-Columbus_Ohio.html",
+    "aliases": "Palmas Tropical Escape"
+  },
+  {
+    "name": "Gemüt Biergarten",
+    "address": "734 Oak St",
+    "x": 2660.33,
+    "z": 2417.43,
+    "source": "https://www.gemutbiergarten.com/",
+    "aliases": "Gemut Biergarten|Gemut Beergarten",
+    "accent": "#317575"
+  },
+  {
+    "name": "AWOL",
+    "address": "49 Parsons Ave",
+    "x": 2580.32,
+    "z": 2420.01,
+    "source": "https://www.awolbar.com/",
+    "aliases": "AWOL Bar|No Attitude Bar and Grill",
+    "accent": "#a73b58"
+  },
+  {
+    "name": "The Attic Comedy Club",
+    "address": "892 Oak St",
+    "x": 3026.36,
+    "z": 2439.76,
+    "source": "https://theatticcomedyclub.com/contact-us"
+  },
+  {
+    "name": "The Olde Oak",
+    "address": "62 Parsons Ave",
+    "x": 2600.8,
+    "z": 2440.91,
+    "source": "https://www.openmiccolumbus.com/MoreInfo/Njg1NiMjIyNURVhU",
+    "aliases": "Olde Oak"
+  },
+  {
+    "name": "Corner Stone Craft Beer & Wine",
+    "address": "61 Parsons Ave",
+    "x": 2581.26,
+    "z": 2449.46,
+    "source": "https://www.cornerstonecolumbus.com/",
+    "aliases": "Corner Stone"
+  },
+  {
+    "name": "Ringside Café",
+    "address": "19 N Pearl St",
+    "x": 1030.44,
+    "z": 2455.61,
+    "source": "https://www.ringsidecolumbus.com/contact-us",
+    "aliases": "Ringside Cafe"
+  },
+  {
+    "name": "The Olde Towne Tavern",
+    "address": "889 Oak St",
+    "x": 3025.44,
+    "z": 2458.26,
+    "source": "https://www.theoldetownetavern.com/visit",
+    "aliases": "Olde Towne Tavern",
+    "accent": "#b43c35"
+  },
+  {
+    "name": "Jungle Juice Bar",
+    "address": "891 Oak St",
+    "x": 3032.16,
+    "z": 2458.54,
+    "source": "https://junglejuicebar2.com/",
+    "aliases": "Jungle Juice Jamaican Bar and Market"
+  },
+  {
+    "name": "The Keep",
+    "address": "50 W Broad St",
+    "x": 832.41,
+    "z": 2529.26,
+    "source": "https://www.thekeepcolumbus.com/contact-us",
+    "aliases": "The Keep Kitchen & Liquor Bar"
+  },
+  {
+    "name": "WitchLab Lounge",
+    "address": "127 N Central Ave",
+    "x": -2288.17,
+    "z": 2739.61,
+    "source": "https://witchlab.com/pages/locationandhours",
+    "aliases": "WitchLab",
+    "accent": "#7243a2"
+  },
+  {
+    "name": "Pat & Gracie’s",
+    "address": "121 S High St",
+    "x": 997.14,
+    "z": 2827.8,
+    "source": "https://patandgracies.com/",
+    "aliases": "Pat and Gracie’s Kitchen x Tavern"
+  },
+  {
+    "name": "Brass Eye",
+    "address": "77 Belle St",
+    "x": 285.71,
+    "z": 2837.57,
+    "source": "https://www.thejuntohotel.com/restaurants-bars/brass-eye/",
+    "accent": "#b6884c"
+  },
+  {
+    "name": "Little West Tavern",
+    "address": "77 Belle St",
+    "x": 287.82,
+    "z": 2850.97,
+    "source": "https://www.littlewesttavern.com/contact/"
+  },
+  {
+    "name": "KC Sports",
+    "address": "195 S High St",
+    "x": 1021.38,
+    "z": 2993.51,
+    "source": "https://kcsportsusa.com/",
+    "kind": "Shop"
+  },
+  {
+    "name": "Land-Grant Extension",
+    "address": "458 W Chapel St",
+    "x": -46.28,
+    "z": 2999.39,
+    "source": "https://landgrantbrewing.com/extension/",
+    "aliases": "The Extension"
+  },
+  {
+    "name": "HydeOut Kitchen & Bar",
+    "address": "201 S High St",
+    "x": 1023.29,
+    "z": 3006.3,
+    "source": "https://www.bizjournals.com/columbus/news/2026/10/04/gallery-cocktails-bites-coming-to-the-short-north.html",
+    "aliases": "Hydeout"
+  },
+  {
+    "name": "The Shapeshifter",
+    "address": "129 McDowell St",
+    "x": -84.0,
+    "z": 3008.46,
+    "source": "https://columbusunderground.com/first-look-the-shapeshifter-opens-in-franklinton-ak1/",
+    "aliases": "Shapeshifter",
+    "accent": "#9444be"
+  },
+  {
+    "name": "The Valley",
+    "address": "238 S 4th St",
+    "x": 1440.48,
+    "z": 3026.83,
+    "source": "https://columbus.legistar.com/LegislationDetail.aspx?GUID=41BADBCD-9099-459E-BAEB-CFD46433163F&ID=7932714&Options=&Search=",
+    "aliases": "Valley Soulz East"
+  },
+  {
+    "name": "614 Bar and Grill",
+    "address": "240 S 4th St",
+    "x": 1441.94,
+    "z": 3037.46,
+    "source": "https://toast.app/r/614-bar-and-grill-249-south-4th-street/order/r-b1ae52a6-9b08-4eb4-9c77-aef4cc8d2a2a",
+    "aliases": "614 Bar & Grill"
+  },
+  {
+    "name": "Land-Grant Brewing Company",
+    "address": "424 W Town St",
+    "x": 45.88,
+    "z": 3040.99,
+    "source": "https://landgrantbrewing.com/taproom/",
+    "aliases": "Land Grant Brewing Company|Land-Grant",
+    "accent": "#228375"
+  },
+  {
+    "name": "The Goat",
+    "address": "219 S High St",
+    "x": 1028.04,
+    "z": 3041.7,
+    "source": "https://www.lcgoat.com/locations/riversouth",
+    "aliases": "The Goat at RiverSouth"
+  },
+  {
+    "name": "Rehab Tavern",
+    "address": "456 W Town St",
+    "x": -24.33,
+    "z": 3051.93,
+    "source": "https://stepoutcolumbus.com/business/rehab-tavern/",
+    "accent": "#aa3526"
+  },
+  {
+    "name": "Strongwater Food & Spirits",
+    "address": "401 W Town St",
+    "x": 83.9,
+    "z": 3063.41,
+    "source": "https://columbusunderground.com/strongwater-restaurant-closes-milos-takes-over-event-space-sp1/",
+    "closed": true
+  },
+  {
+    "name": "16-Bit Bar + Arcade",
+    "address": "254 S 4th St",
+    "x": 1445.67,
+    "z": 3064.63,
+    "source": "https://www.risebrands.com/posts/rise-brands-announces-the-closure-of-16-bit-bar-arcade-in-downtown-columbus",
+    "aliases": "16 Bit",
+    "closed": true
+  },
+  {
+    "name": "BrewDog Franklinton",
+    "address": "463 W Town St",
+    "x": -31.24,
+    "z": 3085.09,
+    "source": "https://614now.com/2026/food-drink/craft-brewery-closes-franklinton-short-north-locations",
+    "aliases": "Brewdog Brewing Co",
+    "closed": true
+  },
+  {
+    "name": "Mainline Bar + Courtyard",
+    "address": "216 E Main St",
+    "x": 1570.5,
+    "z": 3116.98,
+    "source": "https://mainlinebarcourtyardoh.com/",
+    "aliases": "Mainline Bar and Courtyard"
+  },
+  {
+    "name": "Boombox",
+    "address": "188 McDowell St",
+    "x": -40.21,
+    "z": 3133.46,
+    "source": "https://happeningnext.com/event/tribute-to-the-smashing-pumpkins-boombox-soft-open-party-eid3a0e25x6h2",
+    "aliases": "Boom Box",
+    "accent": "#ba268d"
+  },
+  {
+    "name": "Noir Lounge",
+    "address": "15 W Cherry St",
+    "x": 1013.5,
+    "z": 3144.96,
+    "source": "https://www.noircolumbus.com/contact-us.html",
+    "accent": "#863b78"
+  },
+  {
+    "name": "Sweeney’s Walnut Tavern",
+    "address": "500 W Walnut St",
+    "x": -112.89,
+    "z": 3146.11,
+    "source": "https://www.sweeneystavern.com/hours",
+    "aliases": "Walnut Street Tavern|Sweeney’s Tavern"
+  },
+  {
+    "name": "The Cave",
+    "address": "122 E Main St",
+    "x": 1358.86,
+    "z": 3149.44,
+    "source": "https://lampgroupllc.com/cave/",
+    "aliases": "Cave Bar & Lounge"
+  },
+  {
+    "name": "SideBar",
+    "address": "122 E Main St",
+    "x": 1358.86,
+    "z": 3149.44,
+    "source": "https://www.opentable.com/sidebar-columbus",
+    "aliases": "Sidebar Restaurant"
+  },
+  {
+    "name": "Good Land",
+    "address": "510 W Walnut St",
+    "x": -135.2,
+    "z": 3150.92,
+    "source": "https://goodlandohio.com/",
+    "aliases": "Good Land Ohio",
+    "accent": "#697c32"
+  },
+  {
+    "name": "The Walrus",
+    "address": "143 E Main St",
+    "x": 1409.66,
+    "z": 3169.24,
+    "source": "https://www.thewalruscolumbus.com/contact-us/",
+    "accent": "#ba4635"
+  },
+  {
+    "name": "The Main Bar",
+    "address": "16 W Main St",
+    "x": 1017.33,
+    "z": 3199.39,
+    "source": "https://www.bizjournals.com/columbus/news/2021/06/23/main-bar-demolition-approved-but-city-wants-a-red.html",
+    "closed": true
+  },
+  {
+    "name": "Bar Cicchetti",
+    "address": "310 S High St",
+    "x": 1094.68,
+    "z": 3258.41,
+    "source": "https://www.bar-cicchetti.com/"
+  },
+  {
+    "name": "Dempsey’s Food & Spirits",
+    "address": "346 S High St",
+    "x": 1104.75,
+    "z": 3329.93,
+    "source": "https://downtowncolumbus.com/experiences/dempseys-food-spirits/",
+    "aliases": "Dempsey’s",
+    "accent": "#286c44"
+  },
+  {
+    "name": "Huli Huli Tiki Lounge",
+    "address": "22 E Mound St",
+    "x": 1152.25,
+    "z": 3331.39,
+    "source": "https://columbusunderground.com/first-look-huli-huli-opens-downtown-ak1/",
+    "aliases": "Huli Huli|Jury Room",
+    "accent": "#327751"
+  },
+  {
+    "name": "The Patio Grill",
+    "address": "945 Sullivant Ave",
+    "x": -1076.19,
+    "z": 3601.31,
+    "source": "https://directory.franklintonbot.org/browse/listing/the-patio-grill",
+    "aliases": "Patio"
+  },
+  {
+    "name": "Intermission Cocktail Lounge",
+    "address": "491 S 4th St",
+    "x": 1487.98,
+    "z": 3602.62,
+    "source": "https://breakfastwithnick.com/2026/11/12/columbus-restaurant-manjul-coffee-saucy-brew-works/",
+    "aliases": "Intermission"
+  },
+  {
+    "name": "Club 185",
+    "address": "185 E Livingston Ave",
+    "x": 1571.52,
+    "z": 3602.88,
+    "source": "https://club185.com/"
+  },
+  {
+    "name": "Bendi Wok N’ Bar",
+    "address": "277 E Livingston Ave",
+    "x": 1797.5,
+    "z": 3615.81,
+    "source": "https://www.bendiwoknbar.com/germanvillage",
+    "aliases": "Běndì Wok N’ Bar|Bendi Wok & Bar",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Double Happiness",
+    "address": "482 S Front St",
+    "x": 997.61,
+    "z": 3662.23,
+    "source": "https://stepoutcolumbus.com/business/double-happiness/",
+    "accent": "#b64246"
+  },
+  {
+    "name": "Shadowbox Live",
+    "address": "503 S Front St",
+    "x": 978.73,
+    "z": 3718.94,
+    "source": "https://shadowboxlive.org/plan-your-visit/venues/",
+    "aliases": "Up Front|Up Front/Shadowbox Live",
+    "accent": "#a94235"
+  },
+  {
+    "name": "Arepazo",
+    "address": "515 S High St",
+    "x": 1131.13,
+    "z": 3729.0,
+    "source": "https://elarepazolatingrill.com/contact-us/",
+    "aliases": "Arepazo Tapas Bar Grille|El Arepazo Latin Grill",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "VHS Social Club",
+    "address": "520 S Front St",
+    "x": 1009.41,
+    "z": 3735.44,
+    "source": "https://columbusunderground.com/photos-vhs-social-club-launches-in-the-brewery-district-we1/",
+    "aliases": "VHS",
+    "accent": "#9740af"
+  },
+  {
+    "name": "Classic’s Victory’s Sports Bar",
+    "address": "547 S High St",
+    "x": 1140.56,
+    "z": 3792.37,
+    "source": "https://www.restaurantji.com/oh/columbus/classics-victorys-sports-bar-/",
+    "aliases": "Classics Sports Bar|Classics Victorys|Victory’s"
+  },
+  {
+    "name": "Germania",
+    "address": "543 S Front St",
+    "x": 987.18,
+    "z": 3804.09,
+    "source": "https://germaniacolumbus.org/",
+    "aliases": "Germania Singing Society|Germania Singing and Sport Society",
+    "accent": "#2d624e"
+  },
+  {
+    "name": "Beck Tavern",
+    "address": "284 E Beck St",
+    "x": 1836.85,
+    "z": 3815.16,
+    "source": "https://www.becktavern.net/About",
+    "aliases": "Low Beck Tavern"
+  },
+  {
+    "name": "High Beck Tavern",
+    "address": "564 S High St",
+    "x": 1178.23,
+    "z": 3822.63,
+    "source": "https://www.go-ohio.com/High-Beck-Corner-Tavern/",
+    "aliases": "High Beck Corner Tavern"
+  },
+  {
+    "name": "Nocterra Brewing Co.",
+    "address": "516 Maier Pl",
+    "x": 353.62,
+    "z": 3859.09,
+    "source": "https://whatnow.com/columbus/restaurants/nocterra-brewing-pauses-operations-at-powell-columbus-locations/",
+    "aliases": "Nocterra Audubon|Nocterra Brewing",
+    "closed": true
+  },
+  {
+    "name": "Parsons North Brewing Co.",
+    "address": "685 Parsons Ave",
+    "x": 2505.46,
+    "z": 3905.44,
+    "source": "https://www.parsonsnorth.com/contact",
+    "aliases": "Parsons North Brewing Company"
+  },
+  {
+    "name": "Jimmyluka’s Bar & Deli",
+    "address": "677 Parsons Ave",
+    "x": 2501.63,
+    "z": 3943.17,
+    "source": "https://columbusunderground.com/south-side-restaurant-closes-this-week-sp1/",
+    "aliases": "Jimmylukas",
+    "closed": true
+  },
+  {
+    "name": "The Sycamore",
+    "address": "262 E Sycamore St",
+    "x": 1804.3,
+    "z": 3988.22,
+    "source": "https://www.sycamoregv.com/visit",
+    "aliases": "Sycamore"
+  },
+  {
+    "name": "Plank’s Café",
+    "address": "743 Parsons Ave",
+    "x": 2497.32,
+    "z": 4054.43,
+    "source": "https://www.plankscafe.com/",
+    "aliases": "Planks Cafe & Pizzeria"
+  }
+]

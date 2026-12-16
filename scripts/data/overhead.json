@@ -1,0 +1,112 @@
+{
+  "a325765420": {
+    "minHeight": 5.9,
+    "roofHeight": 8.7,
+    "basis": "Dreese–Caldwell skywalk. USGS OH_StatewideP3_5_B21 side and roof returns give about 6.1 and 8.9 m over Neil Avenue. The simulated road is 0.2 m below the foundation datum.",
+    "source": "https://ece.osu.edu/visit-us-0"
+  },
+  "a325765422": {
+    "minHeight": 6.44,
+    "roofHeight": 10.58,
+    "basis": "Dreese–Northwest Garage skywalk. The detailed model uses 6.35 and 10.49 m over the midpoint, derived from USGS OH_StatewideP3_5_B21. That terrain sample is 0.09 m above the foundation datum.",
+    "source": "https://www.openstreetmap.org/way/162882711"
+  },
+  "a347698436": {
+    "minHeight": 10.7,
+    "roofHeight": 14.3,
+    "basis": "Scarlet Skyway between RPAC and PAES. USGS OH_StatewideP3_5_B21 profiles show a slight slope. The two crossing paths average 1 m above the foundation datum.",
+    "source": "https://www.openstreetmap.org/way/173849219"
+  },
+  "a385127852": {
+    "kind": "canopy",
+    "minHeight": 5.49,
+    "roofHeight": 6.2,
+    "basis": "Hyatt Place on Yard Street. The covered driveway has an OSM maximum height of 18 feet. The canopy roof is estimated from USGS OH_StatewideP3_5_B21 returns.",
+    "source": "https://www.openstreetmap.org/way/1194671817"
+  },
+  "a739894834": {
+    "minHeight": 5.9,
+    "roofHeight": 10.2,
+    "basis": "Ross Heart Hospital skywalk over West 10th Avenue. USGS OH_StatewideP3_5_B21 edge and roof returns give about 5.6 and 9.9 m over the street. The garage stair tower has its own footprint.",
+    "source": "https://www.openstreetmap.org/way/369947417"
+  },
+  "a744809480": {
+    "minHeight": 5.2,
+    "roofHeight": 10.3,
+    "basis": "Biomedical Research Tower–Davis Heart and Lung Research Institute skywalk. Estimated from USGS OH_StatewideP3_5_B21 returns over West 12th Avenue.",
+    "source": "https://www.openstreetmap.org/way/372404740"
+  },
+  "a744809482": {
+    "minHeight": 7.8,
+    "roofHeight": 14.6,
+    "basis": "Davis Heart and Lung Research Institute–James Cancer Hospital skywalk. USGS OH_StatewideP3_5_B21 edge returns above the two mapped covered driveways.",
+    "source": "https://www.openstreetmap.org/way/372404741"
+  },
+  "a747408976": {
+    "minHeight": 4.6,
+    "roofHeight": 9.0,
+    "basis": "12th Avenue Garage–Doan Hall skywalk. USGS OH_StatewideP3_5_B21 gives about 5 and 9.4 m over the street, which sits 0.4 m below the foundation datum. The taller landing is outside the street crossing.",
+    "source": "https://www.openstreetmap.org/way/391047206"
+  },
+  "a880811732": {
+    "minHeight": 6.2,
+    "roofHeight": 9.8,
+    "basis": "Skywalk to the garage south of East Hickory Street. USGS OH_StatewideP3_5_B21 edge and roof returns above footway 1308069858.",
+    "source": "https://www.openstreetmap.org/way/440405866"
+  },
+  "a880811736": {
+    "minHeight": 5.4,
+    "roofHeight": 9.4,
+    "basis": "Skywalk across East Hickory Street near North High Street. Estimated from USGS OH_StatewideP3_5_B21 side returns and roof elevation between the adjoining offices.",
+    "source": "https://www.openstreetmap.org/way/440405868"
+  },
+  "a1094359296": {
+    "minHeight": 4.3,
+    "roofHeight": 11.6,
+    "basis": "McPherson–Celeste chemistry skywalk. OSM starts the two-storey span at level one. USGS OH_StatewideP3_5_B21 gives a lower ledge near 4.1 m and roof near 11.4 m above the path.",
+    "source": "https://www.openstreetmap.org/way/547179648"
+  },
+  "a1094359298": {
+    "minHeight": 4.1,
+    "roofHeight": 11.2,
+    "basis": "Celeste–Evans chemistry skywalk. The OSU archives place both chemistry walkways on the same two levels. The underside is inferred from the McPherson span and the roof from USGS OH_StatewideP3_5_B21.",
+    "source": "https://library.osu.edu/documents/university-archives/subject_files/Celeste%2C%20Richard%20F-%20Laboratory%20of%20Chemistry.pdf#page=9"
+  },
+  "a1178007116": {
+    "minHeight": 5.7,
+    "roofHeight": 11.0,
+    "basis": "Grange Insurance headquarters–garage bridge over West Sycamore Street. USGS OH_StatewideP3_5_B21 profile uses the lowest outer beam and roof between the buildings.",
+    "source": "https://smbhinc.com/portfolio-items/grange-insurance-headquarters-parking-garage-pedestrian-bridge/"
+  },
+  "a1180393202": {
+    "minHeight": 6.3,
+    "roofHeight": 9.9,
+    "basis": "Grange Insurance skywalk over South Front Street. USGS OH_StatewideP3_5_B21 edge returns suggest about 7.2 m above the crossing. The street is 0.9 m below the foundation datum.",
+    "source": "https://www.openstreetmap.org/way/590196601"
+  },
+  "a1222608596": {
+    "minHeight": 6.2,
+    "roofHeight": 12.0,
+    "basis": "Franklin County Government Center skywalk over South Front Street. USGS OH_StatewideP3_5_B21 lower edges are about 6 m above the street, below the curved central section.",
+    "source": "https://www.openstreetmap.org/way/441163863"
+  },
+  "a1505342230": {
+    "minHeight": 5.9,
+    "roofHeight": 10.5,
+    "basis": "LeVeque Tower–10 West Broad skywalk. USGS OH_StatewideP3_5_B21 edge and roof returns above North Wall Street and both sidewalks.",
+    "source": "https://www.openstreetmap.org/way/752671115"
+  },
+  "a1528280774": {
+    "minHeight": 8.0,
+    "roofHeight": 12.2,
+    "basis": "The Jeffrey–895 North Sixth Street skywalk. OSM starts the bridge at level two. USGS OH_StatewideP3_5_B21 side returns place the edge about 8 m over the parking aisle.",
+    "source": "https://www.openstreetmap.org/way/764140387"
+  },
+  "a1775227908": {
+    "kind": "canopy",
+    "minHeight": 4.6,
+    "roofHeight": 4.9,
+    "basis": "Courtyard on Yard Street. Estimated from USGS OH_StatewideP3_5_B21 fascia and roof returns over the covered arrival drive.",
+    "source": "https://www.openstreetmap.org/way/1535806452"
+  }
+}

@@ -1,0 +1,1107 @@
+[
+  {
+    "name": "Yellow Springs Brewery",
+    "address": "2855 Indianola Ave",
+    "x": 829.51,
+    "z": -4085.84,
+    "source": "https://www.yellowspringsbrewery.com/locations/columbus",
+    "aliases": "Yellow Springs Brewery Taproom & Kitchen",
+    "accent": "#c77713"
+  },
+  {
+    "name": "Harvest Kitchen & Bar",
+    "address": "2885 N High St",
+    "x": -110.37,
+    "z": -3998.47,
+    "source": "https://www.harvestpizzeria.com/harvest/locations/clintonville",
+    "aliases": "Harvest Pizzeria|Harvest Clintonville",
+    "accent": "#53723c"
+  },
+  {
+    "name": "O’Reilly’s Pub",
+    "address": "2822 N High St",
+    "x": -36.32,
+    "z": -3877.62,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0001917/PR0001815",
+    "aliases": "O'Reily's Irish Pub|O'Reilly's Irish Pub",
+    "accent": "#12634c"
+  },
+  {
+    "name": "Derive Brewing Co.",
+    "address": "2808 N High St",
+    "x": 12.91,
+    "z": -3820.43,
+    "source": "https://www.derivebeer.com/contact",
+    "accent": "#297f91"
+  },
+  {
+    "name": "Sahara Shisha",
+    "address": "20 E Arcadia Ave",
+    "x": 41.94,
+    "z": -3659.88,
+    "source": "https://www.universitydistrict.org/good-ud/saharashisha",
+    "aliases": "Sahara Shi-Sha Cafe",
+    "accent": "#934262"
+  },
+  {
+    "name": "Hounddog’s Pizza",
+    "address": "2657 N High St",
+    "x": -12.84,
+    "z": -3500.72,
+    "source": "https://www.hounddogspizza.com/contact/",
+    "aliases": "Ravari Room",
+    "accent": "#a93820"
+  },
+  {
+    "name": "The Nest Theatre",
+    "address": "2643 N High St",
+    "x": 2.62,
+    "z": -3463.97,
+    "source": "https://www.universitydistrict.org/good-ud/thenest",
+    "accent": "#783770"
+  },
+  {
+    "name": "O’Connor’s Club 20",
+    "address": "20 E Duncan St",
+    "x": 79.22,
+    "z": -3425.18,
+    "source": "https://oconnorsclub20.com/",
+    "aliases": "Club 20",
+    "accent": "#764786"
+  },
+  {
+    "name": "Ace of Cups",
+    "address": "2619 N High St",
+    "x": 12.98,
+    "z": -3411.58,
+    "source": "https://aceofcupsbar.com/contact-us/",
+    "aliases": "Ace of Cups Bar",
+    "accent": "#963631"
+  },
+  {
+    "name": "Casablanca Café & Hookah Bar",
+    "address": "19 E Duncan St",
+    "x": 81.06,
+    "z": -3396.75,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0011510/PR0029039",
+    "accent": "#28448b"
+  },
+  {
+    "name": "Ledo’s Tavern",
+    "address": "2608 N High St",
+    "x": 45.84,
+    "z": -3383.93,
+    "source": "https://ledostavern.com/",
+    "aliases": "Ledo's Lounge",
+    "accent": "#136956"
+  },
+  {
+    "name": "Rambling House Music Bar",
+    "address": "310 E Hudson St",
+    "x": 776.45,
+    "z": -3382.59,
+    "source": "https://www.ramblinghousemusic.com/",
+    "aliases": "The Rambling House",
+    "accent": "#8a3f22"
+  },
+  {
+    "name": "Proof by The Alibi",
+    "address": "2598 N High St",
+    "x": 54.0,
+    "z": -3359.12,
+    "source": "https://columbusunderground.com/first-look-proof-by-the-alibi-ak1/",
+    "aliases": "Bossy Grrl's Pin Up Joint",
+    "accent": "#794920"
+  },
+  {
+    "name": "The Spacebar",
+    "address": "2590 N High St",
+    "x": 57.54,
+    "z": -3349.0,
+    "source": "https://www.spacebarcolumbus.com/directions",
+    "aliases": "Spacebar",
+    "accent": "#553186"
+  },
+  {
+    "name": "Old North Arcade",
+    "address": "2591 N High St",
+    "x": 24.95,
+    "z": -3345.2,
+    "source": "https://www.oldnortharcade.com/columbus",
+    "aliases": "Old North Arcade Bar",
+    "accent": "#be174d"
+  },
+  {
+    "name": "Dirty Dungarees",
+    "address": "2584 N High St",
+    "x": 66.51,
+    "z": -3328.65,
+    "source": "https://www.dirtydungarees.com/contact",
+    "aliases": "Dirty Dungarees Laundromat",
+    "accent": "#093c80"
+  },
+  {
+    "name": "Rumba Café",
+    "address": "2507 Summit St",
+    "x": 999.33,
+    "z": -3307.18,
+    "source": "https://www.columbusrumbacafe.com/contact-us/",
+    "accent": "#9b2919"
+  },
+  {
+    "name": "Understory",
+    "address": "2571 Neil Ave",
+    "x": -164.76,
+    "z": -3270.38,
+    "source": "https://www.understorycbus.com/",
+    "aliases": "Understory Lounge",
+    "accent": "#174f49"
+  },
+  {
+    "name": "Taste of Trini Bar & Grill",
+    "address": "985 E Hudson St",
+    "x": 2403.55,
+    "z": -3242.87,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0003830/PR0053068",
+    "aliases": "T.O.T. Taste of Trini",
+    "accent": "#8a2523"
+  },
+  {
+    "name": "The Blue Danube",
+    "address": "2439 N High St",
+    "x": 99.74,
+    "z": -3003.39,
+    "source": "https://www.thebluedanubehigh.com/contact",
+    "aliases": "The Dube",
+    "accent": "#245da0"
+  },
+  {
+    "name": "Dick’s Den",
+    "address": "2417 N High St",
+    "x": 109.48,
+    "z": -2952.81,
+    "source": "https://www.universitydistrict.org/good-ud/dicksden",
+    "accent": "#812a25"
+  },
+  {
+    "name": "Maya Café & Hookah",
+    "address": "2369 N High St",
+    "x": 129.41,
+    "z": -2840.54,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0020759/PR0053965",
+    "accent": "#342f80"
+  },
+  {
+    "name": "Joey’s Place",
+    "address": "2333 N High St",
+    "x": 137.95,
+    "z": -2760.82,
+    "source": "https://www.joey-place.com/",
+    "accent": "#8d381b"
+  },
+  {
+    "name": "Cazuelas Mexican Cantina",
+    "address": "2321 N High St",
+    "x": 143.98,
+    "z": -2733.42,
+    "source": "https://cazuelasmexicancantina.com/north-campus/",
+    "aliases": "Cazuela Grill|Cazuelas North Campus",
+    "accent": "#bc3823"
+  },
+  {
+    "name": "Café Bourbon Street",
+    "address": "2216 Summit St",
+    "x": 996.33,
+    "z": -2630.53,
+    "source": "https://stepoutcolumbus.com/business/cafe-bourbon-street/",
+    "accent": "#873e2d"
+  },
+  {
+    "name": "The Summit Music Hall",
+    "address": "2210 Summit St",
+    "x": 995.57,
+    "z": -2618.36,
+    "source": "https://thesummitcolumbus.com/",
+    "aliases": "Summit Music Hall",
+    "accent": "#0d566e"
+  },
+  {
+    "name": "Kafe Kerouac",
+    "address": "2250 N High St",
+    "x": 213.8,
+    "z": -2576.95,
+    "source": "https://kafekerouac.com/",
+    "aliases": "Cafe Kerouac",
+    "accent": "#834527"
+  },
+  {
+    "name": "Threes Above High",
+    "address": "2203 N High St",
+    "x": 203.06,
+    "z": -2472.22,
+    "source": "https://threesabovehigh.com/threes",
+    "aliases": "Threes|3s|THR3ES",
+    "accent": "#be1424"
+  },
+  {
+    "name": "The O on Lane",
+    "address": "352 W Lane Ave",
+    "x": -578.93,
+    "z": -2420.04,
+    "source": "https://theoonlane.com/",
+    "aliases": "O on Lane",
+    "accent": "#b0162b"
+  },
+  {
+    "name": "The Thirsty Scholar",
+    "address": "2201 Neil Ave",
+    "x": -205.42,
+    "z": -2409.98,
+    "source": "https://www.thirstyscholarosu.com/",
+    "aliases": "The Thristy Scholar|Thirsty Scholar",
+    "accent": "#186448"
+  },
+  {
+    "name": "The Library Bar",
+    "address": "2169 N High St",
+    "x": 215.02,
+    "z": -2402.61,
+    "source": "https://www.librarybar.com/",
+    "aliases": "The Library|Library Bar",
+    "accent": "#8e1826"
+  },
+  {
+    "name": "Varsity Club",
+    "address": "278 W Lane Ave",
+    "x": -426.92,
+    "z": -2386.45,
+    "source": "https://theoriginalvarsityclub.com/",
+    "aliases": "The Original Varsity Club|The Varsity Club|Varsity Club Inc",
+    "accent": "#a61526"
+  },
+  {
+    "name": "Victory Lap",
+    "address": "200 W Lane Ave",
+    "x": -299.26,
+    "z": -2385.53,
+    "source": "https://www.victorylapbar.com/columbus",
+    "aliases": "The Victory Lap|Victory Lap Columbus|Side Piece Pies",
+    "accent": "#94172f"
+  },
+  {
+    "name": "The Horseshoe Country Bar",
+    "address": "2159 N High St",
+    "x": 218.23,
+    "z": -2373.65,
+    "source": "https://www.universitydistrict.org/good-ud/horsehoecountrybar",
+    "aliases": "The Horseshoe|Horseshoe Country Bar",
+    "accent": "#a02b20"
+  },
+  {
+    "name": "Buffalo Wild Wings",
+    "address": "2151 N High St",
+    "x": 215.0,
+    "z": -2362.64,
+    "source": "https://www.buffalowildwings.com/locations/?q=43215",
+    "aliases": "Buffalo Wild Wings Grill & Bar|B-Dubs",
+    "accent": "#a56a0a"
+  },
+  {
+    "name": "Out-R-Inn",
+    "address": "20 E Frambes Ave",
+    "x": 302.41,
+    "z": -2227.06,
+    "source": "https://www.outrinn.com/",
+    "accent": "#9b2030"
+  },
+  {
+    "name": "Donatos Pizza",
+    "address": "2084 N High St",
+    "x": 282.13,
+    "z": -2201.11,
+    "source": "https://www.thelantern.com/2021/11/donatos-bar-and-basement-offers-underground-entertainment-venue/",
+    "aliases": "Donatos Bar and Basement|Donatos Basement|Club D",
+    "accent": "#a21c20"
+  },
+  {
+    "name": "Simon’s Lounge",
+    "address": "2110 Tuttle Park Pl",
+    "x": -401.23,
+    "z": -2191.9,
+    "source": "https://www.theblackwell.com/2110-restaurant.htm",
+    "aliases": "The Blackwell Inn lobby bar",
+    "accent": "#7d3026"
+  },
+  {
+    "name": "Ruby’s on Summit",
+    "address": "1978 Summit St",
+    "x": 966.58,
+    "z": -2057.6,
+    "source": "https://lovelettertocolumbus.com/ruby-tuesday/",
+    "aliases": "Ruby Tuesday Live|Ruby Tuesday",
+    "accent": "#a21538"
+  },
+  {
+    "name": "Suzi-Cue Pool Hall",
+    "address": "1950 N 4th St",
+    "x": 1178.12,
+    "z": -2004.84,
+    "source": "https://suzicuepoolhall.com/",
+    "aliases": "Suzi Cue|Suzi-Cue Billiards",
+    "accent": "#104e34"
+  },
+  {
+    "name": "Fourth Street Taproom & Kitchen",
+    "address": "1810 N 4th St",
+    "x": 1163.97,
+    "z": -1702.57,
+    "source": "https://www.fourthstreetcolumbus.com/about",
+    "aliases": "4th Street Bar & Grill|4th Street Patio|Fourth Street Bar and Grill|Fourth Street",
+    "accent": "#ac1b2c"
+  },
+  {
+    "name": "Woody’s Tavern",
+    "address": "1739 N High St",
+    "x": 271.08,
+    "z": -1427.46,
+    "source": "https://ohiounion.osu.edu/whats-inside/our-spaces/woodys-tavern/",
+    "aliases": "Woody’s",
+    "accent": "#a51b2d"
+  },
+  {
+    "name": "Midway on High",
+    "address": "1728 N High St",
+    "x": 395.06,
+    "z": -1409.72,
+    "source": "https://midwayonhigh.com/visit",
+    "aliases": "Midway Restaurant and Bar|Midway",
+    "accent": "#a60926"
+  },
+  {
+    "name": "Ethyl & Tank",
+    "address": "19 E 13th Ave",
+    "x": 430.08,
+    "z": -1406.93,
+    "source": "https://www.ethylandtank.com/",
+    "accent": "#a31828"
+  },
+  {
+    "name": "Newport Music Hall",
+    "address": "1722 N High St",
+    "x": 394.77,
+    "z": -1387.65,
+    "source": "https://promowestlive.com/our-venues/newport-music-hall",
+    "aliases": "The Newport",
+    "accent": "#92212b"
+  },
+  {
+    "name": "The Big Bar & Grill",
+    "address": "1716 N High St",
+    "x": 395.32,
+    "z": -1380.82,
+    "source": "https://www.universitydistrict.org/good-ud/bigbar",
+    "aliases": "Big Bar|Big Bar and Grille",
+    "accent": "#ae1f28"
+  },
+  {
+    "name": "14Twenty Bar & Pizza",
+    "address": "1420 Presidential Dr",
+    "x": -2806.7,
+    "z": -1369.21,
+    "source": "https://www.14twentybarandpizza.com/",
+    "accent": "#a51423"
+  },
+  {
+    "name": "Plaza Mexican Grill",
+    "address": "1644 N High St",
+    "x": 423.37,
+    "z": -1208.9,
+    "source": "https://plazamexicangrill.com/",
+    "aliases": "Plaza Mexican Grill & Bar",
+    "accent": "#af401b"
+  },
+  {
+    "name": "Leo’s on the Alley",
+    "address": "25 Chittenden Ave",
+    "x": 460.44,
+    "z": -1177.85,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0017225/PR0040761",
+    "accent": "#214c56"
+  },
+  {
+    "name": "Boom Boom Tacos Tequila & Mezcal",
+    "address": "201 Chittenden Ave",
+    "x": 882.15,
+    "z": -1150.12,
+    "source": "https://www.boomboomtacostequilamezcal.com/campus",
+    "aliases": "Boom Boom Tacos Tequila y Mezcal",
+    "accent": "#a34019"
+  },
+  {
+    "name": "Oldfield’s North Fourth Tavern",
+    "address": "1571 N 4th St",
+    "x": 1093.29,
+    "z": -1143.16,
+    "source": "https://www.universitydistrict.org/good-ud/oldfields",
+    "aliases": "Oldfield's",
+    "accent": "#9f1f20"
+  },
+  {
+    "name": "Ugly Tuna 2",
+    "address": "195 Chittenden Ave",
+    "x": 870.42,
+    "z": -1142.37,
+    "source": "https://www.uglytunasaloona.com/",
+    "aliases": "Ugly Tuna Saloona|Ugly Tuna Saloona 2",
+    "accent": "#056a9b"
+  },
+  {
+    "name": "HangOverEasy",
+    "address": "1646 Neil Ave",
+    "x": -204.4,
+    "z": -1114.76,
+    "source": "https://hangovereasy.com/locations/",
+    "aliases": "Lockwood Investment Group",
+    "accent": "#bf4815"
+  },
+  {
+    "name": "Adriatico’s",
+    "address": "1618 Neil Ave",
+    "x": -196.96,
+    "z": -1055.45,
+    "source": "https://adriaticososu.com/columbus/location/",
+    "aliases": "Adriatico's Pizza",
+    "accent": "#a01a16"
+  },
+  {
+    "name": "Eupouria",
+    "address": "1568 N High St",
+    "x": 492.99,
+    "z": -1018.3,
+    "source": "https://www.eupouria.com/",
+    "aliases": "Eupouria Bar|Eupouria Bar & Patio|Honey Boy Pizza",
+    "accent": "#147079"
+  },
+  {
+    "name": "Dog Haus Biergarten",
+    "address": "1576 N High St",
+    "x": 456.15,
+    "z": -1017.07,
+    "source": "https://locations.doghaus.com/locations/oh/columbus",
+    "aliases": "Dog Haus",
+    "accent": "#652d23"
+  },
+  {
+    "name": "Game Arena",
+    "address": "1554 N High St",
+    "x": 501.12,
+    "z": -998.81,
+    "source": "https://www.game-arena.co/location",
+    "aliases": "Game Arena OSU",
+    "accent": "#453b91"
+  },
+  {
+    "name": "Cazuelas Gateway",
+    "address": "1542 N High St",
+    "x": 463.25,
+    "z": -992.22,
+    "source": "https://cazuelasmexicancantina.com/south-campus-gateway/",
+    "aliases": "Cazuelas Mexican Cantina Gateway",
+    "accent": "#a53317"
+  },
+  {
+    "name": "Meister’s Bar",
+    "address": "1168 Chambers Rd",
+    "x": -2288.26,
+    "z": -980.14,
+    "source": "https://www.experiencecolumbus.com/blog/post/columbus-dive-bars-a-guide-to-dives-and-drinks-in-each-columbus-neighborhood/",
+    "aliases": "Meister's",
+    "accent": "#8a2129"
+  },
+  {
+    "name": "The Torpedo Room",
+    "address": "1550 N High St",
+    "x": 466.5,
+    "z": -977.31,
+    "source": "https://gatewayfilmcenter.org/the-torpedo-room/",
+    "aliases": "Torpedo Room|Gateway Film Center",
+    "accent": "#96501f"
+  },
+  {
+    "name": "The Village Idiot",
+    "address": "1439 N High St",
+    "x": 465.92,
+    "z": -744.79,
+    "source": "https://www.thevillageidiotbar.com/contact-us",
+    "aliases": "Village Idiot",
+    "accent": "#90532b"
+  },
+  {
+    "name": "Natalie’s Grandview",
+    "address": "945 King Ave",
+    "x": -1706.55,
+    "z": -657.9,
+    "source": "https://nataliesgrandview.com/hours-directions/",
+    "aliases": "Natalie's",
+    "accent": "#0d6578"
+  },
+  {
+    "name": "Cordial Cocktail Club & Bottle Shop",
+    "address": "237 King Ave",
+    "x": -60.69,
+    "z": -582.06,
+    "source": "https://cordialcbus.com/",
+    "aliases": "The Bottle Shop|Cordial Cocktail Club|Cordial Bottle Shop",
+    "accent": "#214c41"
+  },
+  {
+    "name": "Echo Spirits Distilling Co.",
+    "address": "985 W 6th Ave",
+    "x": -1770.25,
+    "z": -442.88,
+    "source": "https://echospirits.com/",
+    "aliases": "Echo Spirits",
+    "accent": "#195661"
+  },
+  {
+    "name": "Mickey’s Bar",
+    "address": "1230 W 5th Ave",
+    "x": -2319.64,
+    "z": -415.22,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0001718/PR0001764",
+    "aliases": "Mickey's Old Timers Bar|Mickey's Old Timers Tavern",
+    "accent": "#865426"
+  },
+  {
+    "name": "Saturn’s Sports Bar",
+    "address": "1288 N High St",
+    "x": 544.72,
+    "z": -407.99,
+    "source": "https://stepoutcolumbus.com/business/saturns-sports-bar/",
+    "accent": "#49398a"
+  },
+  {
+    "name": "Buffalo Wild Wings",
+    "address": "968 W 5th Ave",
+    "x": -1723.1,
+    "z": -394.24,
+    "source": "https://www.buffalowildwings.com/locations/?q=43215",
+    "aliases": "Buffalo Wild Wings Grill & Bar|B-Dubs",
+    "accent": "#99600a"
+  },
+  {
+    "name": "Mango’s Café",
+    "address": "21 Smith Pl",
+    "x": 487.76,
+    "z": -334.08,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0002242/PR0047698",
+    "aliases": "Mango's Bar",
+    "accent": "#ae4417"
+  },
+  {
+    "name": "Hashtag Comedy Club",
+    "address": "1253 N High St",
+    "x": 528.79,
+    "z": -320.39,
+    "source": "https://www.hashtagcomedy.com/contact",
+    "aliases": "The Hashtag Comedy Club",
+    "accent": "#a62538"
+  },
+  {
+    "name": "Condado Tacos",
+    "address": "1227 N High St",
+    "x": 535.12,
+    "z": -271.99,
+    "source": "https://locations.condadotacos.com/oh/1227-n-high-st",
+    "aliases": "Condado",
+    "accent": "#933321"
+  },
+  {
+    "name": "North High Brewing Co.",
+    "address": "1125 Cleveland Ave",
+    "x": 1975.6,
+    "z": -265.03,
+    "source": "https://ohiocraftbeer.org/breweries/north-high-brewing-production/",
+    "aliases": "North High Brewing",
+    "accent": "#3c5d4e"
+  },
+  {
+    "name": "Hoof Hearted Brewing",
+    "address": "26 E 5th Ave",
+    "x": 629.66,
+    "z": -255.47,
+    "source": "https://www.hoofheartedbrewing.com/contact/",
+    "aliases": "Hoof Hearted Brewing II",
+    "accent": "#277377"
+  },
+  {
+    "name": "Let Me Roll It",
+    "address": "132 E 5th Ave",
+    "x": 871.47,
+    "z": -231.39,
+    "source": "https://www.letmerollitbar.com/",
+    "aliases": "Let Me Roll It Bar",
+    "accent": "#813565"
+  },
+  {
+    "name": "Café Carmenton",
+    "address": "2281 Kenny Rd",
+    "x": -1961.47,
+    "z": -2303.21,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/caf-carmenton",
+    "kind": "Cafe",
+    "accent": "#8c2033"
+  },
+  {
+    "name": "CFAES Café",
+    "address": "2120 Fyffe Rd",
+    "x": -1275.28,
+    "z": -2259.44,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/cfaes-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "CFAES Cafe Campus Grinds"
+  },
+  {
+    "name": "Juice North",
+    "address": "160 W Woodruff Ave",
+    "x": -105.55,
+    "z": -2212.22,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/juice-north",
+    "kind": "Cafe",
+    "accent": "#8c2033"
+  },
+  {
+    "name": "Connecting Grounds",
+    "address": "160 W Woodruff Ave",
+    "x": -107.86,
+    "z": -2207.56,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/connecting-grounds",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Connecting Grounds & Market|Scott C-Store"
+  },
+  {
+    "name": "ksa Café",
+    "address": "275 W Woodruff Ave",
+    "x": -448.98,
+    "z": -2085.36,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/ksa-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Campus Grinds - Ksa Cafe|Knowlton School of Architecture Café"
+  },
+  {
+    "name": "Oxley’s by the Numbers",
+    "address": "2050 Tuttle Park Pl",
+    "x": -401.89,
+    "z": -1961.47,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/oxleys-by-the-numbers",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Oxley's by the Numbers Café"
+  },
+  {
+    "name": "McPherson Café",
+    "address": "140 W 18th Ave",
+    "x": -29.8,
+    "z": -1952.25,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/mcpherson-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "The Campus Grind - McPherson"
+  },
+  {
+    "name": "Terra Byte Café",
+    "address": "175 W 18th Ave",
+    "x": -113.75,
+    "z": -1852.48,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/terra-byte-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Campus Grinds - Terra Byte Café"
+  },
+  {
+    "name": "Coffey Road Café",
+    "address": "601 Vernon L Tharp St",
+    "x": -1320.28,
+    "z": -1753.6,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/coffey-road-caf-at-vet-med",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Coffey Road Café at Vet Med"
+  },
+  {
+    "name": "Courtside Café",
+    "address": "337 Annie and John Glenn Ave",
+    "x": -508.3,
+    "z": -1586.95,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/courtside-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "RPAC Courtside Cafe"
+  },
+  {
+    "name": "Juice at RPAC",
+    "address": "337 Annie and John Glenn Ave",
+    "x": -530.59,
+    "z": -1584.84,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/juice-rpac",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Juice @ RPAC|Juice 2"
+  },
+  {
+    "name": "Berry Café",
+    "address": "1858 Neil Ave Mall",
+    "x": -283.53,
+    "z": -1571.73,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/berry-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Campus Grinds - Berry Cafe"
+  },
+  {
+    "name": "Crane Café",
+    "address": "1775 College Rd",
+    "x": 169.43,
+    "z": -1498.41,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/crane-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "Campus Grinds - Crane Cafe"
+  },
+  {
+    "name": "Espress-OH",
+    "address": "1739 N High St",
+    "x": 291.38,
+    "z": -1416.75,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/espress-oh",
+    "kind": "Cafe",
+    "accent": "#8c2033"
+  },
+  {
+    "name": "Postle Café",
+    "address": "305 W 12th Ave",
+    "x": -317.0,
+    "z": -1235.65,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/postle-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033"
+  },
+  {
+    "name": "Hamilton Café",
+    "address": "300 W 10th Ave",
+    "x": -270.72,
+    "z": -1078.34,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/hamilton-cafe",
+    "kind": "Cafe",
+    "accent": "#8c2033"
+  },
+  {
+    "name": "Caffeine Element",
+    "address": "376 W 10th Ave",
+    "x": -447.07,
+    "z": -1075.0,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/caffeine-element",
+    "kind": "Cafe",
+    "accent": "#8c2033",
+    "aliases": "The Caffeine Element|Campus Grinds Caffeine Element"
+  },
+  {
+    "name": "Shah’s Halal Food",
+    "address": "2653 N High St",
+    "x": -1.43,
+    "z": -3479.51,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0001913/PR0055417",
+    "aliases": "Shahs Halal|Sushi Time",
+    "accent": "#24538c",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Jimmy John’s",
+    "address": "2165 N High St",
+    "x": 217.04,
+    "z": -2387.25,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0002071/PR0005554",
+    "accent": "#681d1c",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "CHOP5 Salad Kitchen",
+    "address": "1305 W Lane Ave",
+    "x": -2798.4,
+    "z": -2379.2,
+    "source": "https://buckid.osu.edu/merchants/Home/Grid?IsSearchSectionVisible=True",
+    "aliases": "CHOP5 Salads & Bowls",
+    "accent": "#42851f",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "everbowl",
+    "address": "1303 W Lane Ave",
+    "x": -2792.2,
+    "z": -2379.0,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0008829/PR0053903",
+    "accent": "#217560",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Jersey Mike’s",
+    "address": "1293 W Lane Ave",
+    "x": -2772.7,
+    "z": -2377.7,
+    "source": "https://www.jerseymikes.com/2042/columbus-oh",
+    "aliases": "Jersey Mike's Subs",
+    "accent": "#1d4b87",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Tai’s Asian Bistro",
+    "address": "1285 W Lane Ave",
+    "x": -2752.1,
+    "z": -2377.1,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0008570/PR0013526",
+    "aliases": "Tai's Asian Bistro & Sushi",
+    "accent": "#982515",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "PJ’s Sandwiches",
+    "address": "15 E Frambes Ave",
+    "x": 313.23,
+    "z": -2199.96,
+    "source": "https://www.pjssandwiches.com/",
+    "aliases": "PJ's",
+    "accent": "#ab2029",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Bistro 2110",
+    "address": "2110 Tuttle Park Pl",
+    "x": -396.36,
+    "z": -2176.6,
+    "source": "https://www.theblackwell.com/2110-restaurant.htm",
+    "aliases": "2110 at The Blackwell|Blackwell",
+    "accent": "#744129",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Curl Market",
+    "address": "80 W Woodruff Ave",
+    "x": 89.76,
+    "z": -2142.9,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/curl-market",
+    "kind": "Restaurant",
+    "accent": "#b51a22",
+    "aliases": "Curl Patio"
+  },
+  {
+    "name": "Traditions at Scott",
+    "address": "160 W Woodruff Ave",
+    "x": -106.84,
+    "z": -2128.68,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/traditions-at-scott",
+    "kind": "Restaurant",
+    "accent": "#b51a22",
+    "aliases": "Scott House"
+  },
+  {
+    "name": "Donatos at Oxley’s",
+    "address": "2050 Tuttle Park Pl",
+    "x": -400.61,
+    "z": -1985.69,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/donatos-at-oxleys",
+    "kind": "Restaurant",
+    "accent": "#b51a22"
+  },
+  {
+    "name": "Traditions at Morrill",
+    "address": "1900 Cannon Dr",
+    "x": -857.59,
+    "z": -1654.72,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/traditions-at-morrill",
+    "kind": "Restaurant",
+    "accent": "#b51a22",
+    "aliases": "Morrill To Go"
+  },
+  {
+    "name": "Union Market",
+    "address": "1739 N High St",
+    "x": 239.8,
+    "z": -1434.3,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/union-market",
+    "kind": "Restaurant",
+    "accent": "#b51a22"
+  },
+  {
+    "name": "Mirror Lake Eatery",
+    "address": "1760 Neil Ave",
+    "x": -229.04,
+    "z": -1401.08,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/mirror-lake-eatery",
+    "kind": "Restaurant",
+    "accent": "#b51a22"
+  },
+  {
+    "name": "Sloopy’s Diner",
+    "address": "1739 N High St",
+    "x": 244.86,
+    "z": -1366.87,
+    "source": "https://dining.osu.edu/locations/sloopys-hellenic-kitchen",
+    "aliases": "Sloopy's|Hellenic Kitchen|Blenz at Sloopy’s",
+    "accent": "#a61b2a",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Lan Zhou Noodles",
+    "address": "10 E 12th Ave",
+    "x": 422.76,
+    "z": -1323.3,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0009427/PR0036774",
+    "aliases": "Chinese Beef Noodles",
+    "accent": "#933d2b",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "12th Avenue Bread Company",
+    "address": "251 W 12th Ave",
+    "x": -152.67,
+    "z": -1313.94,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/12th-avenue-bread-company",
+    "kind": "Restaurant",
+    "accent": "#b51a22"
+  },
+  {
+    "name": "Traditions at Kennedy",
+    "address": "251 W 12th Ave",
+    "x": -150.63,
+    "z": -1281.86,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/traditions-at-kennedy",
+    "kind": "Restaurant",
+    "accent": "#b51a22",
+    "aliases": "Kennedy Commons"
+  },
+  {
+    "name": "Marketplace on Neil",
+    "address": "1578 Neil Ave",
+    "x": -176.01,
+    "z": -1006.9,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/marketplace-on-neil",
+    "kind": "Restaurant",
+    "accent": "#b51a22",
+    "aliases": "Marketplace Coffee Shop|Blenz at Marketplace on Neil"
+  },
+  {
+    "name": "Taco Bell Cantina",
+    "address": "1525 N High St",
+    "x": 429.43,
+    "z": -927.96,
+    "source": "https://locations.tacobell.com/oh/columbus/1525-n-high-st.html",
+    "aliases": "Taco Bell",
+    "accent": "#674598",
+    "kind": "Restaurant"
+  },
+  {
+    "name": "Vinci Nail Lounge",
+    "address": "1289 W Lane Ave",
+    "x": -2763.3,
+    "z": -2377.5,
+    "source": "https://col-eco-prod.envisionconnect.com/#/pa1/detail/FA0020408/PR0052643",
+    "accent": "#894868",
+    "kind": "Shop"
+  },
+  {
+    "name": "Morrill C-Store",
+    "address": "1900 Cannon Dr",
+    "x": -851.35,
+    "z": -1691.39,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/morrill-c-store",
+    "kind": "Shop",
+    "accent": "#b51a22",
+    "aliases": "Morrill To Go C-Store"
+  },
+  {
+    "name": "Marketplace C-Store",
+    "address": "1578 Neil Ave",
+    "x": -179.51,
+    "z": -1018.45,
+    "source": "https://dining.osu.edu/dms/dininglocations/details/marketplace-c-store",
+    "kind": "Shop",
+    "accent": "#b51a22",
+    "aliases": "Marketplace on Neil C-Store"
+  },
+  {
+    "name": "Jack’s Corner Pub",
+    "address": "2480 Summit St",
+    "x": 1027.45,
+    "z": -3247.01,
+    "source": "https://www.columbus.gov/files/sharedassets/city/v/1/city-attorney/pdf/press/city-attorney-zach-klein-provides-update-on-jack%E2%80%99s-corner-pub-nuisance-property-lawsuit.pdf#page=1",
+    "closed": true
+  },
+  {
+    "name": "Fives Up High",
+    "address": "2375 N High St",
+    "x": 128.44,
+    "z": -2857.44,
+    "source": "https://columbusunderground.com/fours-on-high-to-close-at-end-of-year-ak1/",
+    "aliases": "Fives",
+    "closed": true
+  },
+  {
+    "name": "The Little Bar",
+    "address": "2195 N High St",
+    "x": 186.81,
+    "z": -2432.08,
+    "source": "https://www.thelantern.com/2026/03/the-little-bar-to-close-sunday-for-demolition-after-20-years-of-service/",
+    "aliases": "Little Bar",
+    "closed": true
+  },
+  {
+    "name": "Twos Under High",
+    "address": "2034 N High St",
+    "x": 285.59,
+    "z": -2087.46,
+    "source": "https://threesabovehigh.com/twos-1",
+    "aliases": "Too's Spirits Under High|Twos|2s",
+    "accent": "#a11a2b",
+    "status": "planned"
+  },
+  {
+    "name": "Barrio",
+    "address": "1870 N High St",
+    "x": 344.98,
+    "z": -1712.0,
+    "source": "https://columbusunderground.com/barrio-closes-at-osu-ak1/",
+    "aliases": "Barrio Tacos",
+    "closed": true
+  },
+  {
+    "name": "UNO Night Club",
+    "address": "1770 N High St",
+    "x": 379.16,
+    "z": -1492.86,
+    "source": "https://www.thelantern.com/2025/11/uno-night-club-previously-embattled-campus-bar-bullwinkles-closes/",
+    "aliases": "Bullwinkles|The Warehouse",
+    "closed": true
+  },
+  {
+    "name": "Bier Stube",
+    "address": "234 King Ave",
+    "x": -51.45,
+    "z": -618.89,
+    "source": "https://614now.com/2026/uncategorized/were-working-on-it-bier-stube-shares-reopening-setbacks",
+    "aliases": "Hampton's on King|Junior's Bar & Grill",
+    "accent": "#226149",
+    "status": "planned"
+  },
+  {
+    "name": "Barrio",
+    "address": "1416 W 5th Ave",
+    "x": -2744.74,
+    "z": -435.42,
+    "source": "https://columbusunderground.com/barrio-closes-at-osu-ak1/",
+    "aliases": "Barrio Tacos|Winking Lizard Tavern",
+    "closed": true
+  }
+]
