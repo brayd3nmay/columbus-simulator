@@ -69,7 +69,7 @@
     "status": "complete",
     "sources": [
       "https://columbusfinance.org/wp-content/uploads/2025/01/2024-Minutes-complete.pdf#page=58",
-      "https://columbusunderground.com/hard-hat-tour-grandview-crossing-bw1/",
+      "https://www.bmwgroup.jobs/content/grpw/websites/bmwgroup_jobs/us/en/locations/location-columbus.html",
       "https://maps.columbus.gov/arcgis/rest/services/Imagery/Imagery2025/MapServer"
     ]
   },
@@ -110,6 +110,24 @@
     "sources": [
       "https://columbusfinance.org/wp-content/uploads/2025/01/2024-Minutes-complete.pdf#page=58",
       "https://maps.columbus.gov/arcgis/rest/services/Imagery/Imagery2025/MapServer"
+    ],
+    "outline": [
+      [
+        -2476.74,
+        1161.67
+      ],
+      [
+        -2486.9,
+        1217.28
+      ],
+      [
+        -2395.61,
+        1233.95
+      ],
+      [
+        -2385.45,
+        1178.34
+      ]
     ]
   },
   "a23819599": {
@@ -272,7 +290,8 @@
     "status": "complete",
     "sources": [
       "https://columbusunderground.com/first-look-greenhouse-columbus-bw1/",
-      "https://www.skydb.net/building/86878743/greenhouse-columbus/"
+      "https://www.skydb.net/building/86878743/greenhouse-columbus/",
+      "https://greenhousecolumbus.com/"
     ]
   },
   "a2852184846": {
@@ -314,7 +333,7 @@
     "status": "construction",
     "sources": [
       "https://www.introcolumbus.com/construction-update",
-      "https://www.dlrgroup.com/work/intro-columbus/?trk=article-ssr-frontend-pulse_publishing-image-block"
+      "https://www.dlrgroup.com/work/intro-columbus/"
     ]
   },
   "a1193275044": {
@@ -326,6 +345,72 @@
       "https://designwithma.com/project/blume-on-16th/",
       "https://www.blumeon16th.com/gallery/",
       "https://bluewaterhealthyliving.com/news/national-news/ohio/new-osu-luxury-student-housing-complex-blume-on-16th-nears-completion/"
+    ],
+    "outline": [
+      [
+        482,
+        -1816
+      ],
+      [
+        485,
+        -1811
+      ],
+      [
+        491,
+        -1811
+      ],
+      [
+        491,
+        -1805
+      ],
+      [
+        503,
+        -1805
+      ],
+      [
+        503,
+        -1804
+      ],
+      [
+        516,
+        -1804
+      ],
+      [
+        516,
+        -1806
+      ],
+      [
+        529,
+        -1806
+      ],
+      [
+        529,
+        -1804
+      ],
+      [
+        544,
+        -1804
+      ],
+      [
+        544,
+        -1821
+      ],
+      [
+        548,
+        -1821
+      ],
+      [
+        548,
+        -1847
+      ],
+      [
+        489,
+        -1869
+      ],
+      [
+        478,
+        -1837
+      ]
     ]
   },
   "a2446747438": {
