@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="12" y1="16" x2="31" y2="43" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b482b"/><stop offset=".46" stop-color="#622e1e"/><stop offset="1" stop-color="#351b1a"/>
+    </linearGradient>
+    <linearGradient id="eye" x1="23" y1="18" x2="31" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff0b8"/><stop offset="1" stop-color="#dda561"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="4" fill="#e3233d"/>
+  <g stroke="#fff" stroke-linejoin="round" stroke-width="1.4">
+    <path d="M22 17C16 10 22 6 33 4 33 10 31 16 22 17Z" fill="#69a450"/>
+    <path d="M23 16C31 8 36 10 42 13 36 18 30 20 23 16Z" fill="#427844"/>
+    <path d="M22 16Q22 10 15 7" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M9 21C13 16 18 15 23 15 30 15 35 16 38 23 43 32 36 42 25 42 15 43 4 37 7 26Z" fill="url(#shell)" stroke-width="1.9"/>
+  </g>
+  <path d="M19 28C20 23 25 21 30 22 36 23 39 30 35 34 32 38 24 39 20 35 18 33 18 31 19 28Z" fill="url(#eye)"/>
+  <path d="M12 26Q14 20 20 20" stroke="#ebad85" stroke-linecap="round" stroke-width="2.6"/>
+</svg>

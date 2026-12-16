@@ -1,0 +1,86 @@
+import { searchIndex } from './search'
+import * as T from 'three'
+import { Controller } from './controller'
+import { createWorld } from './world'
+import { controls } from './interface'
+
+async function start() {
+  const canvas=document.querySelector('canvas')!
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+  const loading=document.querySelector<HTMLElement>('#loading')!
+  const progress=loading.querySelector('progress')!
+  const report=(value:number)=>progress.value=value
+  report(14)
+  const compact=matchMedia('(pointer:coarse)').matches||renderer.capabilities.maxTextureSize<8192
+  const world=await createWorld(report,compact)
+  const controls3d=new Controller(world.city,world.occupied,world.vehicle)
+  const params=new URLSearchParams(location.search)
+  const selection=params.get('place')
+  if(selection){
+    const [place]=searchIndex(controls3d.directory)('all',selection,0,-1550)
+    if(place){
+      controls3d.go(place,true)
+      const mode=params.get('mode')
+      if(mode==='walk'||mode==='fly')controls3d.change(mode==='walk'?'Walk':'Fly',true)
+      if(mode==='inside'&&(place.room||place.parent))await controls3d.enter(place)
+    }
+  }
+  const ui=controls(controls3d,world.city)
+  const lighting=params.get('time')
+  if(lighting==='day'||lighting==='night'){
+    const button=document.querySelector<HTMLButtonElement>(lighting==='day'?'[data-time="Day"]':'[data-time="Night"]')
+    button?.click()
+  }
+  let ratio=1,limit=1
+  function resize(){
+    const pixels=compact?1520000:3400000
+    limit=Math.max(.5, Math.min(1.75,devicePixelRatio,Math.sqrt(pixels/(innerWidth*innerHeight))))
+    ratio=limit
+    renderer.setPixelRatio(ratio)
+    renderer.setSize(innerWidth,innerHeight,false)
+    controls3d.resize()
+  }
+  resize()
+  window.addEventListener('resize',resize)
+  let last=0,frames=0,sample=0
+  const render=(now:number)=>{
+    const dt=last?Math.min(.06,(now-last)/1000):0
+    last=now
+    const time=ui(now)
+    controls3d.update(dt)
+    if(controls3d.room){
+      controls3d.room.update?.(dt,controls3d.camera.position.x,controls3d.camera.position.z,time)
+      renderer.render(controls3d.room.scene,controls3d.camera)
+    }
+    else world.render(renderer,controls3d.camera,time,dt,controls3d.mode==='Walk'&&!controls3d.inside&&!controls3d.moving)
+    if(now-sample>2500){
+      const fps=frames*1000/(now-sample)
+      if(sample&&frames>10&&!document.hidden){
+        const next=fps<45?Math.max(Math.min(.65,limit),ratio-.16):fps>57?Math.min(limit,ratio+.07):ratio
+        if(ratio!==next){
+          ratio=next
+          renderer.setPixelRatio(ratio)
+        }
+      }
+      sample=now
+      frames=0
+    }
+    frames++
+    requestAnimationFrame(render)
+  }
+  document.addEventListener('visibilitychange',()=>{sample=last=frames=0;controls3d.clear()})
+  report(94)
+  requestAnimationFrame(now=>{
+    render(now)
+    report(100)
+    document.querySelector<HTMLElement>('#hud')!.hidden=false
+    requestAnimationFrame(()=>loading.hidden=true)
+  })
+}
+
+start().catch(error=>{
+  console.error(error)
+  const loading=document.querySelector<HTMLElement>('#loading')!
+  loading.querySelector('progress')!.remove()
+  loading.querySelector('p')!.textContent='Unable to load Columbus. Check your connection and WebGL 2 support, then reload.'
+})

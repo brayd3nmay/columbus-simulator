@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#131523" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="darkreader-lock" />
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/src/style.css">
+    <title>Ohio State Simulator</title>
+    <meta name="description" content="Explore Ohio State and Columbus in an independent 3D simulator built with OpenStreetMap. Not affiliated with The Ohio State University.">
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D view of Columbus, Ohio" tabindex="0"></canvas>
+    <div id="shade"></div>
+    <div id="loading">
+      <img width="60" height="60" src="/mark.svg" alt="">
+      <strong>Ohio State</strong><span>Simulator</span>
+      <progress max="100" value="5" aria-label="Loading Columbus"></progress>
+      <p>Not affiliated with The Ohio State University</p>
+    </div>
+    <main id="hud" hidden>
+      <header>
+        <button id="home" aria-label="Ohio State Simulator, return to Ohio Stadium" title="Return to Ohio Stadium">
+          <img width="44" height="44" src="/mark.svg" alt="">
+          <span>Ohio State<small>Simulator</small></span>
+        </button>
+        <div id="places">
+          <button class="glass" id="picker" aria-haspopup="dialog" title="Explore places (M)">
+            <i data-lucide="map-pin"></i><span>Ohio Stadium</span><i data-lucide="chevron-down"></i>
+          </button>
+          <span id="zone"></span>
+        </div>
+        <div id="tools">
+          <button class="glass round" hidden id="sound" title="Enable concert audio" aria-label="Concert audio" aria-pressed="false"><i data-lucide="volume-x"></i></button>
+          <button class="glass" id="tour" aria-label="Start city tour" title="Start city tour (T)"><i data-lucide="play"></i><span>Tour</span></button>
+          <div class="glass segmented" id="time" role="group" aria-label="Time of day">
+            <button title="Day" aria-label="Day" data-time="Day"><i data-lucide="sun"></i></button>
+            <button title="Sunset" aria-label="Sunset" data-time="Sunset" aria-pressed="true"><i data-lucide="sunset"></i></button>
+            <button title="Night" aria-label="Night" data-time="Night"><i data-lucide="moon"></i></button>
+          </div>
+          <button class="glass round" id="help" aria-label="Controls and information" title="Controls and information (?)"><i data-lucide="circle-help"></i></button>
+          <button class="glass round" id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)"><i data-lucide="maximize"></i></button>
+        </div>
+      </header>
+      <button id="minimap" class="glass" aria-label="Open city map" title="Open city map (M)">
+        <canvas id="radar" width="400" height="400"></canvas>
+        <span><i data-lucide="expand"></i></span>
+      </button>
+      <div id="panel">
+        <button class="glass" id="enter" hidden><i data-lucide="door-open"></i><span></span><kbd>E</kbd></button>
+        <div id="modes" class="glass segmented" role="group" aria-label="Movement">
+          <button data-mode="Orbit" aria-pressed="true" title="Orbit (1)"><i data-lucide="orbit"></i>Orbit</button>
+          <button data-mode="Fly" title="Fly (2)"><i data-lucide="navigation"></i>Fly</button>
+          <button data-mode="Walk" title="Walk (3)"><i data-lucide="footprints"></i>Walk</button>
+        </div>
+        <button id="exit" class="glass" hidden><i data-lucide="log-out"></i><span>Exit building</span><kbd>Esc</kbd></button>
+        <div id="hint"></div>
+      </div>
+      <div class="glass" id="transport" hidden>
+        <button aria-label="Pause tour" id="play"><i data-lucide="pause"></i></button>
+        <input type="range" aria-label="Tour progress" value="0" step="0.0001" min="0" max="1">
+        <span id="counter"></span>
+        <button id="stop" aria-label="End tour" title="End tour (Esc)"><i data-lucide="x"></i></button>
+      </div>
+      <div id="camera">
+        <button id="compass" class="glass round" title="Face north (N)" aria-label="Face north">
+          <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path fill="#f43a50" d="M17 2L23 18L17 15L11 18Z"/><path fill="#fff" d="M17 32L23 18L17 15L11 18Z"/></svg>
+        </button>
+        <div class="glass" id="zoom">
+          <button id="more" aria-label="Zoom in" title="Zoom in"><i data-lucide="plus"></i></button>
+          <button id="less" aria-label="Zoom out" title="Zoom out"><i data-lucide="minus"></i></button>
+        </div>
+        <button id="spin" class="glass round" title="Auto orbit (R)" aria-label="Auto orbit" aria-pressed="false"><i data-lucide="rotate-3d"></i></button>
+      </div>
+      <div id="stick"><div></div></div>
+      <div id="altitude"><button class="glass round" aria-label="Ascend"><i data-lucide="arrow-up"></i></button><button class="glass round" aria-label="Descend"><i data-lucide="arrow-down"></i></button></div>
+      <footer>
+        <span>Not affiliated with The Ohio State University</span>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </footer>
+    </main>
+    <dialog id="atlas" class="glass" aria-labelledby="atlas-title">
+      <section>
+        <h2 id="atlas-title">Explore Columbus</h2>
+        <label class="search"><i data-lucide="search"></i><input placeholder="Search landmarks, bars, shops…" type="search" id="query" aria-label="Search places" autocomplete="off" /></label>
+        <div id="filters" class="segmented" role="group" aria-label="Place types">
+          <button data-group="all" aria-pressed="true">All places</button>
+          <button data-group="greek">Greek life</button>
+          <button data-group="bars">Bars</button>
+          <button data-group="food">Food &amp; cafés</button>
+          <button data-group="shops">Shops</button>
+          <button data-group="inside"><i data-lucide="door-open"></i>Interiors</button>
+        </div>
+        <div id="results"></div>
+      </section>
+      <div id="mapwrap">
+        <canvas id="map" aria-label="Choose a destination on the map"></canvas>
+        <div id="maptools"><button class="glass round" title="Current location" aria-label="Current location"><i data-lucide="locate-fixed"></i></button><button class="glass round" title="Zoom in" aria-label="Zoom in"><i data-lucide="plus"></i></button><button class="glass round" title="Zoom out" aria-label="Zoom out"><i data-lucide="minus"></i></button></div>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      </div>
+      <button class="close round" aria-label="Close places"><i data-lucide="x"></i></button>
+    </dialog>
+    <dialog id="guide" class="glass" aria-labelledby="help-title">
+      <button class="close round" aria-label="Close help"><i data-lucide="x"></i></button>
+      <h2 id="help-title">Explore the city</h2>
+      <p>Pick a place on the map, fly over Columbus, or walk through a featured doorway to step inside.</p>
+      <dl>
+        <dt>Orbit</dt><dd>Drag to rotate, scroll to zoom. Right-drag or use WASD to pan. Press R to orbit automatically.</dd>
+        <dt>Fly</dt><dd>Drag to look. Use WASD to move, E to climb and Q to descend. Scroll to change speed.</dd>
+        <dt>Walk</dt><dd>Drag to look, use WASD or arrow keys to move and Shift to run. Walk through a doorway or press E nearby to enter. Press Esc to leave.</dd>
+        <dt>Touch</dt><dd>Drag to look around. Pinch to zoom. Use the joystick to walk or fly.</dd>
+        <dt>Shortcuts</dt><dd>1 / 2 / 3 change mode. T starts a city tour, M opens places, F toggles fullscreen, H hides the controls, and N faces north.</dd>
+      </dl>
+      <details>
+        <summary>About this simulation</summary>
+        <p>An independent project. Not affiliated with The Ohio State University. This is a simplified 3D reconstruction of central Columbus. Traffic, lighting and some architecture are simulated. Featured interiors are artistic reconstructions. Shop and bar interiors are illustrative. Residential buildings are exterior models only.</p>
+        <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>, via Geofabrik. The terrain uses <a href="https://gis.franklincountyohio.gov/hosting/rest/services/Elevation/Contours/FeatureServer/layers" target="_blank" rel="noopener">Franklin County’s 2025 LiDAR contours</a> with adjustments for water, roads and foundations. Additional building heights come from the <a href="https://gis.franklincountyohio.gov/hosting/rest/services/BaseMap/Reference_Data/FeatureServer/1" target="_blank" rel="noopener">Franklin County Auditor</a>.</p>
+        <p>Business names combine OpenStreetMap with the <a href="https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3" target="_blank" rel="noopener">City of Columbus restaurant and market directory</a> and local venue listings. Chapter houses use the <a href="https://sfl.osu.edu/housing/" target="_blank" rel="noopener">2026–27 housing list</a> and public chapter sources. Data snapshot <time id="snapshot"></time>. Names, locations and openings may change.</p>
+        <p>Interior models draw on visitor materials from <a href="https://library.osu.edu/building-maps" target="_blank" rel="noopener">Thompson Library</a>, <a href="https://ohiounion.osu.edu/whats-inside/building-maps/" target="_blank" rel="noopener">Ohio Union</a>, the <a href="https://ortonmuseum.osu.edu/about-museum" target="_blank" rel="noopener">Orton Geological Museum</a>, <a href="https://northmarket.org/downtown-merchants/" target="_blank" rel="noopener">North Market</a>, the <a href="https://www.capa.com/ohio-theatre/" target="_blank" rel="noopener">Ohio Theatre</a>, <a href="https://cosi.org/exhibits/" target="_blank" rel="noopener">COSI</a> and the <a href="https://www.ohiostatehouse.org/visit/self-guided-tours" target="_blank" rel="noopener">Ohio Statehouse</a>.</p>
+      </details>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
