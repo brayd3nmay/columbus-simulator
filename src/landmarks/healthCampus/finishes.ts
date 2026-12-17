@@ -17,7 +17,7 @@ const shops={
   banner:'Go Bucks',
 }
 export type Caption=Key|keyof typeof shops
-const titles=[...Object.keys(sites),...Object.keys(shops)] as Caption[]
+const defaults={...Object.fromEntries(Object.entries(sites).map(([key,row])=>[key,row[2]])),...shops}
 const titleHeight=1024
 const columns=6
 
@@ -157,10 +157,9 @@ export function panes(kind:Pane,i:number):UV{
   return [(u+.009)/columns,1-(j+.99)/n,(u+.991)/columns,1-(j+.01)/n]
 }
 
-function lettering(){
+function lettering(captions:Record<string,string>){
   return tile(1024,titleHeight,p=>{
-    for(const [i,key] of titles.entries()){
-      const value=key in sites?sites[key as Key][2]:shops[key as keyof typeof shops]
+    for(const [i,[key,value]] of Object.entries(captions).entries()){
       const text=key==='pizza'?value.toLowerCase():value.toUpperCase()
       p.fillStyle='#fff'
       p.textAlign='center'
@@ -171,15 +170,19 @@ function lettering(){
   })
 }
 
-export function label(key:Caption):UV {
-  const i=titles.indexOf(key)
+function label(i:number):UV {
   const left=(i%2)*.5,y=1-Math.floor(i/2)*80/titleHeight
   return [left+.004,y-.075,left+.496,y-.003]
 }
 
-export function finishes(){
+// Both districts use the same masonry and light atlases. Their lettering
+// occupies separate sheets so each can use the full sign resolution.
+let maps:{day:T.Texture;night:T.Texture;masonry:T.Texture}|undefined
+export function finishes(captions:Record<string,string>=defaults){
+  maps??={day:lights(false),night:lights(true),masonry:bricks()}
+  const keys=Object.keys(captions)
   const options={vertexColors:true,side:T.DoubleSide}
-  const glass=new T.MeshLambertMaterial({...options,map:lights(false),emissiveMap:lights(true),
+  const glass=new T.MeshLambertMaterial({...options,map:maps.day,emissiveMap:maps.night,
     alphaTest:.48,emissiveIntensity:.87,emissive:0xfff5e3})
   glass.userData.night=true
   glass.customProgramCacheKey=()=> 'health-campus-glass'
@@ -197,7 +200,7 @@ export function finishes(){
       #include <opaque_fragment>
     `)
   }
-  const sign=new T.MeshLambertMaterial({...options,map:lettering(),alphaTest:.4,
+  const sign=new T.MeshLambertMaterial({...options,map:lettering(captions),alphaTest:.4,
     emissive:0xffefd9,emissiveIntensity:.53})
   sign.userData.night=true
   sign.customProgramCacheKey=()=> 'health-campus-sign'
@@ -206,8 +209,8 @@ export function finishes(){
       'totalEmissiveRadiance *= diffuseColor.rgb;')
   }
   return {
-    glass, masonry:new T.MeshLambertMaterial({...options,map:bricks()}),
+    glass, masonry:new T.MeshLambertMaterial({...options,map:maps.masonry}),
     solid:new T.MeshLambertMaterial(options),
-    sign,
+    sign,label:(key:string)=>label(keys.indexOf(key)),
   }
 }

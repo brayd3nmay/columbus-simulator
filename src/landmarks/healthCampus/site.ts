@@ -4,7 +4,7 @@ import { elevation } from '../../elevation'
 import { SiteBatch } from '../greek/foundation'
 import { bay, type Bay, type Point } from '../stadium/geometry'
 import { bar } from '../northCampus/structure'
-import { finishes, label, panes, type Pane, type Caption } from './finishes'
+import { finishes, panes, type Pane, type Caption } from './finishes'
 import { sites, type Key } from './sites'
 
 export const N=Math.PI, E=Math.PI/2, S=0, W=-E
@@ -40,40 +40,55 @@ class Near {
   }
 }
 
-export class Site {
-  private m=finishes()
-  readonly solid=new SiteBatch(this.m.solid)
-  readonly glass=new SiteBatch(this.m.glass)
-  readonly brick=new SiteBatch(this.m.masonry)
-  private areas=[new Near(this.m),new Near(this.m),new Near(this.m),new Near(this.m)]
-  private near=this.areas[0]
+type Frame=[east:number,south:number,yaw:number,area:number,datum?:number]
+export class Site<Name extends string=Caption> {
+  private m:ReturnType<typeof finishes>
+  readonly solid:SiteBatch
+  readonly glass:SiteBatch
+  readonly brick:SiteBatch
+  private areas=new Map<number,Near>()
+  private near!:Near
   private building!:Building
-  private key!:Key
+  private key!:Name|Key
   private angle=0
   private grade=0
   base=bay(0,0,0)
   get fine(){return this.near.trim}
 
+  constructor(captions?:Record<string,string>) {
+    this.m=finishes(captions)
+    this.solid=new SiteBatch(this.m.solid)
+    this.glass=new SiteBatch(this.m.glass)
+    this.brick=new SiteBatch(this.m.masonry)
+  }
+
   // One rigid elevation anchor per building in each shared draw batch.
   // SiteBatch supplies the offsets consumed by siteLevels after the collision
   // slices have been built. The foot of each skirt follows the terrain.
-  start(key:Key,b:Building) {
-    const [,,,x,z,yaw]=sites[key]
-    this.near=this.areas[z< -1360?0:z< -1220?1:z< -1050?2:3]
+  start(key:Key,b:Building):void
+  start(key:Name,b:Building,frame:Frame):void
+  start(key:Key|Name,b:Building,frame?:Frame) {
+    if(!frame){
+      const [,,,x,z,yaw]=sites[key as Key]
+      frame=[x,z,yaw,z< -1360?0:z< -1220?1:z< -1050?2:3]
+    }
+    const [x,z,yaw,area]=frame
+    this.near=this.areas.get(area)??new Near(this.m)
+    this.areas.set(area,this.near)
     this.building=b
     this.key=key
     this.angle=yaw
     this.base=bay(x,z,yaw)
-    this.grade=elevation(x,z)
+    this.grade=frame[4]??elevation(x,z)
     for(const batch of [this.fine,this.solid,this.glass,this.brick,this.near.text])batch.start({base:this.grade})
   }
-  finish(){
+  finish(name='Neil Avenue, life and health sciences'){
     const region=new Group()
-    region.name='Neil Avenue, life and health sciences'
+    region.name=name
     this.brick.addTo(region,'Masonry')
     this.solid.addTo(region,'Stone, metal and roofs')
     this.glass.addTo(region,'Glazing and recessed bays')
-    for(const block of this.areas)block.attach(region)
+    for(const block of this.areas.values())block.attach(region)
     return region
   }
 
@@ -181,9 +196,9 @@ export class Site {
     }
     for(const x of positions(n+1,step))this.fine.box(f,x,(y+top)/2,depth+.064,.111,top-y,.15,iron)
   }
-  text(f:Bay,x:number,y:number,d:number,w:number,h:number,color=cream,caption:Caption=this.key) {
+  text(f:Bay,x:number,y:number,d:number,w:number,h:number,color=cream,caption:Caption|Name=this.key) {
     this.near.text.quad(f(x-w/2,y,d),f(x+w/2,y,d),f(x+w/2,y+h,d),f(x-w/2,y+h,d),
-      color,label(caption))
+      color,this.m.label(caption))
   }
   doors(f:Bay,x:number,y:number,d:number,w:number,signed=true) {
     const n=Math.max(1,Math.round(w/2.3))
