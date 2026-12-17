@@ -30,5 +30,537 @@
     "z": 2296.85,
     "status": "planned",
     "source": "https://downtowncolumbus.com/projects-initiatives/ground-floor-growth-project/"
+  },
+  {
+    "name": "Agapé Mediterranean",
+    "address": "855 W 3rd Ave Ste 125",
+    "x": -1362.95,
+    "z": 110.71,
+    "kind": "Restaurant",
+    "aliases": "Agapé Pitas Salads Bowls",
+    "source": "https://eatagape.com/location/grandview-now-open/"
+  },
+  {
+    "name": "Happy’s Pizza & Savvy Sliders",
+    "address": "1450 W Broad St",
+    "x": -2345.57,
+    "z": 3008.05,
+    "kind": "Restaurant",
+    "aliases": "Happy’s Pizza|Savvy Sliders",
+    "source": "https://www.savvysliders.com/locations/store-110-columbus_broad-stcolumbus_broad-st-n-central-ave/"
+  },
+  {
+    "name": "DT Hudson",
+    "address": "1131 E Hudson St",
+    "x": 2747.79,
+    "z": -3239.83,
+    "kind": "Shop",
+    "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3/query?objectIds=7129830&outFields=BUSINESS_NAME%2CSITE_ADDRESS%2CFACILITY_NAME%2CBUS_TYPE_DESCR&returnGeometry=false&f=pjson"
+  },
+  {
+    "name": "Gifted African Market",
+    "address": "2311 S Hamilton Rd",
+    "x": 2798.19,
+    "z": -3108.04,
+    "status": "outside",
+    "source": "https://giftedafricanmarketcolumbus.wordpress.com/contact-us/"
+  },
+  {
+    "name": "Nelson’s",
+    "address": "3 Nationwide Plz",
+    "x": 775.18,
+    "z": 1984.25,
+    "kind": "Shop",
+    "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3/query?objectIds=7123828&outFields=BUSINESS_NAME%2CSITE_ADDRESS%2CFACILITY_NAME%2CBUS_TYPE_DESCR&returnGeometry=false&f=pjson"
+  },
+  {
+    "name": "Peking Wok",
+    "address": "1537 W Broad St",
+    "x": -2467.55,
+    "z": 3159.38,
+    "kind": "Restaurant",
+    "source": "https://www.pekingwokohio.com/"
+  },
+  {
+    "name": "Taste and See Café",
+    "address": "865 E Capital St",
+    "x": 2936.76,
+    "z": 2341.66,
+    "kind": "Cafe",
+    "aliases": "Taste & See Café|Fran Ryan Center",
+    "source": "https://tasteandseesessions.com/taste-and-see-cafe"
+  },
+  {
+    "name": "CellWoRx",
+    "address": "1239 W 5th Ave",
+    "x": -2343,
+    "z": -368.8,
+    "kind": "Shop",
+    "aliases": "Cell Worx",
+    "source": "https://mycellworx.com/location"
+  },
+  {
+    "name": "La Chapis Food Truck",
+    "address": "184 W 5th Ave",
+    "x": 112.63,
+    "z": -270.73,
+    "kind": "Restaurant",
+    "aliases": "La Chapis",
+    "source": "https://www.corner.inc/place/pDwfXeiY5FxD"
+  },
+  {
+    "name": "Jeni’s Splendid Ice Creams",
+    "address": "160 S High St",
+    "x": 1165.67,
+    "z": 3004.36,
+    "kind": "Cafe",
+    "aliases": "Jeni’s Splendid Ice Cream Columbus Commons",
+    "source": "https://columbuscommons.org/arts-amenities/"
+  },
+  {
+    "name": "Tortilla Mexican Street Food",
+    "address": "30 E Rich St",
+    "x": 1121.72,
+    "z": 3010.82,
+    "kind": "Restaurant",
+    "aliases": "Tortilla Street Food",
+    "source": "https://columbuscommons.org/arts-amenities/"
+  },
+  {
+    "name": "Dollar General",
+    "address": "166 S High St",
+    "x": 1049.58,
+    "z": 2938.38,
+    "kind": "Shop",
+    "aliases": "Dollar General Store @21592",
+    "source": "https://www.dollargeneral.com/store-directory/oh/columbus/21592"
+  },
+  {
+    "name": "Wario’s Beef & Pork",
+    "address": "111 W Nationwide Blvd",
+    "x": 614.08,
+    "z": 1845.38,
+    "kind": "Restaurant",
+    "aliases": "Wario’s Beef and Pork",
+    "source": "https://www.wariosbeefandpork614.com/locations"
+  },
+  {
+    "name": "Ohio Showcase Kitchen A",
+    "address": "717 E 17th Ave",
+    "x": 1913.07,
+    "z": -1765.01,
+    "status": "nonpublic",
+    "aliases": "Ohio Showcase Kitchen B|Ohio Showcase Kitchen C|Ohio Showcase Kitchen D|Ohio Showcase Kitchen E|Ohio Showcase Kitchen F|Dairy Building|Neffys Coliseum",
+    "source": "https://www.ohiostatefair.com/p/about-us/news/ohio-showcase-building"
+  },
+  {
+    "name": "Dairy Building",
+    "address": "717 E 17th Ave",
+    "x": 1601.75,
+    "z": -1426.2,
+    "kind": "Cafe",
+    "aliases": "Ohio State Fair|Butter Cow|Ice Cream",
+    "source": "https://www.ohiostatefair.com/p/entertainment/butter-cow"
+  },
+  {
+    "name": "Neffy’s Coliseum",
+    "address": "717 E 17th Ave",
+    "x": 1670.7,
+    "z": -1487.1,
+    "kind": "Restaurant",
+    "aliases": "Ohio State Fair|Taft Coliseum|Neffys Concessions",
+    "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3/query?objectIds=7124243&outFields=BUSINESS_NAME%2CSITE_ADDRESS%2CFACILITY_NAME%2CBUS_TYPE_DESCR&returnGeometry=false&f=pjson"
+  },
+  {
+    "name": "Ohio Showcase Food Hall",
+    "address": "717 E 17th Ave",
+    "x": 1851.07,
+    "z": -1377.85,
+    "kind": "Restaurant",
+    "aliases": "Ohio State Fair|Cheesecake Girl|Daisy’s Fish Shack|Glass City Pizzeria|Marlow’s Cheesesteaks|Schmidt’s Sausage Haus|Sweet Carrot",
+    "source": "https://www.ohiostatefair.com/p/about-us/news/ohio-showcase-building"
+  },
+  {
+    "name": "Provisions on High",
+    "address": "401 N High St",
+    "x": 807.41,
+    "z": 1572.76,
+    "kind": "Cafe",
+    "aliases": "Hilton - Coffee Shop & Executive Lounge|Crimson Cup",
+    "source": "https://www.hilton.com/en/hotels/cmhdwhh-hilton-columbus-downtown/dining/"
+  },
+  {
+    "name": "Gallerie Bar & Bistro",
+    "address": "401 N High St",
+    "x": 807.41,
+    "z": 1572.76,
+    "kind": "Restaurant",
+    "aliases": "Hilton -Main Kitchen & Pantry|Gallerie Bistro",
+    "source": "https://www.hilton.com/en/hotels/cmhdwhh-hilton-columbus-downtown/dining/"
+  },
+  {
+    "name": "FYR Short North",
+    "address": "404 N High St",
+    "x": 844.66,
+    "z": 1585.66,
+    "kind": "Restaurant",
+    "aliases": "Hilton Columbus Downtown",
+    "source": "https://www.hilton.com/en/hotels/cmhdwhh-hilton-columbus-downtown/dining/"
+  },
+  {
+    "name": "The Market",
+    "address": "402 N High St",
+    "x": 892.73,
+    "z": 1573.5,
+    "kind": "Shop",
+    "aliases": "Hilton Tower 402 Market",
+    "source": "https://www.hilton.com/en/hotels/cmhdwhh-hilton-columbus-downtown/dining/"
+  },
+  {
+    "name": "The Plaza Restaurant and Lounge",
+    "address": "75 E State St",
+    "x": 1215.65,
+    "z": 2779.48,
+    "kind": "Restaurant",
+    "aliases": "The Plaza Hotel Columbus at Capitol Square|Sheraton Columbus Hotel at Capitol Square|Plaza Restaurant & Lounge",
+    "source": "https://www.plazahotelcolumbus.com/"
+  },
+  {
+    "name": "Starbucks",
+    "address": "50 W Broad St",
+    "x": 831.9,
+    "z": 2525.41,
+    "kind": "Cafe",
+    "aliases": "Starbucks Coffee Company|Hotel LeVeque Starbucks",
+    "source": "https://www.marriott.com/en-us/hotels/cmhak-hotel-leveque-autograph-collection/dining/"
+  },
+  {
+    "name": "Capitol Café",
+    "address": "1 Capitol Sq",
+    "x": 1112.15,
+    "z": 2627.55,
+    "kind": "Cafe",
+    "aliases": "Ohio Statehouse Cafe|Capitol Cafe",
+    "source": "https://www.ohiostatehouse.org/about/general-information/hours-of-operation"
+  },
+  {
+    "name": "Statehouse Museum Shop",
+    "address": "1 Capitol Sq",
+    "x": 1165.31,
+    "z": 2643.99,
+    "kind": "Shop",
+    "source": "https://www.ohiostatehouse.org/about/general-information/hours-of-operation"
+  },
+  {
+    "name": "OH Pizza & Brew",
+    "address": "88 E Broad St",
+    "x": 1176.62,
+    "z": 2442.79,
+    "kind": "Restaurant",
+    "source": "https://www.ohpizzabrew.com/"
+  },
+  {
+    "name": "Starbucks",
+    "address": "88 E Broad St",
+    "x": 1179.38,
+    "z": 2461.56,
+    "kind": "Cafe",
+    "source": "https://www.restaurantji.com/oh/columbus/starbucks-2/"
+  },
+  {
+    "name": "Absolute Zero",
+    "address": "333 W Broad St",
+    "x": 483.36,
+    "z": 2796.36,
+    "kind": "Cafe",
+    "aliases": "COSI - Absolute Zero|Liquid Nitrogen Ice Cream",
+    "source": "https://cosi.org/MOBILEAPP/cosi-after-dark/img/CAD_MAP_Web_April25.pdf#page=1"
+  },
+  {
+    "name": "Atomic Café",
+    "address": "333 W Broad St",
+    "x": 483.36,
+    "z": 2796.36,
+    "kind": "Cafe",
+    "aliases": "COSI - SSA|COSI Atomic Cafe",
+    "source": "https://cosi.org/visit/atomic-cafe"
+  },
+  {
+    "name": "Molecules Brews & Bites",
+    "address": "333 W Broad St",
+    "x": 483.36,
+    "z": 2796.36,
+    "kind": "Cafe",
+    "aliases": "Molecules Coffee",
+    "source": "https://cosi.org/visit/molecules"
+  },
+  {
+    "name": "Science2GO! Gift Store",
+    "address": "333 W Broad St",
+    "x": 483.36,
+    "z": 2796.36,
+    "kind": "Shop",
+    "aliases": "COSI Gift Shop",
+    "source": "https://cosi.org/?Itemid=183"
+  },
+  {
+    "name": "The Blue Line Team Store",
+    "address": "200 W Nationwide Blvd",
+    "x": 598.48,
+    "z": 1797.94,
+    "kind": "Shop",
+    "aliases": "Ohio Blue Line Official Team Store|Columbus Blue Jackets",
+    "source": "https://www.nhl.com/bluejackets/fans/the-blue-line"
+  },
+  {
+    "name": "Jet’s Pizza",
+    "address": "200 W Nationwide Blvd",
+    "x": 430.83,
+    "z": 1795.68,
+    "kind": "Restaurant",
+    "aliases": "Nationwide Arena|Sections 102, 113, 226|Club Grill",
+    "source": "https://www.nhl.com/bluejackets/arena/"
+  },
+  {
+    "name": "Johnson’s Real Ice Cream",
+    "address": "200 W Nationwide Blvd",
+    "x": 430.83,
+    "z": 1795.68,
+    "kind": "Cafe",
+    "aliases": "Nationwide Arena|Sections 113, 122, 214|Terrace",
+    "source": "https://www.nhl.com/bluejackets/arena/"
+  },
+  {
+    "name": "Schmidt’s",
+    "address": "200 W Nationwide Blvd",
+    "x": 430.83,
+    "z": 1795.68,
+    "kind": "Restaurant",
+    "aliases": "Nationwide Arena|Section 115|Sausage Haus",
+    "source": "https://www.nhl.com/bluejackets/arena/"
+  },
+  {
+    "name": "Skyline Chili",
+    "address": "200 W Nationwide Blvd",
+    "x": 430.83,
+    "z": 1795.68,
+    "kind": "Restaurant",
+    "aliases": "Nationwide Arena|Sections 105, 111, 119, 206, 228",
+    "source": "https://www.nhl.com/bluejackets/arena/"
+  },
+  {
+    "name": "New Amsterdam Bar",
+    "address": "200 W Nationwide Blvd",
+    "x": 430.83,
+    "z": 1795.68,
+    "kind": "Bar",
+    "aliases": "Nationwide Arena|Section 215",
+    "source": "https://www.nhl.com/bluejackets/arena/"
+  },
+  {
+    "name": "Wild Turkey Hat Trick Bar",
+    "address": "200 W Nationwide Blvd",
+    "x": 606.79,
+    "z": 1754.54,
+    "kind": "Bar",
+    "aliases": "Nationwide Arena|Section 107",
+    "source": "https://www.nhl.com/bluejackets/news/blue-jackets-announce-wild-turkey-hat-trick-bar-in-nationwide-arena"
+  },
+  {
+    "name": "Bmw Financial Coffee",
+    "address": "1400 City View Dr",
+    "x": -2463.78,
+    "z": 1281.5,
+    "status": "nonpublic",
+    "source": "https://www.bmwgroup.jobs/content/grpw/websites/bmwgroup_jobs/us/en/locations/location-columbus.html"
+  },
+  {
+    "name": "Woody Hayes Kitchen 1St Floor",
+    "address": "535 Irving Schottenstein Dr",
+    "x": -971.55,
+    "z": -3077.04,
+    "status": "nonpublic",
+    "source": "https://ohiostatebuckeyes.com/documents/download/2026/10/6/Student-Athlete_Handbook_2026-27.pdf#page=52"
+  },
+  {
+    "name": "Heirloom Café",
+    "address": "1871 N High St",
+    "x": 197.16,
+    "z": -1689.4,
+    "kind": "Cafe",
+    "source": "https://wexarts.org/plan-your-visit/cafe"
+  },
+  {
+    "name": "Wexner Center Store",
+    "address": "1871 N High St",
+    "x": 213.35,
+    "z": -1708.12,
+    "kind": "Shop",
+    "aliases": "Wex Store",
+    "source": "https://wexarts.org/facilities-and-rentals"
+  },
+  {
+    "name": "The Faculty Club",
+    "address": "181 S Oval Dr",
+    "x": -80.28,
+    "z": -1467.91,
+    "kind": "Restaurant",
+    "aliases": "Ohio State University Faculty Club",
+    "source": "https://www.ohio-statefacultyclub.com/"
+  },
+  {
+    "name": "Rohr Café",
+    "address": "250 W Woodruff Ave",
+    "x": -301.01,
+    "z": -2136.94,
+    "kind": "Cafe",
+    "aliases": "Rohr Cafe at Mason Hall",
+    "source": "https://buckid.osu.edu/merchants/934"
+  },
+  {
+    "name": "Student Health Services Pharmacy",
+    "address": "1875 Millikin Rd",
+    "x": -364.67,
+    "z": -1607.74,
+    "kind": "Shop",
+    "aliases": "Student Life Student Health Services Pharmacy|Wilce Student Health Center Pharmacy",
+    "source": "https://shs.osu.edu/about-us"
+  },
+  {
+    "name": "Tech Hub",
+    "address": "2059 Millikin Rd",
+    "x": -405.67,
+    "z": -2020.2,
+    "kind": "Shop",
+    "source": "https://techhub.osu.edu/index.php/about/location-hours"
+  },
+  {
+    "name": "Buckeye Bike Hub",
+    "address": "337 Annie and John Glenn Ave",
+    "x": -589.56,
+    "z": -1623.98,
+    "kind": "Shop",
+    "source": "https://recsports.osu.edu/services-outreach/buckeye-bike-hub"
+  },
+  {
+    "name": "EspressOasis",
+    "address": "410 W 10th Ave",
+    "x": -488.07,
+    "z": -1195.05,
+    "kind": "Cafe",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "The Cheesecake Girl",
+    "address": "410 W 10th Ave N119 Doan",
+    "x": -488.07,
+    "z": -1195.05,
+    "kind": "Cafe",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "BistrOH!",
+    "address": "410 W 10th Ave",
+    "x": -560.57,
+    "z": -1123.73,
+    "kind": "Restaurant",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "Brenen’s Café",
+    "address": "460 W 12th Ave",
+    "x": -641.56,
+    "z": -1306.71,
+    "kind": "Cafe",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "Bloch Café",
+    "address": "460 W 10th Ave",
+    "x": -677.73,
+    "z": -1080.16,
+    "kind": "Cafe",
+    "aliases": "The James|14th floor",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "BistrOH! RoboJo",
+    "address": "460 W 10th Ave",
+    "x": -654.55,
+    "z": -1110.4,
+    "kind": "Cafe",
+    "aliases": "The James|Robot Coffee Bar",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "Hope’s Boutique",
+    "address": "460 W 10th Ave",
+    "x": -654.55,
+    "z": -1110.4,
+    "kind": "Shop",
+    "aliases": "The James",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/retail-services"
+  },
+  {
+    "name": "Scarlet Ribbon Gift Shop",
+    "address": "410 W 10th Ave",
+    "x": -488.68,
+    "z": -1121.2,
+    "kind": "Shop",
+    "aliases": "Rhodes Hall",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/retail-services"
+  },
+  {
+    "name": "Scarlet Ribbon Gift Shop",
+    "address": "520 W 10th Ave",
+    "x": -784.84,
+    "z": -1100.59,
+    "kind": "Shop",
+    "aliases": "University Hospital|Second Floor",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/retail-services"
+  },
+  {
+    "name": "Terrace Café",
+    "address": "520 W 10th Ave",
+    "x": -785.14,
+    "z": -1099.97,
+    "kind": "Cafe",
+    "aliases": "University Hospital|Second Floor",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "Buckeye Express",
+    "address": "520 W 10th Ave",
+    "x": -785.14,
+    "z": -1099.97,
+    "kind": "Cafe",
+    "aliases": "University Hospital|Ground Floor|Second Floor",
+    "source": "https://wexnermedical.osu.edu/patient-and-visitor-guide/dining"
+  },
+  {
+    "name": "BistrOH! at Ackerman",
+    "address": "660 Ackerman Rd",
+    "x": -1573.24,
+    "z": -3777.74,
+    "kind": "Cafe",
+    "aliases": "Bistroh @ Ackerman",
+    "source": "https://wexnermedical.osu.edu/our-stories/helping-those-who-help-others"
+  },
+  {
+    "name": "BistrOH! at the Eye and Ear Institute",
+    "address": "915 Olentangy River Rd",
+    "x": -953.5,
+    "z": 723.61,
+    "kind": "Cafe",
+    "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3/query?objectIds=7123736&outFields=BUSINESS_NAME%2CSITE_ADDRESS%2CFACILITY_NAME%2CBUS_TYPE_DESCR&returnGeometry=false&f=pjson"
+  },
+  {
+    "name": "BistrOH! at the Comprehensive Breast Center",
+    "address": "1145 Olentangy River Rd",
+    "x": -961.08,
+    "z": 150.89,
+    "kind": "Cafe",
+    "aliases": "Bistroh @ Comprehensive Breast Center",
+    "source": "https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3/query?objectIds=7123863&outFields=BUSINESS_NAME%2CSITE_ADDRESS%2CFACILITY_NAME%2CBUS_TYPE_DESCR&returnGeometry=false&f=pjson"
   }
 ]
