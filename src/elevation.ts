@@ -3,7 +3,7 @@
  * driving, walking and camera clearance all read the same surface. Elevations
  * are in metres above a local 210 m NAVD88 datum, with no vertical exaggeration.
  */
-import { halfWidth, halfLength, type City } from './data.ts'
+import { halfWidth, halfLength, surveyData, type City } from './data.ts'
 
 export const step = 2
 export const columns = 2 * halfWidth / step + 1
@@ -41,9 +41,8 @@ export function unpackHeights(buffer:ArrayBuffer) {
 }
 
 export async function loadHeights() {
-  const response=await fetch(import.meta.env.BASE_URL+'elevation.bin')
-  if(!response.ok || !response.body)throw Error('Terrain data unavailable')
-  return unpackHeights(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+  const response=await surveyData('elevation.bin')
+  return unpackHeights(await response.arrayBuffer())
 }
 
 export function setFoundations(city:City) {

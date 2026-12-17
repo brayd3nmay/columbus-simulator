@@ -63,13 +63,22 @@ export const halfWidth = 3072
 export const halfLength = 4096
 
 export async function loadCity(): Promise<City> {
-  const [geometry, businesses]=await Promise.all([unpack('city.bin'),unpack('venues.bin')])
+  const [geometry, businesses]=await Promise.all([
+    surveyData('city.bin').then(response=>response.json()),
+    surveyData('venues.bin').then(response=>response.json()),
+  ])
   return Object.assign(geometry,businesses)
 }
-async function unpack(path:string) {
-  const response = await fetch(import.meta.env.BASE_URL + path)
-  if (!response.ok || !response.body) throw Error('City data unavailable')
-  return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json()
+
+// These files are served from the same origin as index.html. Match its
+// preload links exactly so WebKit and Chromium reuse the in-flight requests.
+export async function surveyData(path:'city.bin'|'venues.bin'|'elevation.bin') {
+  const response = await fetch(import.meta.env.BASE_URL + path, {
+    mode: 'no-cors',
+    credentials: 'include',
+  })
+  if (!response.ok || !response.body) throw Error(`Unable to load ${path}`)
+  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')))
 }
 
 export function random(seed: number) {
