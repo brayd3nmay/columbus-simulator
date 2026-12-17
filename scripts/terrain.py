@@ -327,25 +327,85 @@ def terraces(ground,protection,water,lanes):
     frontage([[818,2868],[843,2868],[845,2876],[818,2880]],0,
         [818,828,845],[15.52,15.52,15.62],2)
 
+    # Grandview Crossing's garage backs into a slope. The north wall
+    # exposes all three levels while the south drive meets level two.
+    frontage([[-2496,1208],[-2410,1224],[-2404,1229],[-2401,1237],
+        [-2393,1245],[-2394,1250],[-2500,1231]],0,
+        [-2500,-2486,-2470,-2456,-2436,-2410,-2393],
+        [15.34,15.83,15.87,15.72,15.72,15.85,15.83],8)
+
+    # Lazarus straddles the six-metre rise from Front to High. A level
+    # foundation puts High Street doors in a trench. Drape each exterior
+    # walk to the curb using 3DEP sections in the building's own axes.
+    def lazarus(x,z):
+        return .98894*(x-998.53)-.14828*(z-2827.59), .14828*(x-998.53)+.98894*(z-2827.59)
+    def town(x,z):
+        u,v=lazarus(x,z)
+        stoop=np.interp(u,[-126,-112,-96,-80,-64,-56,-40,-24,-8,0],
+                          [16.35,17.1,18.1,19.14,20.17,20.38,21.28,22.1,22.91,23.39])
+        return 210+stoop-np.clip((v-72)/8,0,1)*np.interp(u,[-125,-96,-72,-38,0],[.1,.31,.51,.69,.76])
+    def high(x,z):
+        u,v=lazarus(x,z)
+        stoop=np.interp(v,[-22,-14,0,10,25,45,65,71,80],
+                          [24.12,24.25,24.21,24.12,23.94,23.77,23.61,23.39,22.72])
+        curb=np.interp(v,[-22,-14,0,10,25,45,65,71,80],
+                         [24.05,24,23.87,23.77,23.53,23.21,23.1,23.05,22.98])
+        return 210+stoop+np.clip((u-.5)/5.5,0,1)*(curb-stoop)
+    frontage([[862,2786],[924,2777],[926,2792],[865,2801]],0,
+        [862,873,889,905,920,926],[18.36,18.04,18.57,19.52,20.46,20.5],6)
+    frontage([[865,2795],[876,2794],[894,2915],[882,2917]],1,
+        [2794,2814,2834,2855,2875,2917],[17.93,17.14,16.54,16.83,16.35,16.22],5)
+    shelf([[883,2910],[1008,2891],[1015,2907],[886,2926]],town,8)
+    shelf([[989,2807],[1004,2805],[1019,2906],[1006,2908]],high,7)
+
+    # Project grid points onto each piece of a sloping curb. Distance to
+    # the closest segment controls the width and falloff of the terrace.
+    def walkway(edges,apron,fade):
+        edges=np.asarray(edges)
+        low=np.floor(edges[:,:2].min(0)/2).astype(int)-7
+        high=np.ceil(edges[:,:2].max(0)/2).astype(int)+7
+        x,z=np.meshgrid(np.arange(low[0],high[0])*2,np.arange(low[1],high[1])*2)
+        q=np.stack([x,z],axis=-1)
+        area=(z//2+offset[1],x//2+offset[0])
+        distance=np.full(x.shape,np.inf)
+        grade=distance.copy()
+        for a,b in zip(edges,edges[1:]):
+            d=b[:2]-a[:2]
+            t=np.clip((q-a[:2])@d/(d@d),0,1)
+            dist=np.linalg.norm(q-a[:2]-t[...,None]*d,axis=2)
+            grade=np.where(dist<distance,a[2]+t*(b[2]-a[2]),grade)
+            distance=np.minimum(distance,dist)
+        width=apron(x,z) if callable(apron) else apron
+        t=np.clip((distance-width)/fade,0,1)
+        mobile=(lanes[area]==0)&(water[area]==0)
+        ground[area]+=mobile*(210+grade-ground[area])*(1-t*t*(3-2*t))
+
     # The Tuttle sidewalk and Ives crossing wrap Knowlton's downhill corner.
-    # Continue the surveyed street grade along that wing's exposed plinth.
-    edges=np.array([[-471,-2080,223.20],[-484.7,-2043.5,222.15],
-        [-485.6,-2038.2,221.95],[-483.7,-2035.1,221.92],
-        [-477.4,-2033.8,222.3],[-454,-2037.3,224.13]])
-    x,z=np.meshgrid(np.arange(-492,-446,2),np.arange(-2086,-2026,2))
-    q=np.stack([x,z],axis=-1)
-    area=(z//2+offset[1],x//2+offset[0])
-    distance=np.full(x.shape,np.inf)
-    grade=distance.copy()
-    for a,b in zip(edges,edges[1:]):
-        d=b[:2]-a[:2]
-        t=np.clip((q-a[:2])@d/(d@d),0,1)
-        dist=np.linalg.norm(q-a[:2]-t[...,None]*d,axis=2)
-        grade=np.where(dist<distance,a[2]+t*(b[2]-a[2]),grade)
-        distance=np.minimum(distance,dist)
-    apron=2.6+2.5*np.clip(1-(np.hypot(x+480,z+2037)-4)/8,0,1)
-    t=np.clip((distance-apron)/3.4,0,1)
-    ground[area]+=(lanes[area]==0)*(grade-ground[area])*(1-t*t*(3-2*t))
+    walkway([[-471,-2080,13.20],[-484.7,-2043.5,12.15],
+        [-485.6,-2038.2,11.95],[-483.7,-2035.1,11.92],
+        [-477.4,-2033.8,12.3],[-454,-2037.3,14.13]],
+        lambda x,z:2.6+2.5*np.clip(1-(np.hypot(x+480,z+2037)-4)/8,0,1),3.4)
+
+    # The upper Scioto Promenade (OSM way 572783958) sits atop a wall.
+    # Keep a full bilinear sample between the upper walk and its drop.
+    # Taper the lower trail to meet each end of the elevated overlooks.
+    walkway([[700.3,2584.9,12.77],[704,2594.3,13.03],[704.9,2608,12.64],
+        [705.9,2616.7,12.14],[709.3,2634.4,11.23],[716.3,2654.1,10.31],
+        [722,2665.8,9.92]],2.4,3.6)
+    walkway([[748.4,2942.2,11.92],[747.4,2926.4,11.54],[748.1,2890.6,10.12],
+        [749.5,2874.3,9.81]],2.4,3.6)
+    walkway([[765.9,2775.4,12.55],[766.5,2781.9,12.22],
+        [766.3,2797.8,11.45],[764.6,2808.4,10.86]],2.5,3.4)
+    # Huntington Plaza and Coleman's Pointe sit above lower river paths.
+    shelf([[751,2734],[771,2734],[777,2775],[751,2775]],222.55,4)
+    shelf([[720,2958],[727,2949],[737,2942],[750,2940],[755,2953],
+        [749,2971],[737,2970],[726,2965]],221.9,4)
+    walkway([[707.5,2592.7,13.03],[728.8,2628.2,13.05],[737.4,2643.2,13.09],
+        [755.2,2681.9,13.09],[765.5,2714.7,13.04],[774.7,2763.8,12.79],
+        [775.9,2771.5,12.72],[777.2,2793,12.6],[777.6,2808.8,12.55],
+        [777.2,2834.2,12.5],[773.5,2872.7,12.4],[768.6,2896.1,12.35],
+        [765.4,2908,12.3],[760.1,2931,12.2],[756.3,2944.9,12.1],
+        [746.9,2968.9,12.0]],6.1,2.6)
 
 def fit_grades(ground, raw, protection, water, open_water):
     # Use centerline heights to avoid sampling steep embankments. Leave a

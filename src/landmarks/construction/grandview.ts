@@ -61,8 +61,21 @@ export function deck(s:Site) {
       b.strip(face,x,9.91,.145,dx,1.11,grille)
     }
     if(i===0){
-      m.strip(face,0,3.39,.293,12.62,.83,s.atlas.sign('P  /  GRANDVIEW CROSSING'))
-      m.box(face,0,1.45,.349,11.53,3.53,.14,0x242224)
+      // The driveway on the uphill side enters one floor above the north lot.
+      const entryLevel=3.19
+      m.strip(face,0,entryLevel+3.39,.427,12.62,.83,s.atlas.sign('P  /  GRANDVIEW CROSSING'))
+      m.box(face,0,entryLevel+1.45,.349,11.53,3.53,.14,0x151922)
+      m.box(face,0,entryLevel+3.19,.469,12.07,.293,.877,concrete)
+      for(const x of [-5.74,0,5.74])m.box(face,x,entryLevel+1.36,.446,.39,3.56,.79,concrete)
+      for(const side of sides){
+        const x=side*2.87
+        b.strip(face,x,entryLevel,.432,5.36,3.063,grille)
+        b.strip(face,x,entryLevel+2.874,.451,1.52,.061,light)
+        b.box(face,side*5.4,entryLevel+.017,1.05,.64,.29,2.04,concrete)
+        b.box(face,side*5.4,entryLevel+.642,1.39,.338,1.02,.334,0xd8a94e)
+        b.box(face,x,entryLevel+1.003,1.39,4.87,.113,.071,linen)
+        for(let i=-3;i<=3;i++)b.strip(face,x+i*.661,entryLevel+.952,1.434,.324,.106,solid,0xc94231)
+      }
     }
   },[],0xbfbdb9,silver)
   for(const [x,z] of [[-46,22.63],[-47,-22.5],[46,22.7]]){
