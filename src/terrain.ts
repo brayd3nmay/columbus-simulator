@@ -127,13 +127,61 @@ export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Text
   group.add(banks)
   group.add(markings(city.roads,city.signals,u),streetlights(city.lamps,u))
   let last= -Infinity
-  const forward=new T.Vector3()
+  const forward=new T.Vector3(),lastEye=new T.Vector3(),lastForward=new T.Vector3()
+  const lastLight=new T.Vector3()
+  let lastFov=0,lastAspect=0
+  // The water mesh spans both rivers and every pond. Its bounding sphere
+  // remains in view even when streets or stadium walls cover every pixel.
+  // Ask the GPU about the actual depth-tested water draw, never waiting for it.
+  let gl:WebGL2RenderingContext|undefined,query:WebGLQuery|null=null
+  let pending=false,drawing=false,visible=true
+  river.onBeforeRender=renderer=>{
+    if(pending)return
+    const context=renderer.getContext()
+    if(!('beginQuery' in context))return
+    gl=context
+    if(!query){
+      query=gl.createQuery()
+      if(!query)return
+      renderer.domElement.addEventListener('webglcontextrestored',()=>{
+        query=null;pending=false;drawing=false;visible=true;last=-Infinity
+      },{once:true})
+    }
+    gl.beginQuery(gl.ANY_SAMPLES_PASSED,query)
+    drawing=true
+  }
+  river.onAfterRender=()=>{
+    if(!gl||!drawing)return
+    gl.endQuery(gl.ANY_SAMPLES_PASSED)
+    drawing=false
+    pending=true
+  }
   function reflect(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.PerspectiveCamera) {
     depthTerms.set(camera.far/(camera.far-camera.near),-camera.far*camera.near/(camera.far-camera.near))
     grass.update(camera.position.y-elevation(camera.position.x,camera.position.z))
-    if(u.elapsed.value-last<1/32) return
-    last=u.elapsed.value
+    const elapsed=u.elapsed.value-last
     camera.getWorldDirection(forward)
+    const distance=lastEye.distanceToSquared(camera.position)
+    const angle=lastForward.dot(forward)
+    const zoomed=camera.fov!==lastFov||camera.aspect!==lastAspect
+    const jumped=distance>16**2||angle<.94||zoomed
+    if(!jumped&&elapsed<1/32)return
+    if(gl&&query&&pending){
+      if(gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)){
+        visible=gl.getQueryParameter(query,gl.QUERY_RESULT)
+        pending=false
+      }
+    }
+    if(!visible&&!jumped)return
+    // The water shader still animates every frame. In a stationary view only
+    // the clouds and distant flags drift in the reflected image.
+    if(!zoomed&&elapsed<.12&&distance<.001&&angle>.999999&&lastLight.equals(u.sunDir.value))return
+    last=u.elapsed.value
+    lastEye.copy(camera.position)
+    lastForward.copy(forward)
+    lastLight.copy(u.sunDir.value)
+    lastFov=camera.fov
+    lastAspect=camera.aspect
     mirror.position.copy(camera.position)
     mirror.position.y=2*water.mirrorLevel(camera.position.x,camera.position.z)-camera.position.y
     forward.y*=-1
