@@ -147,16 +147,16 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   })
   const shadows=sunlight([...models,blocks],woods.canopy,leaves,uniforms,compact,shops.group)
   let effects:ReturnType<typeof optics>
-  function render(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,time:Time,dt:number,isWalking=false) {
+  function render(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,time:Time,dt:number,isWalking=false,travelling=false) {
     update(time,dt)
     const night=uniforms.darkness.value
     for(const [m,value] of emissions)m.emissiveIntensity=value*(.05+night*.95)
     for(const obj of glowing)obj.visible=night>.15
     walks.update(camera.position)
     woods.update(camera.position)
-    exteriorsInView.update(camera.position,dt)
+    exteriorsInView.update(camera.position,dt,travelling)
     camera.updateMatrixWorld()
-    maps.update(renderer,camera,dt)
+    maps.update(renderer,camera,dt,travelling)
     game.update(match.clock.elapsed,camera)
     if(match.clock.state!==lastPlay && camera.position.distanceToSquared(stadium.position)<1450**2){
       lastPlay=match.clock.state

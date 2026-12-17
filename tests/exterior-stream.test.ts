@@ -88,6 +88,26 @@ test('a second jump closes a late decode without replacing the distant surface',
   assert.equal(map.image,distant)
 })
 
+test('a map flight loads both endpoints without unpacking every block in between',async()=>{
+  const stream = new ExteriorStream(true)
+  const maps = [0,1000,2000].map(()=>new CanvasTexture(new Canvas() as unknown as HTMLCanvasElement))
+  stream.preload(0,0)
+  await stream.register(new Group().add(...maps.map((map,i)=>block(i*1000,map))))
+  stream.seal()
+  await flush()
+  stream.update(at(0),.01)
+  stream.preload(2000,0)
+  Object.assign(globalThis,{createImageBitmap:async()=>new Bitmap()})
+  stream.update(at(1000),1,true)
+  await flush()
+  assert.deepEqual(maps.map(m=>m.image.width),[1024,256,1024])
+  stream.update(at(2000),1,false)
+  assert.deepEqual(maps.map(m=>m.image.width),[256,256,1024])
+  stream.update(at(1000),2,false)
+  await flush()
+  assert.deepEqual(maps.map(m=>m.image.width),[256,1024,256])
+})
+
 test('when worker transfer fails the original canvas is encoded exactly once',async()=>{
   const copy = new Bitmap()
   let stopped = false

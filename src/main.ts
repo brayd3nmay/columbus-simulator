@@ -77,7 +77,7 @@ async function start() {
         windows(renderer,controls3d.room.scene,controls3d.camera,time,dt)
       }else renderer.render(controls3d.room.scene,controls3d.camera)
     }
-    else world.render(renderer,controls3d.camera,time,dt,controls3d.mode==='Walk'&&!controls3d.inside&&!controls3d.moving)
+    else world.render(renderer,controls3d.camera,time,dt,controls3d.mode==='Walk'&&!controls3d.inside&&!controls3d.moving,controls3d.moving)
     requestAnimationFrame(render)
   }
   document.addEventListener('visibilitychange',()=>{sample=last=frames=0;controls3d.clear()})

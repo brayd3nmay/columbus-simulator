@@ -1,5 +1,6 @@
 import { Box3, CanvasTexture, Mesh, Vector3, type Object3D, type Texture } from 'three'
 import { AtlasArchive } from './atlas-archive.ts'
+import { decodeBitmap } from './bitmap.ts'
 
 // Buildings share sheets of windows, lettering and masonry. Some sheets span
 // several blocks. Track their actual users instead of the district's centre.
@@ -24,7 +25,7 @@ function release(image: ImageSource) {
 async function decode(blob: Blob, texture: Texture): Promise<ImageSource> {
   // WebGL ignores the usual unpack flags for ImageBitmaps. Apply them here.
   try {
-    return await createImageBitmap(blob, {
+    return await decodeBitmap(blob, {
       imageOrientation: texture.flipY ? 'flipY' : 'from-image',
       premultiplyAlpha: texture.premultiplyAlpha ? 'premultiply' : 'none',
       colorSpaceConversion: 'none',
@@ -170,10 +171,13 @@ export class ExteriorStream {
     }
   }
 
-  update(eye: Vector3, dt: number) {
+  update(eye: Vector3, dt: number, travelling = false) {
     const wasPrefetching = this.targetTime > 0
     this.targetTime = Math.max(0, this.targetTime - dt)
-    if (this.eye.distanceToSquared(eye) > 8 ** 2 || (wasPrefetching && !this.targetTime)) {
+    // When crossing the city in two seconds, keep the origin and destination
+    // sharp. Do not decode artwork for every block passed high overhead.
+    const inTransit = travelling && this.targetTime > 0 && this.target.distanceToSquared(eye) > this.loadAt ** 2
+    if (!inTransit && (this.eye.distanceToSquared(eye) > 8 ** 2 || (wasPrefetching && !this.targetTime))) {
       this.eye.copy(eye)
       this.select()
     }

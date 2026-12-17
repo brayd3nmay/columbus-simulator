@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { decodeBitmap } from './bitmap.ts'
 import { border, cols, fadeHeight, fadeSteps, fadeWidth, fillFadeGrid, rows, selectTiles, size,
   type Destination, type View } from './groundTiles.ts'
 
@@ -86,7 +87,7 @@ export async function loadGroundMaps(compact=false) {
     try {
       const response = await fetch(base+key+'.webp', {signal:transfer.controller.signal})
       if (!response.ok) throw new Error('Ground tile unavailable')
-      const bitmap = await createImageBitmap(await response.blob(), {
+      const bitmap = await decodeBitmap(await response.blob(), {
         premultiplyAlpha:'none', colorSpaceConversion:'none'
       })
       if (transfer.controller.signal.aborted || bitmap.width !== packetWidth || bitmap.height !== packetHeight) {
@@ -153,7 +154,7 @@ export async function loadGroundMaps(compact=false) {
     retries.clear()
     next = 0
   }
-  function update(renderer:T.WebGLRenderer, camera:T.Camera, dt:number) {
+  function update(renderer:T.WebGLRenderer, camera:T.Camera, dt:number, travelling=false) {
     if (disposed || contextLost) return
     if (!canvas) {
       canvas = renderer.domElement
@@ -165,7 +166,10 @@ export async function loadGroundMaps(compact=false) {
       destination = undefined
       next = 0
     }
-    if (!view || now >= next || Math.abs(view.x-x)+Math.abs(view.z-z) > 64) {
+    // Preload both ends of a fast map jump. Keep the overview between them
+    // instead of downloading and immediately discarding intermediate pages.
+    const inTransit = travelling && destination && Math.hypot(x-destination.x,z-destination.z) > size*.65
+    if (!view || (!inTransit && (now >= next || Math.abs(view.x-x)+Math.abs(view.z-z) > 64))) {
       const m = camera.matrixWorld.elements
       view = {x, z, dx:-m[8], dz:-m[10]}
       select(now)
