@@ -37,6 +37,7 @@ import { createStadium } from './landmarks/stadium'
 import { createGame } from './landmarks/stadium/game'
 import { replayClock } from './landmarks/stadium/drive'
 import { pitch } from './field'
+import { packSurfaces } from './surfaces'
 import { createBridges, createShortNorth } from './landmarks/bridges'
 import { createOval } from './landmarks/oval'
 import { createUnion } from './landmarks/union'
@@ -81,6 +82,8 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
     createArenaDistrict(),createMarket(),createOval(),createNorthOval(),createSouthOval(),createNorthCampus(),createUnion(),
     createBridges(ground),createShortNorth(),createDowntown(uniforms),createHighStreet(city),createCampusShops(city),...createDistricts(city,uniforms)]
   scene.add(...models)
+  packSurfaces([...models,shops.group])
+  await stage(74)
   const blocked=barriers(models,city)
   placeModels(models)
   const occupied=Object.assign((x:number,z:number)=>blocked(x,z)||parking.occupied(x,z)||retainingWall(x,z),{ceiling:blocked.ceiling})

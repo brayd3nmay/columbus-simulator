@@ -53,6 +53,7 @@ export function placeModels(models:T.Object3D[]){
           positions.setXYZ(i,p.x,p.y,p.z)
         }
         positions.needsUpdate=true
+        if(adjustment)geo.deleteAttribute('groundOffset')
         if(geo.boundingSphere)geo.computeBoundingSphere()
         if(geo.boundingBox)geo.computeBoundingBox()
       }
