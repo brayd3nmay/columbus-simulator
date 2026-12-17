@@ -1,4 +1,4 @@
-import { searchIndex } from './search'
+import { normalize, searchIndex } from './search'
 import { Beer, Coffee, Utensils, Store, GraduationCap, createElement, ChevronRight, DoorOpen, Landmark, MapPin, Trees, Trophy, Building2, Library, Waves } from 'lucide'
 import type { Controller } from './controller'
 import { places, venueRooms, type Place } from './places'
@@ -21,19 +21,23 @@ function drawBase(city:City,compact:boolean) {
   g.fillRect(0,0,base.width,base.height)
   g.translate(base.width/2,base.height/2)
   g.scale(scale,scale)
-  function trace(p:number[]) {
+  function trace(p:number[],holes?:number[]) {
+    let next=0
     g.moveTo(p[0],p[1])
-    for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+    for(let i=2;i<p.length;i+=2){
+      if(holes?.[next]===i/2){g.moveTo(p[i],p[i+1]);next++}
+      else g.lineTo(p[i],p[i+1])
+    }
   }
   for (const b of city.buildings) {
     g.beginPath()
-    trace(b.p)
+    trace(b.p,b.holes)
     g.fillStyle=b.h>20?'#505669':'#383f50'
-    g.fill()
+    g.fill('evenodd')
   }
   for (const w of city.water) {
     g.beginPath()
-    trace(w.p)
+    trace(w.p,w.holes)
     g.fillStyle='#285f81'
     g.fill('evenodd')
   }
@@ -60,6 +64,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
   const colors={Bar:'#fe9f53',Cafe:'#73d6c2',Restaurant:'#efbc77',Greek:'#c89cff',Shop:'#77bbff'}
   const current=()=>c.inside&&c.place?{x:c.place.target[0],z:c.place.target[2]}:c.anchor
   const all=[...places,...c.directory.greek,...c.directory.venues,...c.directory.other]
+  const footprints=new Map(city.buildings.filter(b=>b.name||b.campus).map(b=>[b.id,b]))
   function render(mini=false) {
     const canvas=mini?radar:map
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -77,6 +82,24 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
     const zoom=mini?w/(c.mode==='Walk'?265:c.mode==='Fly'?760:Math.max(520,c.distance*1.86)):scale
     const sx=(u:number)=>(u-cx)*zoom+w/2,sy=(v:number)=>(v-cz)*zoom+h/2
     ctx.drawImage(base,sx(-3072),sy(-4096),6144*zoom,8192*zoom)
+    const selected=mini?c.place:hover
+    const building=selected?.building&&footprints.get(selected.building)
+    if(building){
+      const {p,holes}=building
+      ctx.beginPath()
+      let ring=0
+      ctx.moveTo(sx(p[0]),sy(p[1]))
+      for(let j=2;j<p.length;j+=2){
+        if(holes[ring]===j/2){ctx.closePath();ctx.moveTo(sx(p[j]),sy(p[j+1]));ring++}
+        else ctx.lineTo(sx(p[j]),sy(p[j+1]))
+      }
+      ctx.closePath()
+      ctx.fillStyle='#ff2b5052'
+      ctx.fill('evenodd')
+      ctx.lineWidth=mini?1:1.7
+      ctx.strokeStyle='#ff637d'
+      ctx.stroke()
+    }
     if(!mini) {
       pins=[];names=[]
       ctx.font='600 12px Inter Variable, sans-serif'
@@ -153,7 +176,9 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       const b=document.createElement('button')
       const text=document.createElement('span'),district=document.createElement('small')
       text.textContent=p.name
+      const record=p.building&&!p.category?c.directory.campus.get(p.building):undefined
       district.textContent=inside?({field:'Walk on the field',sel:'Terra Byte Café & Research Commons',union:'Great Hall',thompson:'Grand Reading Room',orton:'Geological Museum',rotunda:'Rotunda',market:'Market Hall',theatre:'Auditorium',cosi:'Atrium & Ocean',shop:p.venueRoom?venueRooms[p.venueRoom]:'Illustrative interior'} as const)[p.room!]:p.district
+      if(record&&!inside)district.textContent=[record.code,'Bldg. '+record.number,record.district??p.district].filter(Boolean).join(' · ')
       text.appendChild(district)
       const icon=p.category?{Greek:GraduationCap,Bar:Beer,Restaurant:Utensils,Cafe:Coffee,Shop:Store}[p.category]:
         inside?DoorOpen:p.room==='field'?Trophy:p.room==='thompson'?Library:p.room?Landmark:/Oval|Park/.test(p.name)?Trees:/Lake|Mile/.test(p.name)?Waves:p.name==='Downtown'?Building2:MapPin
@@ -162,6 +187,8 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       if(p.category)b.style.setProperty('--poi',colors[p.category])
       b.onmouseenter=()=>{hover=p;render()}
       b.onmouseleave=()=>{hover=null;render()}
+      b.onfocus=()=>{hover=p;render()}
+      b.onblur=()=>{hover=null;render()}
       b.onclick=()=>choose(p)
       results.appendChild(b)
       loaded++
@@ -183,8 +210,10 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
     }
     results.scrollTop=0
     if(query.value.trim()&&matches.length){
-      const top=matches[0].target
-      if(matches.length<=4||matches[0].name.toLowerCase()===query.value.trim().toLowerCase()){
+      const first=matches[0],top=first.target,q=normalize(query.value)
+      const info=first.building&&!first.category?c.directory.campus.get(first.building):undefined
+      if(matches.length<=4||[first.name,info?.code,info?.number,info?.name,...(info?.aliases?.split(';')??[])]
+        .some(name=>name&&q===normalize(name))){
         x=top[0];z=top[2];scale=.82;hover=matches[0]
       }
     }
@@ -192,6 +221,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
   }
   function fit(){
     if(category==='greek'){x=696;z=-1699;scale=Math.min(map.clientWidth/1150,(map.clientHeight-30)/1200);return}
+    if(category==='campus'){x=-645;z=-1890;scale=Math.min(map.clientWidth/2600,(map.clientHeight-36)/2360);return}
     x=220;z=580
     scale=Math.min(map.clientWidth/2800,(map.clientHeight-40)/5740)
   }

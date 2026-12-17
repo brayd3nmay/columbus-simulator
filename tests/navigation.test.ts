@@ -10,6 +10,7 @@ import { contains, navigation, onField } from '../src/navigation.ts'
 import { barriers } from '../src/barriers.ts'
 import { Tour } from '../src/tour.ts'
 import { searchIndex } from '../src/search.ts'
+import { alignEntrances } from '../src/entrances.ts'
 
 function read(name:string){
   const file=readFileSync(new URL('../public/'+name+'.bin',import.meta.url))
@@ -139,6 +140,32 @@ test('search accepts punctuation variants, Greek nicknames, and venue categories
   assert.equal(search('shops','Target',0,-1600)[0].business?.address,'1892 North High Street')
   assert.equal(search('inside','thompson',0,-1600)[0].room,'thompson')
   assert.equal(search('bars','Thompson Library',0,-1600).length,0)
+  assert.equal(search('cafes','Buckeye Donuts',0,-1600)[0].venueRoom,'donuts')
+})
+
+test('campus search ranks exact university building numbers, codes and alternate names first',()=>{
+  const campusCity={...city,venues:city.venues?.map(v=>({...v}))}
+  // KSA Café shares the hall's entrance beneath its east arcade.
+  alignEntrances(campusCity,new Set(['a17327319']))
+  const c=new Controller(campusCity)
+  const search=searchIndex(c.directory)
+  const campus=search('campus','',0,-1600)
+  assert.equal(campus.length,c.directory.campus.size)
+  for(const [id,record] of c.directory.campus){
+    const site=campus.find(p=>p.building===id)
+    assert.ok(site,record.name)
+    for(const key of [record.code,record.number]){
+      if(key)assert.equal(search('all',key.toLowerCase(),700,2950)[0].building,id,record.name+' via '+key)
+    }
+  }
+  for(const [alias,expected] of Object.entries({
+    LI:'Thompson Library','050':'Thompson Library',HI:'Hitchcock Hall',CL:'Caldwell Laboratory',
+    'CBEC Building':'CBEC',SEL:'18th Avenue Library','Smith Lab':'Smith Laboratory', KSA:'Knowlton Hall',
+  })){
+    assert.equal(search('all',alias,0,-1650)[0].name,expected)
+  }
+  const cafe=search('cafes','KSA',0,-1600)[0]
+  assert.deepEqual(cafe.walk,search('campus','KN',0,-1600)[0].walk)
 })
 
 test('camera avoids the Riffe Center throughout a Statehouse orbit, zoom and flight',()=>{

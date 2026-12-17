@@ -1,5 +1,6 @@
 import { chapters } from './landmarks/greek/chapters.ts'
-import type { City, Venue } from './data.ts'
+import type { Building, City, Venue } from './data.ts'
+import { exteriorView, type approaches } from './approaches.ts'
 import { near, places, type Place } from './places.ts'
 
 // Current chapter houses replace historic labels on the same OSM buildings.
@@ -81,26 +82,43 @@ export function shopEntrance(v:Venue):Venue['front'] {
   return [x-offset*nz,z+offset*nx,nx,nz,w]
 }
 
-export function directory(city:City){
+export function directory(city:City,sites:ReturnType<typeof approaches>){
   const venues = (city.venues??[]).map(venuePlace)
-  const known = new Set([...places,...greek,...venues].map(p=>p.building))
+  const known = new Set([...places,...greek].map(p=>p.building))
+  const tenants = new Set(venues.map(p=>p.building+'|'+p.name.toLowerCase()))
+  const campus=new Map<string,NonNullable<Building['campus']>>()
   const other: Place[]=[]
   for(const b of city.buildings){
+    if(b.campus)campus.set(b.id,b.campus)
     if(!b.name||known.has(b.id)||historic.has(b.id))continue
-    // Aim the camera at the centre, while putting the walker outside a wall.
+    if(!b.campus&&tenants.has(b.id+'|'+b.name.toLowerCase()))continue
+    known.add(b.id)
     const n=b.holes[0]??b.p.length/2
     let x=0,z=0
     for(let j=0;j<n;j++){x+=b.p[2*j];z+=b.p[2*j+1]}
     x/=n;z/=n
-    other.push({name:b.name,district:near(x,z),eye:[x+75,b.h+65,z+97],target:[x,b.h*.45,z],
-      walk:[b.p[0]+7,b.p[1]+10,x,z],building:b.id})
+    const walk=sites.choose(b)
+    other.push({name:b.name,district:b.campus?.district??near(x,z),...exteriorView(b,walk,x,z),walk,building:b.id})
   }
-  return {venues,other,greek}
+  // A café or shop inside an academic building may not have a separate
+  // street entrance. Route people to the host instead of its parcel centre.
+  const hosts=new Map(other.map(p=>[p.building,p]))
+  for(const p of venues){
+    if(p.business?.front||p.parent)continue
+    const host=hosts.get(p.building)
+    if(!host)continue
+    p.walk=host.walk
+    p.eye=host.eye
+    p.target=host.target
+    p.district='Inside '+host.name
+    p.aliases+=' '+host.name
+  }
+  return {venues,other,greek,campus}
 }
 
 // A spatial lookup keeps the per-frame checks local, even with thousands of
 // entrances. Only activate an entrance with a walkable approach from outside.
-export function streetDoors(venues: Place[],walkable:(x:number,z:number)=>boolean){
+export function streetDoors(venues: Place[],walkable:(x:number,z:number)=>boolean,inRoad:(x:number,z:number,clearance:number)=>boolean){
   const cells=new Map<number,Place[]>()
   const key=(x:number,z:number)=>Math.floor(x/24)*512+Math.floor(z/24)
   const vacant:Place[]=[]
@@ -109,7 +127,8 @@ export function streetDoors(venues: Place[],walkable:(x:number,z:number)=>boolea
     const [a,b,nx,nz]=shopEntrance(p.business)!
     let distance=0
     for(let t=1.52;t<6.4;t+=.16){
-      if(!walkable(a+nx*t,b+nz*t))break
+      const x=a+nx*t,z=b+nz*t
+      if(!walkable(x,z)||t>2.5&&inRoad(x,z,.6))break
       distance=t
     }
     if(distance<1.6)continue

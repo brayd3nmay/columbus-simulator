@@ -6,6 +6,7 @@ import * as T from 'three'
 import type { City } from './data.ts'
 import { halfLength, halfWidth } from './data.ts'
 import { navigation, onField, type Obstacles } from './navigation.ts'
+import { approaches } from './approaches.ts'
 import { interiors, near, places, stadium, type Place, type Room } from './places.ts'
 import type { Interior } from './interiors/types'
 
@@ -70,9 +71,10 @@ export class Controller {
   private vehicle?:(x:number,z:number)=>boolean
   constructor(data:City,occupied?:Obstacles,vehicle?:(x:number,z:number)=>boolean) {
     this.vehicle=vehicle
-    this.directory=directory(data)
     this.nav=navigation(data,occupied)
-    this.street=streetDoors(this.directory.venues,this.nav.walkable)
+    const sites=approaches(data,this.nav)
+    this.directory=directory(data,sites)
+    this.street=streetDoors(this.directory.venues,this.nav.walkable,sites.inRoad)
     this.camera.rotation.order='YXZ'
     this.resize()
     this.go(stadium,true)

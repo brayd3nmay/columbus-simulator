@@ -84,14 +84,16 @@
     <dialog id="atlas" class="glass" aria-labelledby="atlas-title">
       <section>
         <h2 id="atlas-title">Explore Columbus</h2>
-        <label class="search"><i data-lucide="search"></i><input placeholder="Search landmarks, bars, shops…" type="search" id="query" aria-label="Search places" autocomplete="off" /></label>
+        <label class="search"><i data-lucide="search"></i><input placeholder="Search places or building codes…" type="search" id="query" aria-label="Search places" autocomplete="off" /></label>
         <div id="filters" class="segmented" role="group" aria-label="Place types">
-          <button data-group="all" aria-pressed="true">All places</button>
+          <button data-group="all" aria-pressed="true">All</button>
+          <button data-group="campus">Campus</button>
           <button data-group="greek">Greek life</button>
           <button data-group="bars">Bars</button>
-          <button data-group="food">Food &amp; cafés</button>
+          <button data-group="food">Food</button>
+          <button data-group="cafes">Cafés</button>
           <button data-group="shops">Shops</button>
-          <button data-group="inside"><i data-lucide="door-open"></i>Interiors</button>
+          <button data-group="inside">Interiors</button>
         </div>
         <div id="results"></div>
       </section>
