@@ -141,9 +141,9 @@ function seating(f: Finishes, index: number, a: Ray, b: Ray, short: boolean, rev
   }
   strip(structure,0,.05,0,2.35,0x7f2733)
   strip(red,-.001,1.78,-.001,2.04,0xba1732)
-  if(reverse)band(index>=-4&&index<4?'padding':'college',-.002,.42,1.16,4)
-  else if(index>=-4&&index<4)band('college',-.002,.48,1.11,4)
-  else if(index>=-24&&index<24)band(Math.abs(Math.floor(index/4))%2?'section':'padding',-.002,.46,1.17,4)
+  // The south wall's lettering is on the suite fronts, ahead of this rail.
+  if(!reverse && index>=-4&&index<4)band('college',-.002,.48,1.11,4)
+  else if(!reverse && index>=-24&&index<24)band(Math.abs(Math.floor(index/4))%2?'section':'padding',-.002,.46,1.17,4)
   strip(stone,0,2.35,.014,2.4,0xddd1c5)
   rows(f,index,a,b,17,.014,.188,2.4,7.5)
   strip(stone,.188,7.5,.216,7.5,0xb8aea5)
