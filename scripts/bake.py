@@ -327,15 +327,31 @@ def populate(mask, buildings, nodes, roads):
 
 def main():
     fs,roads,land,nodes,rails=parse()
+    architecture = Architecture(*sys.argv[4:])
+    # Where a newer image shows a building shorter than the planned parcel
+    # (or a new apartment block on a formerly vacant lot), use its surveyed
+    # outline in the model, collision mesh, tree exclusion and shadow maps.
+    by_id = {f['id']:f for f in fs}
+    additions = []
+    for identity, project in architecture.projects.items():
+        if 'outline' not in project:
+            continue
+        if identity not in by_id:
+            by_id[identity] = dict(id=identity, tags={'building':'apartments'})
+            additions.append(by_id[identity])
+        by_id[identity].update(p=project['outline'], holes=[])
     print(len(fs), 'footprints,',len(roads),'roads')
     if len(sys.argv)>3:
         match_roofs(fs, sys.argv[3])
-    architecture = Architecture(*sys.argv[4:])
     # OSU's demolition layer confirms the two former storage sheds are gone.
     retired = {'a918468864', 'a884416704'}
     # Planning outlines are not exterior walls or pedestrian obstacles.
     retired.update(k for k, v in architecture.projects.items() if v['status'] == 'planned')
     buildings = [b for f in fs if (b:=building_data(f, architecture)) and b['id'] not in retired]
+    # Keep deterministic street furniture and foliage when adding infill.
+    state = rng.getstate()
+    buildings.extend(b for f in additions if (b:=building_data(f, architecture)))
+    rng.setstate(state)
     print('Architectural matches and forms', dict(architecture.stats))
     water = []
     for f in land['water']:
