@@ -147,10 +147,6 @@ export function glazing() {
         #include <colorspace_fragment>
       }`,
   })
-  material.addEventListener('dispose', () => {
-    trees.dispose()
-    shops.dispose()
-  })
   const result: Mesh[] = []
   for (const s of [-1, 1]) {
     for (const [y, z, w, h] of [

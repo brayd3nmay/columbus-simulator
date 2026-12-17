@@ -10,6 +10,7 @@ import { navigation, onField, type Obstacles } from './navigation.ts'
 import { approaches } from './approaches.ts'
 import { interiors, near, places, stadium, type Place, type Room } from './places.ts'
 import type { Interior } from './interiors/types'
+import { LandmarkRooms, releaseInterior } from './interiors/cache.ts'
 
 export type Mode='Orbit'|'Fly'|'Walk'
 const clamp=T.MathUtils.clamp
@@ -35,7 +36,6 @@ const shopRooms={
   newport:()=>import('./interiors/newport'),
   ethyl:()=>import('./interiors/ethyl')
 }
-const cache=new Map<Room,Interior>()
 const zero=()=>({x:0,y:0})
 type Flight=Route&{elapsed:number;duration:number;yaw:number;pitch:number;fov:number}
 
@@ -59,6 +59,7 @@ export class Controller {
   focus=new T.Vector3()
   zoom=1
   readonly directory
+  private landmarks = new LandmarkRooms()
   private street
   private nav
   private floor=0
@@ -189,25 +190,8 @@ export class Controller {
   }
   private closeRoom(){
     this.room?.setAudio?.(false)
-    this.room?.dispose?.()
     // Generated shops contain a unique sign and can number in the thousands.
-    // Only the small set of hand-built landmarks is cached between visits.
-    if(this.place?.room==='shop'&&this.room){
-      const disposable=new Set<{dispose():void}>()
-      this.room.scene.traverse(obj=>{
-        if(!(obj instanceof T.Mesh))return
-        if(obj instanceof T.InstancedMesh)disposable.add(obj)
-        disposable.add(obj.geometry)
-        for(const mat of [obj.material].flat()){
-          disposable.add(mat)
-          for(const value of Object.values(mat))if(value instanceof T.Texture)disposable.add(value)
-          if(mat instanceof T.ShaderMaterial){
-            for(const param of Object.values(mat.uniforms))if(param.value instanceof T.Texture)disposable.add(param.value)
-          }
-        }
-      })
-      for(const item of disposable)item.dispose()
-    }
+    if(this.place?.room==='shop'&&this.room)releaseInterior(this.room)
     this.room=null
     if(this.field&&this.match?.clock.paused)this.match.clock.toggle()
     this.field=false
@@ -333,8 +317,7 @@ export class Controller {
           interior=factory.createInterior(p.business!)
         }
       }else if(room!=='field'){
-        if(!cache.has(room))cache.set(room,(await rooms[room]()).createInterior())
-        interior=cache.get(room)!
+        interior=await this.landmarks.open(room,rooms[room])
       }
       const eye=this.camera.position
       // Changing floors must not replace the outdoor doorway with room coordinates.

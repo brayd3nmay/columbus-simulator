@@ -93,5 +93,4 @@ export function varnish(scene:Scene) {
       #include <colorspace_fragment>
     }`
   scene.add(floor)
-  return () => floor.getRenderTarget().dispose()
 }

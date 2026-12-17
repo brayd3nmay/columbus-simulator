@@ -176,10 +176,6 @@ function surface({ map, shadows, chairs }: { map?: T.Texture; shadows?: T.Textur
         #include <colorspace_fragment>
       }`,
   })
-  material.addEventListener('dispose', () => {
-    map?.dispose()
-    shadows?.dispose()
-  })
   return material
 }
 

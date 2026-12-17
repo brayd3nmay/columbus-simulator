@@ -216,5 +216,4 @@ export function illumination(room: Interior) {
       #include <colorspace_fragment>
     }`
   scene.add(floor)
-  room.dispose = () => floor.getRenderTarget().dispose()
 }

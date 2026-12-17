@@ -250,10 +250,5 @@ export function floorMirror() {
       gl_FragColor = vec4(stone*(.83+.065*grain)+shine*(.045+.19*f*f),1.);
       #include <colorspace_fragment>
     }`
-  material.addEventListener('dispose', () => {
-    surface.dispose()
-    inlay.dispose()
-    floor.getRenderTarget().dispose()
-  })
   return floor
 }

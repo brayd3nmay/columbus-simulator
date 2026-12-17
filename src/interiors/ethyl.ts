@@ -24,6 +24,6 @@ export function createInterior(): Interior {
   glazing(r)
   const room=r.finish()
   lighting(room)
-  room.dispose=varnish(room.scene)
+  varnish(room.scene)
   return room
 }
