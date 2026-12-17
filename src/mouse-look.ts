@@ -31,6 +31,9 @@ export function mouseLook(view: HTMLCanvasElement, c: Controller) {
     tracking=true
     view.classList.add('looking')
     // Entering from a menu starts a new movement. Ignore OS cursor warps.
+    // A discontinuity also cancels an earlier edge turn, e.g. if the OS
+    // recenters the pointer after switching desktops or monitors.
+    edge=0
     if (!wasTracking || Math.abs(dx)>innerWidth*.44 || Math.abs(dy)>innerHeight*.44) return
     if (dx || dy) c.turn(dx,dy)
     // At the edge of a fullscreen window there are no further mouse events.
