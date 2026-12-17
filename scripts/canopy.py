@@ -41,6 +41,7 @@ import laspy
 import numpy as np
 import requests
 from roof_profile import EARTH, PUBLIC, X, Z, fetch, nodes
+from elevation import read_heights
 from scipy.spatial import cKDTree
 
 OSU = 'https://gissvc.osu.edu/arcgis/rest/services/Apps/Campusmap_Decorative/MapServer/1'
@@ -198,9 +199,7 @@ def layers(work, workers):
 
 def masks(public):
     """Match ground elevation, footprints, roads and footpaths to the city bake."""
-    with gzip.open(public / 'elevation.bin') as fp:
-        encoded = np.frombuffer(fp.read(), dtype='<u2').reshape(Z + 1, X + 1)
-    grid = np.cumsum(encoded, axis=1, dtype=np.uint16).astype(np.float32) * 0.01 + 210
+    grid = read_heights(public / 'elevation.bin', Z+1, X+1).astype(np.float32) * 0.01 + 210
     transform = np.array([[0.5, 0, 0.25], [0, 0.5, 0.25]])
     grade = cv2.warpAffine(grid, transform, (2 * X, 2 * Z), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR)
     with gzip.open(public / 'city.bin') as fp:

@@ -32,6 +32,7 @@ import math
 import threading
 import time
 from collections import Counter
+from elevation import read_heights
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from itertools import islice
 from pathlib import Path
@@ -177,9 +178,7 @@ def initialize(raster, elevation):
     global surface, dem
     cv2.setNumThreads(1)
     surface = np.load(raster, mmap_mode='r')
-    with gzip.open(elevation) as stream:
-        encoded = np.frombuffer(stream.read(), dtype='<u2').reshape(Z + 1, X + 1)
-    dem = np.cumsum(encoded, axis=1, dtype=np.uint16).astype(np.float32) * 0.01 + 210
+    dem = read_heights(elevation, Z+1, X+1).astype(np.float32) * 0.01 + 210
 
 
 def foundation(ring):

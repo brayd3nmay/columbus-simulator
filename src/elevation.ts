@@ -21,11 +21,20 @@ export function elevation(x:number,z:number) {
 }
 
 export function unpackHeights(buffer:ArrayBuffer) {
-  const view=new Uint16Array(buffer)
-  if(view.length!==columns*rows)throw Error('Unexpected elevation grid size')
-  // Lossless row differencing keeps the elevation download small.
+  if(buffer.byteLength!==4+2*columns*rows||new DataView(buffer).getUint32(0)!==0x4f535532)
+    throw Error('Unexpected elevation grid size or version')
+  // OSU2 stores zigzag-encoded differences across both axes, separated
+  // into low/high bytes within each row. Reuse the decompressed buffer.
+  const view=new Uint16Array(buffer,4), bytes=new Uint8Array(buffer,4)
+  const row=new Uint8Array(2*columns)
   for(let i=0;i<view.length;i+=columns){
-    for(let k=i+1;k<i+columns;k++)view[k]+=view[k-1]
+    row.set(bytes.subarray(i*2,(i+columns)*2))
+    let slope=0
+    for(let j=0;j<columns;j++){
+      const code=row[j]|(row[j+columns]<<8)
+      slope+=(code>>>1)^-(code&1)
+      view[i+j]=slope+(i?view[i+j-columns]:0)
+    }
   }
   field=view
   return view

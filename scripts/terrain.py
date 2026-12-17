@@ -15,6 +15,7 @@ import numpy as np
 from scipy.interpolate import LinearNDInterpolator
 from scipy.spatial import cKDTree
 from scipy.ndimage import map_coordinates, gaussian_filter1d
+from elevation import write_heights
 
 out = Path(sys.argv[2])
 city = json.load(gzip.open(out/'city.bin'))
@@ -582,6 +583,4 @@ if __name__=='__main__':
     landscape(ground,protection)
     fit_grades(ground,surface,protection,water,open_water)
     print('NAVD88 range',ground.min(),ground.max())
-    encoded=np.rint((ground-210)*100).astype('<u2')
-    encoded[:,1:]=encoded[:,1:]-encoded[:,:-1]
-    (out/'elevation.bin').write_bytes(gzip.compress(encoded.tobytes(),compresslevel=7,mtime=0))
+    write_heights(out/'elevation.bin', np.rint((ground-210)*100))
