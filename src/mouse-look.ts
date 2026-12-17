@@ -1,10 +1,11 @@
 import type { Controller, Mode } from './controller'
 
-// Desktop free look works before the first click. It uses a regular pointer
-// so the map, menus, browser chrome and accessibility tools stay available.
+// Hide the pointer only over the scene. This works before the first click
+// and leaves real controls, dialogs and the browser's UI accessible.
 export function mouseLook(view: HTMLCanvasElement, c: Controller) {
   const enabled: Record<Mode,boolean> = { Walk: true, Fly: true, Orbit: true }
   let x = 0, y = 0, edge = 0, last = 0, tracking = false, alt = false
+  let released = false
   let mode = c.mode
   function pause() {
     tracking = false
@@ -13,11 +14,30 @@ export function mouseLook(view: HTMLCanvasElement, c: Controller) {
   }
   function toggle() {
     pause()
-    enabled[c.mode] = !enabled[c.mode]
+    enabled[c.mode] = released || !enabled[c.mode]
+    released = false
     return enabled[c.mode]
   }
   function available() {
-    return enabled[c.mode] && !alt && !c.auto && !c.busy && !c.moving && !c.suspended && !c.tour
+    return !released && enabled[c.mode] && !alt && !c.auto && !c.busy && !c.moving && !c.suspended && !c.tour
+  }
+  // Remember the cursor state at press time, before pointer capture or a
+  // small mouse movement can turn the same gesture into a building pick.
+  function press(e:PointerEvent) {
+    const hidden=tracking && e.pointerType==='mouse' && e.button===0 && !e.altKey && available()
+    pause()
+    return hidden
+  }
+  function release(hidden=tracking) {
+    if(!hidden||!available())return false
+    released=true
+    pause()
+    return true
+  }
+  function resume() {
+    if(!released)return
+    released=false
+    pause()
   }
   function move(e: PointerEvent) {
     if (e.pointerType !== 'mouse' || e.buttons || e.altKey || e.ctrlKey || e.metaKey || !available()) {
@@ -47,17 +67,22 @@ export function mouseLook(view: HTMLCanvasElement, c: Controller) {
       ? Math.max(0,1-(innerWidth-1-x)/width) - Math.max(0,1-x/width) : 0
   }
   function tick(now:number) {
-    if (c.mode!==mode || !available()) pause()
+    if(c.mode!==mode){
+      // Picking a doorway with the released pointer should start the new
+      // view with that mode's own preference, including drag-only mode.
+      released=false
+      pause()
+    }
+    else if (!available()) pause()
     else if (edge) c.turn(edge*Math.min(50,now-last)*.39,0)
     mode=c.mode
     last=now
-    return enabled[mode]
+    return !released && enabled[mode]
   }
   view.addEventListener('pointerleave',pause)
-  view.addEventListener('pointerdown',pause)
   view.addEventListener('pointercancel',pause)
   window.addEventListener('blur',()=>{alt=false;pause()})
   window.addEventListener('keydown',e=>{if(e.key==='Alt'){alt=true;pause()}})
   window.addEventListener('keyup',e=>{if(e.key==='Alt')alt=false})
-  return { move, tick, toggle }
+  return { move, tick, toggle, press, release, resume, get released(){return released} }
 }

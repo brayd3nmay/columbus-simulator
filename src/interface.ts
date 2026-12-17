@@ -47,7 +47,12 @@ export function controls(c:Controller,city:City){
   const look=mouseLook(view,c)
   buildingName(view,c,$('#building-name'))
   const toggleLook=()=>{
-    notice(look.toggle()?'Mouse look on · Hold Alt to pause':'Mouse look off · Drag to look')
+    notice(look.toggle()?'Mouse look on · Esc or click for cursor':'Mouse look off · Drag to look')
+  }
+  function releaseCursor(hidden?:boolean){
+    if(!look.release(hidden))return false
+    notice('Cursor visible · Press V to resume mouse look')
+    return true
   }
   $('#look-toggle').onclick=toggleLook
   function recover(){
@@ -139,6 +144,14 @@ export function controls(c:Controller,city:City){
   document.querySelectorAll('dialog').forEach(dialog=>{
     dialog.querySelector<HTMLButtonElement>('.close')!.onclick=()=>dialog.close()
     dialog.onclose=()=>{c.clear();view.focus()}
+    dialog.onkeydown=e=>{
+      if(e.key!=='Escape'||e.isComposing||e.repeat)return
+      // Search inputs can consume Escape instead of closing the map.
+      // Never pass that same press on to a room exit or cursor toggle.
+      e.preventDefault()
+      e.stopPropagation()
+      dialog.close()
+    }
     dialog.onpointerdown=e=>{
       if(e.target!==dialog)return
       const box=dialog.getBoundingClientRect()
@@ -147,13 +160,14 @@ export function controls(c:Controller,city:City){
   })
 
   const fingers=new Map<number,{x:number; y:number}>()
-  let dragged=0,button=0
+  let dragged=0,button=0,hiddenAtPress=false
   const span=()=>{
     const [p,q]=[...fingers.values()]
     return Math.hypot(p.x-q.x,p.y-q.y)
   }
   view.oncontextmenu=e=>e.preventDefault()
   view.onpointerdown=e=>{
+    hiddenAtPress=look.press(e)
     view.focus()
     view.setPointerCapture(e.pointerId)
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -174,11 +188,13 @@ export function controls(c:Controller,city:City){
     else c.turn(dx,dy)
   }
   view.onpointerup=e=>{
-    fingers.delete(e.pointerId)
+    if(!fingers.delete(e.pointerId))return
     if(dragged<5&&button===0){
+      if(releaseCursor(hiddenAtPress))return
       const p=c.pick(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2)
       if(p&&p===c.place&&p.room)void enter(p)
       else if(p)c.go(p)
+      else if(e.pointerType==='mouse')look.resume()
     }
   }
   view.onpointercancel=e=>{fingers.delete(e.pointerId)}
@@ -215,6 +231,7 @@ export function controls(c:Controller,city:City){
     if(c.tour&&!['Escape','KeyF','KeyM','KeyH','Slash'].includes(e.code))return
     switch(e.code) {
       case 'Escape':
+        if(releaseCursor()){e.preventDefault();return}
         if(document.body.classList.contains('clean'))document.body.classList.remove('clean')
         else if(c.tour)c.toggleTour()
         else if(c.inside)c.leave()
@@ -255,7 +272,7 @@ export function controls(c:Controller,city:City){
       timeline.value=String(c.tour.progress)
       $('#counter').textContent=clock(duration*c.tour.progress)+' / '+clock(duration)
     }
-    const key=[!!c.tour,c.tour?.paused,c.mode,c.location,c.zone,c.auto,c.field,c.room!==null,entrance?.name,following].join('|')
+    const key=[!!c.tour,c.tour?.paused,c.mode,c.location,c.zone,c.auto,c.field,c.room!==null,entrance?.name,following,look.released].join('|')
     if(key!==last){
       last=key
       body.classList.toggle('touring',!!c.tour)
@@ -290,7 +307,8 @@ export function controls(c:Controller,city:City){
       $('#less').title=c.mode==='Fly'?'Fly slower':'Zoom out'
       press($('#spin'),c.auto)
       modeButtons.forEach(b=>press(b,c.mode===b.dataset.mode))
-      const cursor=c.auto?'R to stop orbit':following?'Move mouse to look <b></b> Hold Alt to pause':'Drag to '+(orbit?'rotate':'look')
+      const cursor=c.auto?'R to stop orbit':following?'Move mouse to look <b></b> Esc or click for cursor':
+        look.released?'V to resume mouse look':'Drag to '+(orbit?'rotate':'look')
       press($('#look-toggle'),following)
       $('#look-toggle span').textContent=c.mode+' mouse look '+(following?'on':'off')
       hint.innerHTML=orbit?cursor+' <b></b> Scroll to zoom <b></b> Right-drag to pan':

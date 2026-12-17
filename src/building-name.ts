@@ -11,7 +11,7 @@ export function buildingName(view: HTMLCanvasElement, c: Controller, tag: HTMLEl
   }
   function available(){
     return c.mode==='Orbit'&&!c.auto&&!c.suspended&&!c.tour&&!c.moving&&!c.busy
-      &&!c.keys.size&&!document.body.classList.contains('clean')
+      &&!c.keys.size&&!view.classList.contains('looking')&&!document.body.classList.contains('clean')
   }
   function display(){
     if(!available())return

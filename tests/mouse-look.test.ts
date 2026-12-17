@@ -6,7 +6,10 @@ import type { Controller, Mode } from '../src/controller.ts'
 function setup() {
   const win = new EventTarget()
   Object.assign(globalThis, { window: win, innerWidth: 1200, innerHeight: 800 })
-  const view = Object.assign(new EventTarget(), { classList: { add() {}, remove() {} } })
+  const classes=new Set<string>()
+  const view = Object.assign(new EventTarget(), { classList: {
+    add(name:string){classes.add(name)}, remove(name:string){classes.delete(name)},
+  } })
   const turns: number[][] = []
   const camera = {
     mode: 'Walk' as Mode, suspended: false, busy: false, moving: false, auto: false, tour: null,
@@ -15,8 +18,48 @@ function setup() {
   const look = mouseLook(view as HTMLCanvasElement, camera as Controller)
   const move = (clientX: number, clientY = 400, extra = {}) =>
     look.move({ pointerType: 'mouse', clientX, clientY, buttons: 0, ...extra } as PointerEvent)
-  return { win, view, camera, look, move, turns }
+  return { win, view, camera, look, move, turns, classes }
 }
+
+test('Escape restores the cursor, cancels edge turning and waits for deliberate resumption',()=>{
+  const {view,look,move,turns,classes}=setup()
+  assert.equal(look.release(),false)
+  move(1020)
+  move(1199)
+  assert.ok(classes.has('looking'))
+  assert.equal(look.release(),true)
+  assert.ok(!classes.has('looking'))
+  assert.equal(look.release(),false)
+  view.dispatchEvent(new Event('pointerleave'))
+  move(640)
+  move(710)
+  assert.equal(look.tick(50),false)
+  assert.deepEqual(turns,[[179,0]])
+  assert.equal(look.toggle(),true)
+  move(360)
+  move(368)
+  assert.ok(classes.has('looking'))
+  assert.deepEqual(turns.at(-1),[8,0])
+})
+
+test('only a primary mouse click with a hidden cursor consumes a building selection',()=>{
+  const {look,move,turns}=setup()
+  const press=(pointerType='mouse',button=0)=>look.press({pointerType,button} as PointerEvent)
+  move(600)
+  assert.equal(press('touch'),false)
+  move(620)
+  assert.equal(press('mouse',2),false)
+  move(640)
+  const hidden=press()
+  assert.equal(look.release(hidden),true)
+  move(650)
+  assert.equal(look.release(press()),false)
+  assert.ok(look.released)
+  look.resume()
+  move(480)
+  move(483)
+  assert.deepEqual(turns,[[3,0]])
+})
 
 test('Walk and Fly follow the mouse without a click and remember separate toggles', () => {
   const { camera, look, move, turns } = setup()
