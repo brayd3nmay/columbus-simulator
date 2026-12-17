@@ -130,6 +130,21 @@ test('walking, running and holding W through a featured doorway activate the cor
   }
 })
 
+test('the Convention Center has a single food court entrance and separate upper floor listings',()=>{
+  const c=new Controller(city)
+  const search=searchIndex(c.directory)
+  const market=places.find(p=>p.room==='convention')!
+  assert.equal(search('all','GCCC',965,1728)[0],market)
+  const pizza=search('inside','Jets Pizza',965,1728).filter(p=>p.parent===market)
+  assert.equal(pizza.length,1)
+  assert.equal(pizza[0].district,'GCCC · South Café & Marketplace')
+  c.go(pizza[0],true)
+  assert.equal(c.entrance,market)
+  const coffee=search('cafes','Starbucks GCCC',965,1728)
+  assert.ok(coffee.some(p=>p.building===market.building&&!p.parent))
+  assert.ok(!search('inside','Starbucks GCCC',965,1728).length)
+})
+
 test('every generated shop approach stops at its own front door at running speed',()=>{
   const c=new Controller(city)
   const venues=c.directory.venues.filter(p=>p.room==='shop')

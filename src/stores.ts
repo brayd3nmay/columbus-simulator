@@ -79,6 +79,10 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
   const [x,z,nx,nz,width]=shop.front
   const sx=nz,sz=-nx,grade=elevation(x,z)
   const scale=Math.min(1,((shop.height??4.4)-.02)/4.32)
+  // Preserve human-height entrances and awning clearance on low parapets.
+  // Compress the fascia and transom first, leaving the sill and handles usable.
+  const door=Math.max(2.04,2.51*scale)
+  const height=(v:number)=>v<=2.51?v*door/2.51:door+(v-2.51)*(4.32*scale-door)/1.81
   const half=width/2
   const bar=shop.kind==='Bar', cafe=shop.kind==='Cafe'
   const marquee=/Newport Music Hall/i.test(shop.name)
@@ -96,7 +100,7 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
         p=(index%w+.01+p*.98)/w
         q=(Math.floor(index/w)+.985-.97*q)/rows
       }
-      vertices.push(x+sx*u+nx*l,grade+v*scale,z+sz*u+nz*l,paint.r,paint.g,paint.b,p,q,mode,light,nx,nz)
+      vertices.push(x+sx*u+nx*l,grade+height(v),z+sz*u+nz*l,paint.r,paint.g,paint.b,p,q,mode,light,nx,nz)
       k++
     }
     ids.push(base,base+1,base+2,base,base+2,base+3)

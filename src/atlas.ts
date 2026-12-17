@@ -165,7 +165,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
   }
   function choose(p:Place){
     dialog.close()
-    if(category==='inside'&&p.room){
+    if(category==='inside'&&(p.room||p.parent)){
       if(c.inside)c.leave()
       enter(p)
     }else c.go(p)
@@ -177,7 +177,12 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       const text=document.createElement('span'),district=document.createElement('small')
       text.textContent=p.name
       const record=p.building&&!p.category?c.directory.campus.get(p.building):undefined
-      district.textContent=inside?({field:'Walk on the field',sel:'Terra Byte Café & Research Commons',union:'Great Hall',thompson:'Grand Reading Room',orton:'Geological Museum',rotunda:'Rotunda',market:'Market Hall',theatre:'Auditorium',cosi:'Atrium & Ocean',shop:p.venueRoom?venueRooms[p.venueRoom]:'Illustrative interior'} as const)[p.room!]:p.district
+      district.textContent=inside&&p.room?({
+        field:'Walk on the field',sel:'Terra Byte Café & Research Commons',union:'Great Hall',
+        thompson:'Grand Reading Room',orton:'Geological Museum',rotunda:'Rotunda',market:'Market Hall',
+        convention:'South Café & Marketplace',theatre:'Auditorium',cosi:'Atrium & Ocean',
+        shop:p.venueRoom?venueRooms[p.venueRoom]:'Illustrative interior',
+      } as const)[p.room]:p.district
       if(record&&!inside)district.textContent=[record.code,'Bldg. '+record.number,record.district??p.district].filter(Boolean).join(' · ')
       text.appendChild(district)
       const icon=p.category?{Greek:GraduationCap,Bar:Beer,Restaurant:Utensils,Cafe:Coffee,Shop:Store}[p.category]:

@@ -1,6 +1,6 @@
 import type { Venue } from './data.ts'
 
-export type Room = 'thompson' | 'union' | 'orton' | 'rotunda' | 'market' | 'theatre' | 'cosi' | 'sel'
+export type Room = 'thompson' | 'union' | 'orton' | 'rotunda' | 'market' | 'theatre' | 'cosi' | 'sel' | 'convention'
 export const venueRooms={
   donuts:'Donut counter & café',newport:'Main floor & balcony',outrinn:'Tavern & patio',ethyl:'Coffee bar & mezzanine'
 } as const
@@ -131,6 +131,11 @@ export const places: Place[] = [
     name:'North Market',district:'Arena District',eye:[597,48,1380],target:[651,5,1443],
     walk:[634.8,1454.5,640.5,1454.83],doors:[[642.2,1423.17],[640.5,1454.83],[639.04,1481.97]],
     room:'market',building:'a122959330',aliases:'downtown market hall food'
+  },
+  {
+    name:'Greater Columbus Convention Center',district:'Downtown',eye:[994,30,1770],target:[961,10,1711],
+    walk:[966.15,1733.14,963.94,1717.67],doors:[[964.11,1718.86]],
+    room:'convention',building:'a80955220',aliases:'GCCC South Café and Marketplace Nationwide Boulevard food court'
   },
   {
     name:'Nationwide Arena',district:'Arena District',eye:[691,140,1963],target:[502,16,1751],

@@ -1,0 +1,44 @@
+[
+  {
+    "section": "South Café & Marketplace",
+    "source": "https://columbusconventions.com/foodfun/south-cafe-marketplace/",
+    "address": "400 N High St",
+    "tenants": [
+      ["American Nut Company", "Shop", 992.76, 1698.6, "nuts"],
+      ["Charleys Philly Steaks", "Restaurant", 983.47, 1670.76, "Charley's Steakery"],
+      ["Chicken ’n Eggs", "Restaurant", 1017.6, 1663.94, "Siam chicken eggs"],
+      ["Fame’s Diner", "Restaurant", 1005.92, 1648.15, "Indian cuisine"],
+      ["JD’s Kitchen", "Restaurant", 992.76, 1698.6, "fried chicken fish"],
+      ["Jet’s Pizza", "Restaurant", 996.52, 1689.94, "Detroit style deep dish 50 E Nationwide Blvd"],
+      ["Mykonos Gyros", "Restaurant", 1010.96, 1655.91, "Greek"],
+      ["Siam Express and Ohio Noodles & Sushi", "Restaurant", 988.74, 1681.25, "Asian"],
+      ["Subway", "Restaurant", 995.35, 1647.02, "sandwiches"],
+      ["Tropical Smoothie Cafe", "Cafe", 976.37, 1686.74, "wraps"],
+      ["Velvet Café & Ice Cream", "Cafe", 973.62, 1665.5, "dessert"],
+      ["Fresh Look Beauty & Barber Boutique", "Shop", 992.76, 1698.6, "hair salon"],
+      ["Heroes & Games", "Shop", 992.76, 1698.6, "comics games"],
+      ["Nielsen’s Convenience Store", "Shop", 992.76, 1698.6, "sundries"],
+      ["Buckeye Connection", "Shop", 992.76, 1698.6, "OSU gifts"],
+      ["SegAway Tours of Columbus", "Shop", 992.76, 1698.6, "Segway"]
+    ]
+  },
+  {
+    "section": "South Facility, Level 2",
+    "source": "https://columbusconventions.com/foodfun/south-cafe-marketplace/",
+    "address": "400 N High St",
+    "tenants": [
+      ["Starbucks", "Cafe", 914.81, 1647.85, "coffee"]
+    ]
+  },
+  {
+    "section": "Discovery Café",
+    "source": "https://columbusconventions.com/faqs/",
+    "address": "500 N High St",
+    "tenants": [
+      ["CBUS Tap Room", "Bar", 850.8, 1419, "beer"],
+      ["Columbus Grille", "Restaurant", 865.5, 1411.33, "burgers"],
+      ["Crimson Cup", "Cafe", 869.52, 1428.45, "coffee tea"],
+      ["Homegrown Market", "Shop", 874.67, 1419.77, "snacks"]
+    ]
+  }
+]

@@ -166,7 +166,7 @@ for path in (data/name for name in ('campus-bars.json', 'dining.json', 'downtown
             if p.get('address') and street(q['address'])==street(p['address']): radius = 300
             return same(q,p,radius)
         osm = [q for q in osm if not replaced(q)]
-        if p.get('closed') or p.get('status')=='planned': continue
+        if p.get('closed') or p.get('status') in ('planned', 'nonpublic', 'outside'): continue
         osm.append(dict(name=p['name'], x=p['x'],z=p['z'],kind=p.get('kind','Bar'),address=p['address'],
                         aliases=p.get('aliases',''),accent=p.get('accent',''),curated=True))
 
@@ -197,7 +197,7 @@ def frontage(p):
     i = min(possible,key=rank)
     b = buildings[i]
     # Shallow, one-story storefronts on High have parapets below 3.5 m.
-    if b['h']<3.18 or geoms[i].area<40 or b.get('minHeight',0)>2: return
+    if b['h']<2.79 or geoms[i].area<40 or b.get('minHeight',0)>2: return
     p['building'] = b['id']
     p['height'] = b['h']
     if b['id'] in featured: return
@@ -275,7 +275,16 @@ for p in osm:
     p['address'] = re.sub(r'\b[EWNS] (East|North|West|South) ',r'\1 ',p['address'])
     if p['name'] in ('United Dairy Farmers','Walgreens'): p['kind']='Shop'
     frontage(p)
+    # A public-facing directory supersedes concession permits and duplicate
+    # counters. The pizza shop's geocoded street address falls in the road.
+    if p.get('building')=='a80955220' or (
+        clean(p['name'])=='jetspizza' and street(p['address'])==street('50 E Nationwide Blvd')
+    ): continue
     result.append({k:v for k,v in p.items() if k not in ('osm','permit','curated') and v!=''})
+for section in json.loads((data/'convention.json').read_text()):
+    for name,kind,x,z,alias in section['tenants']:
+        result.append(dict(name=name,kind=kind,x=x,z=z,aliases=alias,address=section['address'],
+                           section=section['section'],building='a80955220'))
 print('Businesses',Counter(p['kind'] for p in result))
 print('Signs',Counter(p['kind'] for p in result if 'front' in p))
 with open(out/'venues.bin','wb') as f:

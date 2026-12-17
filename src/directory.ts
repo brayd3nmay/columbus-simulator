@@ -53,9 +53,10 @@ export function venuePlace(v:Venue):Place {
     const complex=places.find(p=>p.building&&p.building===building)
     if(complex){
       p.eye=complex.eye;p.walk=complex.walk;p.target=complex.target
-      p.district='Inside '+complex.name
+      p.district=v.section?'GCCC · '+v.section:'Inside '+complex.name
       p.aliases+=' '+complex.name
-      if(complex.room==='market'||complex.room==='union'||complex.room==='sel')p.parent=complex
+      if(complex.room==='market'||complex.room==='union'||complex.room==='sel'||
+          (complex.room==='convention'&&v.section==='South Café & Marketplace'))p.parent=complex
       return p
     }
     p.eye=[a+57,(v.height??36)+38,b+54]

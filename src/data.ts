@@ -39,6 +39,7 @@ export type Venue = {
   x: number
   z: number
   address?: string
+  section?: string
   front?: [number,number,number,number,number] // facade x, z, outward normal, width
   building?: string
   height?: number

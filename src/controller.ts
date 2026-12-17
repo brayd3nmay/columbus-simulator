@@ -17,6 +17,7 @@ function shortest(angle:number) {
   return T.MathUtils.euclideanModulo(angle+Math.PI,tau)-Math.PI
 }
 const rooms:Record<Room,()=>Promise<{createInterior():Interior}>>={
+  convention:()=>import('./interiors/convention'),
   sel:()=>import('./interiors/sel'),
   cosi:()=>import('./interiors/cosi'),
   theatre:()=>import('./interiors/theatre'),

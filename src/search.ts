@@ -10,7 +10,7 @@ export function searchIndex({venues,other,greek,campus}: ReturnType<typeof direc
   const walkIns=venues.filter(p=>p.room==='shop')
   const featuredInteriors=[...interiors,...walkIns.filter(p=>p.venueRoom)]
   const groups:Record<string,Place[]>={
-    all,inside:[...interiors,...walkIns],greek,
+    all,inside:[...interiors,...walkIns,...venues.filter(p=>p.parent)],greek,
     campus:all.filter(p=>!p.category && p.building && campus.has(p.building)),
     bars:venues.filter(p=>p.category==='Bar'),
     food:venues.filter(p=>p.category==='Restaurant'||p.category==='Cafe'),
