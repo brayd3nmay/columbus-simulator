@@ -10,7 +10,7 @@ import { createRooftops } from './rooftops'
 import { storefronts } from './stores'
 import { alignEntrances } from './entrances'
 import { createRPAC } from './landmarks/rpac'
-import { createPlaza, addOvalTrees } from './landmarks/plaza'
+import { createPlaza } from './landmarks/plaza'
 import { createArenaDistrict } from './landmarks/arena'
 import { createMarket } from './landmarks/market'
 import { createTowers } from './landmarks/towers'
@@ -31,6 +31,7 @@ import { createSky, type Time } from './sky'
 import { buildings, modeled } from './buildings'
 import { terrain } from './terrain'
 import { foliage } from './trees'
+import { clearTrees } from './siteTrees'
 import { createTraffic } from './traffic'
 import { createStadium } from './landmarks/stadium'
 import { createBridges, createShortNorth } from './landmarks/bridges'
@@ -54,22 +55,16 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   addGreekRow(city)
   prepareCampusShops(city)
   prepareDistricts(city)
-  // The two Mirror Lake willows have their own branching models. Keep
-  // procedurally filled trees clear of the Page Hall entrance terrace.
-  for(let i=city.trees.length-3;i>=0;i-=3){
-    const x=city.trees[i],z=city.trees[i+1]
-    if(Math.hypot(x+180,z+1473.6)<.3||Math.hypot(x+174.1,z+1429.2)<.3||
-       Math.hypot(x-186,z+1593)<1)city.trees.splice(i,3)
-  }
+  const excluded=alignEntrances(city,modeled)
+  clearTrees(city)
   parking.clearEntrances(city)
   const land=terrain(city,uniforms,ground,light)
   const walks=paths(city.paths,light,uniforms)
   scene.add(walks.group)
-  addOvalTrees(city.trees)
   const woods=foliage(city.trees,leaves,uniforms)
   const roofs=createRooftops(city.buildings,modeled,uniforms)
   scene.add(roofs.group)
-  const shops=storefronts(city,uniforms,alignEntrances(city,modeled))
+  const shops=storefronts(city,uniforms,excluded)
   scene.add(shops.group)
   const blocks=buildings(city.buildings,uniforms)
   scene.add(land.group,woods.group,blocks)

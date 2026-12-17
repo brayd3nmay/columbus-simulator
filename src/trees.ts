@@ -15,16 +15,22 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
       attribute vec2 spec;
       varying vec3 col;
       varying vec2 mapUV;
-      varying float distanceToEye;
+      varying float distanceToEye, coverage;
       uniform vec3 sunDir,sunColor,ambient;
       uniform float darkness,elapsed;
       void main(){
         float size=spec.x;
         vec3 v=cameraPosition-center;
         distanceToEye=length(v);
+        bool cluster=spec.y>=3.;
+        // A billboard edge should never fill the screen in a low flyby.
+        // Dissolve the nearest leaves only when the viewer enters a crown.
+        vec3 fromCrown=v;
+        if(!cluster)fromCrown.y-=size*.16;
+        coverage=smoothstep(.26,.48,length(fromCrown)/size);
+        if(coverage==0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         vec3 x=normalize(vec3(viewMatrix[0].x,0.,viewMatrix[2].x));
         vec3 y=normalize(cross(normalize(v),x));
-        bool cluster=spec.y>=3.;
         vec3 pos=center+size*(position.x*x+position.y*y);
         if(!cluster) {
           float overhead=smoothstep(.1,.98,normalize(v).y);
@@ -40,10 +46,11 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
       uniform sampler2D atlas;
       varying vec3 col;
       varying vec2 mapUV;
-      varying float distanceToEye;
+      varying float distanceToEye, coverage;
       ${atmosphere}
       void main(){
         vec4 t=texture2D(atlas,mapUV);
+        if(coverage<1.&&coverage<fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584)))))discard;
         float edge=abs(fract(mapUV.x*4.)-.5);
         if(t.a*(1.-smoothstep(.456,.49,edge))<.42)discard;
         if(mapUV.x<.75&&mapUV.y<.39&&distanceToEye<132.&&t.r-t.b>.042)discard;

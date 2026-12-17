@@ -11,6 +11,7 @@ import { barriers } from '../src/barriers.ts'
 import { Tour } from '../src/tour.ts'
 import { searchIndex } from '../src/search.ts'
 import { alignEntrances } from '../src/entrances.ts'
+import { clearTrees } from '../src/siteTrees.ts'
 
 function read(name:string){
   const file=readFileSync(new URL('../public/'+name+'.bin',import.meta.url))
@@ -34,6 +35,18 @@ test('walls have thickness, including corners and the edge of a courtyard',()=>{
   const land=nav.landing(3,2)
   assert.ok(nav.walkable(land.x,land.z))
   assert.ok(!nav.walkable(3072,0))
+})
+
+test('mapped crowns and supplemental trees leave the Alpine storefront passable',()=>{
+  const alpine=city.venues!.find(v=>v.name==='Alpine Restaurant & Bar')!
+  assert.ok(alpine.front)
+  const [x,z,nx,nz]=alpine.front
+  const site={...empty,venues:[alpine],trees:[1488,3707,12.5,1488,3711,13.2,1489,3711.1,10]}
+  clearTrees(site)
+  assert.deepEqual(site.trees,[1488,3711,13.2])
+  const nav=navigation(site,barriers([],site))
+  for(let d=.5;d<3;d+=.1)assert.ok(nav.walkable(x+d*nx,z+d*nz))
+  assert.ok(!nav.walkable(1488,3711))
 })
 
 test('a bridge allows crossing a water polygon and goals have clearance on the field',()=>{

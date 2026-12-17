@@ -1,6 +1,6 @@
 """Bake local OSM features into compact city data, surface color and shadow maps.
 
-Usage: uv run scripts/bake.py features.jsonl public roofs.jsonl [appraisal.json profiles.json roofcolor.json campus.json]
+Usage: uv run scripts/bake.py features.jsonl public roofs.jsonl [appraisal.json profiles.json roofcolor.json campus.json canopy.json]
 """
 # /// script
 # dependencies = ["opencv-python-headless", "numpy", "shapely>=2", "mapbox-earcut", "pillow"]
@@ -235,7 +235,7 @@ def sample_line(r, gap):
             offset+=gap
         offset-=d
 
-def populate(mask, buildings, nodes, roads):
+def populate(mask, buildings, nodes, roads, canopy=None):
     # Separate baked channels provide contact shadows, projected shadows and pools of light.
     ao = np.zeros((H,W),np.uint8)
     shadow = np.zeros_like(ao)
@@ -256,8 +256,9 @@ def populate(mask, buildings, nodes, roads):
                 cv2.fillConvexPoly(shadow, np.array((ring[i-1],ring[i],upper[i],upper[i-1])),255)
         if b['id']=='a3278381':
             cv2.fillPoly(mask,[rings[0]],11)
-    # Real OSM lamp/tree locations are retained first. Supplement bare streets and parks.
-    def tree(x,z,h):
+    # The inventory already enforces spacing, even in groves with overlapping
+    # crowns. Only thin the unsurveyed fallback. Preserve the seeded lamp layout.
+    def tree(x,z,h, surveyed=False):
         # Do not generate trees across the COSI or South High St entrances.
         if (x-1144.5)**2+(z-3799.8)**2 < .5 or (389<x<418 and abs(z-2817+.15*(x-403))<5.3):
             return
@@ -265,11 +266,14 @@ def populate(mask, buildings, nodes, roads):
         if any((x-u)**2+(z-v)**2<6 for u,v in
                ((-662,-1584),(-717,-1624),(-683,-1606),(-720,-1677))):
             return
-        if ((x+42)/161)**2+((z+1608)/62)**2<1 and rng.random() < .85:
+        if not surveyed and ((x+42)/161)**2+((z+1608)/62)**2<1 and rng.random() < .85:
+            return
+        if not surveyed and canopy is not None:
             return
         u,v = round(x)+W//2,round(z)+H//2
         if 0<=u<W and 0<=v<H and mask[v,u]<4:
-            cv2.circle(mask,(u,v),max(3,round(h*.57)),12,-1)
+            if not surveyed:
+                cv2.circle(mask,(u,v),max(3,round(h*.57)),12,-1)
             cv2.circle(ao,(u,v),round(h*.34),142,-1)
             cv2.ellipse(shadow,(u+round(h*.4),v-round(h*.64)),
                         (round(h*.38),round(h*.55)),30,0,360,207,-1)
@@ -311,11 +315,15 @@ def populate(mask, buildings, nodes, roads):
                 if rng.random()<.68:
                     d=s*(r['w']*.5+rng.uniform(2.5,5.5))
                     tree(x+d*dz,z-d*dx,rng.uniform(6.4,12.8))
-    for _ in range(450000):
-        u,v=rng.randrange(W),rng.randrange(H)
-        k=mask[v,u]
-        if k==3 or k==2 and rng.random()<.10 or k==0 and rng.random()<.058:
-            tree(u-W//2,v-H//2,rng.uniform(8,18))
+    if canopy is not None:
+        for x,z,h in canopy:
+            tree(x,z,h,True)
+    else:
+        for _ in range(450000):
+            u,v=rng.randrange(W),rng.randrange(H)
+            k=mask[v,u]
+            if k==3 or k==2 and rng.random()<.10 or k==0 and rng.random()<.058:
+                tree(u-W//2,v-H//2,rng.uniform(8,18))
     def soft(a,sigma):
         return cv2.GaussianBlur(cv2.resize(a,(W//2,H//2),interpolation=cv2.INTER_AREA),(0,0),sigma)
     ao = cv2.addWeighted(soft(ao,1.2),.62,soft(ao,4),.38,0)
@@ -327,7 +335,8 @@ def populate(mask, buildings, nodes, roads):
 
 def main():
     fs,roads,land,nodes,rails=parse()
-    architecture = Architecture(*sys.argv[4:])
+    architecture = Architecture(*sys.argv[4:8])
+    canopy = json.loads(Path(sys.argv[8]).read_text()) if len(sys.argv)>8 else None
     # Where a newer image shows a building shorter than the planned parcel
     # (or a new apartment block on a formerly vacant lot), use its surveyed
     # outline in the model, collision mesh, tree exclusion and shadow maps.
@@ -359,7 +368,7 @@ def main():
             _,p,i,holes=data
             water.append(dict(p=p,i=i,holes=holes))
     mask = surface(land, roads, rails)
-    lamps,trees = populate(mask,buildings,nodes,roads)
+    lamps,trees = populate(mask,buildings,nodes,roads,canopy)
     clear_portals(roads)
     print(len(buildings),'buildings,',len(lamps)//3,'lamps,',len(trees)//3,'trees,',len(water),'water features')
     data = dict(buildings=buildings,roads=[r for r in roads if r['kind'] not in PATHS],

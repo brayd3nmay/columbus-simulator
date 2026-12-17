@@ -37,7 +37,7 @@ export const places: Place[] = [
     building:'a60344616',aliases:'grand reading room books'
   },
   {
-    name:'Thompson Overlook',district:campus,eye:[-298,22.9,-1589],target:[-349,24.2,-1558],
+    name:'Thompson Overlook',district:campus,eye:[-298,36.6,-1589],target:[-349,37.9,-1558],
     walk:[-302,-1576,-292,-1577.3],aliases:'sunset west library view Lincoln Tower'
   },
   {

@@ -115,15 +115,15 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
   }
   // The projected OSM boundary is the actual wall. Keep all jambs and
   // kickplates inside the same collision buffer as the wall.
-  panel(-half,half,.04,3.48,.048,post)
+  panel(-half,half,-.8,3.48,.048,post)
   panel(-half+.09,half-.09,.18,3.32,.067,glassColor,2,kinds.indexOf(shop.kind)*4+index%4)
   for(const s of [-1,1]){
     const edge=s*(half-.09)
-    beam(edge-.09,edge+.09,.025,3.5,.29,post)
+    beam(edge-.09,edge+.09,-.8,3.5,.29,post)
     const jamb=s*.78
     beam(jamb-.061,jamb+.061,.03,3.32,.16,black)
     const start=s===-1?-half+.16:.85,end=s===-1?-.85:half-.16
-    beam(start,end,.06,.37,.20,post)
+    beam(start,end,-.8,.37,.20,post)
     panel(start,end,.37,.41,.23,sill)
     if(end-start>1.88){
       const mid=(start+end)/2
@@ -131,7 +131,7 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
     }
     const handle=s*.12
     panel(handle-.024,handle+.024,1.01,1.55,.197,sill)
-    panel(s*.4-.36,s*.4+.36,.05,.21,.17,black)
+    panel(s*.4-.36,s*.4+.36,-.4,.21,.17,black)
   }
   panel(-.026,.026,0,2.6,.155,black)
   beam(-half,half,2.51,2.61,.20,post)
