@@ -24,7 +24,7 @@ import { createLaneCampus, prepareLaneCampus, laneCampusIds } from './laneCampus
 
 // Retain the survey footprint for search, minimap, heights, and navigation.
 // Only the automatically extruded surface is replaced by the site model.
-export const districtIds = [...southHallsIds, ...northHallsIds, ...fisherIds, ...athleticsIds, ...medicalIds, ...sciencesIds, ...engineeringIds, ...artsIds, ...westCampusIds, ...innovationIds, ...healthCampusIds, ...transitIds, ...churchesIds, ...annexIds, ...constructionIds, ...riverParkIds, ...clinicsIds, ...supportIds, ...gatewayIds, ...laneCampusIds]
+export const districtIds = [...southHallsIds, ...northHallsIds, ...fisherIds, ...athleticsIds, ...medicalIds, ...sciencesIds, ...engineeringIds, ...artsIds, ...westCampusIds, ...innovationIds, ...healthCampusIds, ...transitIds, ...churchesIds, ...annexIds, ...constructionIds, ...riverParkIds, ...clinicsIds, ...supportIds, ...gatewayIds, ...laneCampusIds, 'a80955214', 'a80955216']
 
 export function prepareDistricts(city: City) {
   prepareFisher(city)

@@ -289,6 +289,25 @@ def high_street_cap(ground, water):
     # approach without changing the carriageways at the tunnel mouth.
     apply(grade,blend(x,709,728)*blend(x,858,824)*blend(np.abs(cross),19,11))
 
+    # Hyde Park's south patio sits above the trench. Extend the walk to
+    # its stepped edge, leaving the drop under the masonry and retaining wall.
+    depth=-.98817*(x-738.4)+.15339*(z-1205.7)
+    side=.15339*(x-738.4)+.98817*(z-1205.7)
+    width=blend(side,16,22)*blend(side,36.8,30)
+    edge=np.interp(side,[25,30,32.5],[-8,-7,-2])
+    grade=19.84-.053*np.clip(side-24,0,13)-.018*np.clip(depth+15,0,12)
+    weight=width*blend(depth,-22,-16)*blend(depth,edge+6,edge)
+    apply(grade,weight)
+
+    # At the east portal the OSM ramp ends five metres short of the wall.
+    # Carry its shoulder and the median through to the face of the girder.
+    depth=.9889*(x-797.05)-.14856*(z-1176.65)
+    side=-.14856*(x-797.05)-.9889*(z-1176.65)-.395*depth
+    width=blend(side,-32,-29)*blend(side,32,29)
+    apron=width*blend(depth,-5,-1.5)*blend(depth,16,9)*(water[area]==0)
+    road=16.34+.009*np.maximum(side+8,0)+.007*depth+.018*np.maximum(depth-4,0)
+    ground[area]+=np.minimum(0,210+road-ground[area])*apron
+
 
 def terraces(ground,protection,water,lanes):
     # Upper walks by Pressey and South Front Street adjoin lower parking and

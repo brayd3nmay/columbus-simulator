@@ -5,6 +5,14 @@ import { downtownFronts } from './landmarks/downtown/fronts.ts'
 // windows over hand-modelled masonry or assign every tenant a door of its own.
 const fronts: Record<string,Record<string,NonNullable<Venue['front']>>> = {
   ...downtownFronts,
+  // The two corner doors face the intersection of Goodale and High.
+  a80955214: {
+    'Hyde Park Prime Steakhouse': [760.783,1222.594,.8072,.590278,6.77],
+  },
+  a80955216: {
+    'Parlay Sporting Club + Kitchen': [789.577,1218.3,-.594212,.804308,6.77],
+    'El Vaquero': [781.668,1156.987,-.988903,.148561,5.92],
+  },
   a753419488: {
     HangOverEasy: [-209.57,-1119.024,-.9851,.1722,6],
   },

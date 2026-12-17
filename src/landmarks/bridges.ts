@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { elevation } from '../elevation'
 import { bronzeBuck } from './bridges/deer'
+import { createCap } from './cap'
 
 type Point = [number, number, number]
 type Finish = { color: number, light?: number, intensity?: number }
@@ -512,7 +513,8 @@ export function createShortNorth(): THREE.Group {
   })
   for (const [i, [x, z]] of archCenters.entries()) {
     // The east-west cross section follows High's nine-degree rotation.
-    const w = z < 230 || z > 1150 ? 9.85 : 8.75
+    // At the Cap the pillars sit between the curb and the pedestrian way.
+    const w = z < 230 ? 9.85 : 8.75
     s.align(x - .9885 * w, z + .151 * w, x + .9885 * w, z - .151 * w, 'level')
     for (const dx of [-w, w]) {
       s.box(dx, .42, 0, .69, 1.64, .69, black)
@@ -549,5 +551,6 @@ export function createShortNorth(): THREE.Group {
       signs.setMatrixAt(i * 2 + side, matrix)
     }
   }
+  s.group.add(createCap())
   return s.finish('Short North arches')
 }
