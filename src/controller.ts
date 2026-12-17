@@ -18,6 +18,7 @@ function shortest(angle:number) {
   return T.MathUtils.euclideanModulo(angle+Math.PI,tau)-Math.PI
 }
 const rooms:Record<Room,()=>Promise<{createInterior():Interior}>>={
+  overlook:()=>import('./interiors/overlook'),
   convention:()=>import('./interiors/convention'),
   sel:()=>import('./interiors/sel'),
   cosi:()=>import('./interiors/cosi'),
@@ -84,6 +85,11 @@ export class Controller {
     this.go(stadium,true)
   }
   get inside(){return !!this.room||this.field}
+  get libraryFloor(){
+    if(!this.room)return
+    if(this.place?.room==='overlook')return interiors.find(p=>p.room==='thompson')
+    if(this.place?.room==='thompson')return interiors.find(p=>p.room==='overlook')
+  }
   get anchor(){return this.mode==='Orbit'?this.focus:this.camera.position}
   get moving(){return !!this.flight}
   get location(){
@@ -308,7 +314,7 @@ export class Controller {
   }
   async enter(p:Place){
     if(p.parent)p=p.parent
-    if(!p.room||this.busy||this.inside)return
+    if(!p.room||this.busy||(this.inside&&p!==this.libraryFloor))return
     this.busy=true
     this.clear()
     const room=p.room
@@ -326,7 +332,8 @@ export class Controller {
         interior=cache.get(room)!
       }
       const eye=this.camera.position
-      this.returnPoint=this.mode==='Walk'&&this.entranceNear(p,eye.x,eye.z)?{x:eye.x,z:eye.z,yaw:this.yaw+Math.PI}:undefined
+      // Changing floors must not replace the outdoor doorway with room coordinates.
+      if(!this.inside)this.returnPoint=this.mode==='Walk'&&this.entranceNear(p,eye.x,eye.z)?{x:eye.x,z:eye.z,yaw:this.yaw+Math.PI}:undefined
       this.room=interior
       this.field=room==='field'
       this.mode='Walk'
@@ -439,7 +446,10 @@ export class Controller {
         const range=Math.hypot(a-x,b-z)
         if(range<=radius&&dot>.45*range*Math.hypot(dx,dz)){
           this.clear()
-          this.onDoor(place)
+          // The library's west doors also serve the 11th floor. Respect a
+          // specific map selection, otherwise arrive on the main floor.
+          const chosen=this.place
+          this.onDoor(chosen?.room&&chosen.doors?.some(([u,v])=>u===a&&v===b)?chosen:place)
           return true
         }
       }

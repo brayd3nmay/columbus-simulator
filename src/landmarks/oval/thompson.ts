@@ -207,8 +207,13 @@ export function thompsonLibrary() {
   }
   eastEntrance(m)
   westWing(m)
-  stackTower(m)
   atrium(m,-28.08,13)
   atrium(m,-64.8,14.64)
-  return m.build('Thompson Library', -203.955, -1590.49, east+.149)
+  const library=m.build('Thompson Library', -203.955, -1590.49, east+.149)
+  // Only the solid tower shell is replaced by the walkable reading room.
+  // The lower wings and atrium roofs stay visible through its windows.
+  const tower=new Masonry()
+  stackTower(tower)
+  library.add(tower.build('Thompson book tower',0,0,0))
+  return library
 }

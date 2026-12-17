@@ -56,6 +56,8 @@ header{position:absolute;top:var(--top);left:var(--edge);right:var(--edge);displ
 #enter,#exit{gap:9px;font-size:13px;font-weight:600;border-radius:4px;padding:8px 10px 8px 14px}
 #enter svg,#exit svg{width:17px}
 #exit{font-size:14px;padding:12px 16px;border-radius:4px}
+#lift{gap:8px;padding:0 15px;height:45px;border-radius:4px;font-size:14px;font-weight:600}
+#lift svg{height:17px;color:#ff6079}
 #inside-actions,#replay,#score,#score span{display:flex;align-items:center}
 #inside-actions{gap:9px;justify-content:center}
 #score{min-width:max-content;overflow:hidden;border-radius:4px;letter-spacing:-.2px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -158,6 +160,7 @@ body.inside #minimap, body.inside #camera,body.indoor #time,body.inside #modes{d
   #score b{font-size:20px}
   #next-snap{min-width:92px}
   #exit{font-size:13px;padding:12px}
+  #lift{font-size:13px;padding:0 11px}
   #inside-actions:has(#score[hidden]){display:flex}
   #home span,#full,kbd,#maptools button:first-child{display:none}
   #places{top:54px}

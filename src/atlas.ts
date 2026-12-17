@@ -179,6 +179,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       const record=p.building&&!p.category?c.directory.campus.get(p.building):undefined
       district.textContent=inside&&p.room?({
         field:'Ohio State vs. Michigan',sel:'Terra Byte Café & Research Commons',union:'Great Hall',
+        overlook:'Campus Reading Room · Level 11',
         thompson:'Grand Reading Room',orton:'Geological Museum',rotunda:'Rotunda',market:'Market Hall',
         convention:'South Café & Marketplace',theatre:'Auditorium',cosi:'Atrium & Ocean',
         shop:p.venueRoom?venueRooms[p.venueRoom]:'Illustrative interior',
@@ -186,7 +187,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       if(record&&!inside)district.textContent=[record.code,'Bldg. '+record.number,record.district??p.district].filter(Boolean).join(' · ')
       text.appendChild(district)
       const icon=p.category?{Greek:GraduationCap,Bar:Beer,Restaurant:Utensils,Cafe:Coffee,Shop:Store}[p.category]:
-        inside?DoorOpen:p.room==='field'?Trophy:p.room==='thompson'?Library:p.room?Landmark:/Oval|Park/.test(p.name)?Trees:/Lake|Mile/.test(p.name)?Waves:p.name==='Downtown'?Building2:MapPin
+        inside?DoorOpen:p.room==='field'?Trophy:p.room==='thompson'||p.room==='overlook'?Library:p.room?Landmark:/Oval|Park/.test(p.name)?Trees:/Lake|Mile/.test(p.name)?Waves:p.name==='Downtown'?Building2:MapPin
       b.append(createElement(icon),text,createElement(!inside&&(p.room||p.parent)?DoorOpen:ChevronRight))
       b.setAttribute('aria-current',String(c.place===p))
       if(p.category)b.style.setProperty('--poi',colors[p.category])

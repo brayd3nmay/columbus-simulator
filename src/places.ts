@@ -1,6 +1,6 @@
 import type { Venue } from './data.ts'
 
-export type Room = 'thompson' | 'union' | 'orton' | 'rotunda' | 'market' | 'theatre' | 'cosi' | 'sel' | 'convention'
+export type Room = 'thompson' | 'overlook' | 'union' | 'orton' | 'rotunda' | 'market' | 'theatre' | 'cosi' | 'sel' | 'convention'
 export const venueRooms={
   donuts:'Donut counter & café',newport:'Main floor & balcony',outrinn:'Tavern & patio',ethyl:'Coffee bar & mezzanine'
 } as const
@@ -38,7 +38,8 @@ export const places: Place[] = [
   },
   {
     name:'Thompson Overlook',district:campus,eye:[-298,36.6,-1589],target:[-349,37.9,-1558],
-    walk:[-302,-1576,-292,-1577.3],aliases:'sunset west library view Lincoln Tower'
+    walk:[-302,-1576,-292,-1577.3],doors:[[-292,-1577.3]],room:'overlook',
+    aliases:'sunset west library view Lincoln Tower Thompson Library 11th floor level 11 campus reading room 1120'
   },
   {
     name:'Mirror Lake',district:campus,eye:[-156,52,-1385],target:[-202,1,-1451],

@@ -3,6 +3,7 @@ import * as T from 'three'
 import { Controller } from './controller'
 import { createWorld } from './world'
 import { controls } from './interface'
+import { campusView } from './windowView'
 
 async function start() {
   const canvas=document.querySelector('canvas')!
@@ -26,6 +27,7 @@ async function start() {
     }
   }
   const ui=controls(controls3d,world.city)
+  let windows:ReturnType<typeof campusView>|undefined
   const lighting=params.get('time')
   if(lighting==='day'||lighting==='night'){
     const button=document.querySelector<HTMLButtonElement>(lighting==='day'?'[data-time="Day"]':'[data-time="Night"]')
@@ -51,7 +53,10 @@ async function start() {
     controls3d.update(dt)
     if(controls3d.room){
       controls3d.room.update?.(dt,controls3d.camera.position.x,controls3d.camera.position.z,time)
-      renderer.render(controls3d.room.scene,controls3d.camera)
+      if(controls3d.place?.room==='overlook'){
+        windows??=campusView(world)
+        windows(renderer,controls3d.room.scene,controls3d.camera,time,dt)
+      }else renderer.render(controls3d.room.scene,controls3d.camera)
     }
     else world.render(renderer,controls3d.camera,time,dt,controls3d.mode==='Walk'&&!controls3d.inside&&!controls3d.moving)
     if(now-sample>2500){

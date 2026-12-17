@@ -128,6 +128,11 @@ export function controls(c:Controller,city:City){
   $('#more').onclick=()=>zoom(-190)
   $('#less').onclick=()=>zoom(190)
   $('#exit').onclick=()=>c.leave()
+  function changeFloor(){
+    const floor=c.libraryFloor
+    if(floor){void enter(floor);view.focus()}
+  }
+  $('#lift').onclick=changeFloor
   $('#enter').onclick=()=>{if(c.entrance){void enter(c.entrance);view.focus()}}
   document.querySelectorAll('dialog').forEach(dialog=>{
     dialog.querySelector<HTMLButtonElement>('.close')!.onclick=()=>dialog.close()
@@ -219,6 +224,7 @@ export function controls(c:Controller,city:City){
       case 'KeyR':spin();return
       case 'KeyN':c.north();return
       case 'KeyU':recover();return
+      case 'KeyL':changeFloor();return
       case 'KeyV':toggleLook();return
       case 'KeyF':void full();return
       case 'KeyM':atlas.open();return
@@ -258,13 +264,21 @@ export function controls(c:Controller,city:City){
       $('#zone').textContent=c.zone
       $('#inside-actions').hidden=$('#exit').hidden=!c.inside
       $('#score').hidden=$('#replay').hidden=!c.field
+      const floor=c.libraryFloor
+      $('#lift').hidden=!floor
+      if(floor){
+        const up=floor.room==='overlook'
+        $('#lift svg').replaceWith(createElement(up?ArrowUp:ArrowDown))
+        $('#lift span').textContent=up?'Level 11':'Level 2'
+        $('#lift').title=up?'Campus Reading Room (L)':'Grand Reading Room (L)'
+      }
       $('#exit span').textContent=c.field?'Leave field':'Exit building'
       $('#enter').hidden=!entrance
       if(entrance)$('#enter span').textContent=entrance.room==='field'?'Step onto the field':'Enter '+entrance.name
       body.classList.toggle('inside',c.inside)
       body.classList.toggle('field',c.field)
       sound.hidden=!c.room?.setAudio
-      body.classList.toggle('indoor',!!c.room&&c.place?.venueRoom!=='donuts')
+      body.classList.toggle('indoor',!!c.room&&c.place?.venueRoom!=='donuts'&&c.place?.room!=='overlook')
       body.classList.toggle('orbit',c.mode==='Orbit')
       body.classList.toggle('fly',c.mode==='Fly')
       const orbit=c.mode==='Orbit'
