@@ -7,13 +7,16 @@ import { finishes } from './stadium/finishes'
 import { buildLights } from './stadium/lights'
 import { pennants } from './stadium/motion'
 import { addTeam } from './stadium/sideline'
+import { scoreboards } from './stadium/scoreboards'
 
 /** Place at the center of the OSM football pitch. The rotunda faces 7° east of north. */
 export function createStadium(): THREE.Group {
   const group = new THREE.Group()
   group.name = 'Ohio Stadium'
   group.rotation.y = -THREE.MathUtils.degToRad(7.027054)
-  const f = finishes()
+  const boards = scoreboards()
+  group.userData.updateScore = boards.update
+  const f = finishes(boards.map)
   buildField(f)
   buildBowl(f)
   buildExterior(f)

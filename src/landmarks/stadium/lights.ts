@@ -1,6 +1,7 @@
 import { bay, type Bay } from './geometry'
 import { horseshoe, south } from './bowl'
 import { signPanel } from './signage'
+import { northBoard, scoreUV, southBoard, videoBoard } from './scoreboards'
 import type { Finishes } from './finishes'
 
 function floodlights(f: Finishes,p: Bay,y: number,w: number,base: number) {
@@ -102,8 +103,9 @@ function scoreboardFrame(f: Finishes,p: Bay,reverse: Bay,y: number,w: number,h: 
   const {lettering,steel,stone,structure,red}=f
   const top=y+h/2
   // Concrete piers, twin speaker covers, and the cut-out crest over the central panel.
-  const wing=5.88
+  const wing=h*.351
   const end=w/2+wing
+  const innerPost=14.73,outerPost=end-1.35
   for(const side of [-1,1]){
     const dx=(w/2+wing/2+.24)*side
     steel.box(p,dx,y,0,wing+.58,h+1,2.68,0x222531)
@@ -111,14 +113,14 @@ function scoreboardFrame(f: Finishes,p: Bay,reverse: Bay,y: number,w: number,h: 
     structure.box(p,dx,y+h/2+.26,0,wing+.67,.46,2.85,0xd5d1c9)
     structure.box(p,dx,y-h/2-.22,0,wing+.67,.38,2.84,0xdbd6d0)
     steel.box(p,side*(end+.48),y,-.4,.22,h,1.81,0x1e222f)
-    for(const [x,base] of [[end-1.35,top+.35],[14.73,top+2.67]]){
+    for(const [x,base] of [[outerPost,top+.35],[innerPost,top+2.67]]){
       stone.box(p,x*side,base+1.11,-.38,1.49,2.35,2.63,0xe3d8c8)
       stone.box(p,x*side,base+2.34,-.38,1.91,.53,3,0xf5eadb)
       structure.box(p,x*side,base+2.6,-.38,2.06,.16,3.2,0x9c958c)
     }
-    stone.box(p,side*21,top+.68,-.39,13.72,.81,1.67,0xc8c2ba)
+    stone.box(p,side*(innerPost+outerPost)/2,top+.68,-.39,outerPost-innerPost+.78,.81,1.67,0xc8c2ba)
     for(let i=0;i<4;i++){
-      const x=side*(3.75+i*7.95)
+      const x=side*(i+.5)*end/4
       structure.box(p,x,y,-1.65,.31,h+1.4,.59,0x757378)
       steel.box(p,x,y-3.38,-1.95,1.32,1.74,.53,0x43454c)
     }
@@ -147,19 +149,19 @@ function scoreboardFrame(f: Finishes,p: Bay,reverse: Bay,y: number,w: number,h: 
     }
   }
   steel.box(p,0,42.32,1.08,62.83,1.73,1.06,0x15141b)
-  signPanel(lettering,'score',p,0,42.41,1.72,27.41,1.34)
+  f.screen.quad(p(-13.7,41.74,1.72),p(13.7,41.74,1.72),p(13.7,43.08,1.72),p(-13.7,43.08,1.72),0xffffff,scoreUV())
 }
 
-function board(f: Finishes,center: number,angle: number,y: number,width: number) {
+function board(f: Finishes,{z:center,angle,y,width,height:h}: typeof northBoard) {
   const {steel,stone,screen,sign,red,halo} = f
-  const p = bay(0,center,angle), h = width*.31
+  const p = bay(0,center,angle)
   steel.box(p,0,y,0,width+2,h+1.1,2.55,0x2a2d38)
-  screen.panel(p,0,y,1.37,width,h)
+  videoBoard(screen,p,y,1.37,width,h)
   red.box(p,0,y-h*.5-.11,0,width+.55,.26,2.96,0xc0001a)
   for (let n=-1;n<=1;n++) {
     stone.box(p,n*width*.493,y-2,-1.37,.66,h+5.72,1.57,0xd8d3c7)
   }
-  if (width>34) {
+  if (center>0) {
     scoreboardFrame(f,p,bay(0,center,angle+Math.PI),y,width,h)
     const top = y+h*.5+2.1
     steel.box(p,0,top,0,28.66,3.4,2.62,0x42313c)
@@ -174,8 +176,8 @@ function board(f: Finishes,center: number,angle: number,y: number,width: number)
   } else {
     const reverse = bay(0,center,angle+Math.PI)
     sign.panel(reverse,0,y,2.24,width*.91,3.1)
-    red.box(reverse,0,y+3.37,1.36,width+.41,.34,.47,0xc61c2a)
-    halo.panel(reverse,0,y+3.42,1.81,width*1.56,8,0xcd201e)
+    red.box(reverse,0,y+h/2-.34,1.36,width+.41,.34,.47,0xc61c2a)
+    halo.panel(reverse,0,y+h/2-.29,1.81,width*1.56,8,0xcd201e)
   }
 }
 
@@ -185,6 +187,6 @@ export function buildLights(f: Finishes) {
     const [x,,z] = horseshoe(i)(.982,0)
     floodlights(f,bay(x,z,Math.atan2(-x,-z*.74)),49.6,28,40.6)
   }
-  board(f,135.4,Math.PI,50.35,50.7)
-  board(f,-126.5,0,35.8,25.3)
+  board(f,southBoard)
+  board(f,northBoard)
 }

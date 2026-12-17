@@ -11,7 +11,7 @@ const width=1536, height=1024
 const areas={
   pylon:[0,0,240,704], entrance:[244,0,500,550], crest:[748,0,560,486],
   ribbon:[246,552,1280,100], sponsor:[246,660,1280,76], padding:[246,744,1280,76],
-  score:[246,828,1280,94], college:[246,930,1280,90],
+  college:[246,828,1280,90],
   scarlet:[1316,0,216,144], gray:[1316,152,216,144],
   alumni:[1316,304,216,144], section:[750,492,544,55]
 } as const
@@ -202,14 +202,6 @@ export function bannerArt(){
       for(const x of [335,945])fit(p,'B U C K E Y E S',x,51,491,61,white,true)
       for(const x of [44,640,1236])blockLetter(p,x,50,80,red,white)
     },red)
-    cell('score',()=>{
-      fit(p,'HOME   28',197,48,323,59)
-      fit(p,'Q4   •   02:16',642,48,359,53)
-      fit(p,'AWAY   17',1080,48,313,59)
-      p.fillStyle='#fc213d'
-      p.fillRect(398,9,5,75)
-      p.fillRect(878,9,5,75)
-    })
     cell('college',()=>fit(p,'THE OHIO STATE UNIVERSITY',640,46,1185,56,white,true),red)
     cell('section',()=>fit(p,'G O   B U C K S',272,27,462,36,white,true),red)
     for(const name of ['scarlet','gray','alumni'] as const){

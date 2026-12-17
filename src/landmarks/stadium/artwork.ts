@@ -1,6 +1,5 @@
 import * as THREE from 'three'
 import { canvas } from './canvas'
-import { sponsorLine } from './signage'
 
 type Pen = CanvasRenderingContext2D
 
@@ -169,39 +168,16 @@ export function crowdArt() {
   return tex
 }
 
-export function displayArt(title: boolean) {
-  return canvas(1024,title ? 96 : 320,ctx => {
-    if (title) {
-      ctx.fillStyle = '#20212b'
-      ctx.fillRect(0,0,1024,96)
-      ctx.font='bold 78px Georgia, serif'
-      ctx.textAlign='center'
-      ctx.fillStyle='#786466'
-      ctx.fillText('OHIO STADIUM',512,81,954)
-      ctx.fillStyle='#fff9f2'
-      ctx.fillText('OHIO STADIUM',512,76,954)
-      return
-    }
-    const bg = ctx.createLinearGradient(0,0,1024,320)
-    bg.addColorStop(0,'#6e001b')
-    bg.addColorStop(.45,'#e5082e')
-    bg.addColorStop(1,'#99031c')
-    ctx.fillStyle = bg
-    ctx.fillRect(0,0,1024,320)
-    ctx.fillStyle = '#a20c2b'
-    for (let i=-180; i<1280; i+=72) {
-      ctx.beginPath()
-      ctx.moveTo(i,320)
-      ctx.lineTo(i+190,0)
-      ctx.lineTo(i+212,0)
-      ctx.lineTo(i+22,320)
-      ctx.fill()
-    }
-    label(ctx,'O H I O   S T A T E',512,50,435,35)
-    label(ctx,'BUCKEYES',512,151,844,110,true)
-    sponsorLine(ctx,0,238,1024,82,'#0c0f18')
-    ctx.fillStyle = 'rgba(8,9,12,.13)'
-    for(let y=0;y<320;y+=5)ctx.fillRect(0,y,1024,.9)
+export function displayArt() {
+  return canvas(1024,96,ctx => {
+    ctx.fillStyle = '#20212b'
+    ctx.fillRect(0,0,1024,96)
+    ctx.font='bold 78px Georgia, serif'
+    ctx.textAlign='center'
+    ctx.fillStyle='#786466'
+    ctx.fillText('OHIO STADIUM',512,81,954)
+    ctx.fillStyle='#fff9f2'
+    ctx.fillText('OHIO STADIUM',512,76,954)
   })
 }
 

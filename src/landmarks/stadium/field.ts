@@ -31,8 +31,8 @@ function drinks(f: Finishes,p: Bay,n: number){
 function chainCrew(f: Finishes,p: Bay){
   const {equipment}=f
   const black=0x222020,orange=0xfe641c
-  // Two bright circular targets ten yards apart, just outside the walkable turf.
-  for(const z of [23.78,32.924]){
+  // The final Michigan series began on its 25, with the target at the 35.
+  for(const z of [13.716,22.86]){
     const x=29.33
     equipment.box(p,x,1.33,z,.102,2.17,.105,orange)
     for(let i=0;i<3;i++)equipment.box(p,x,.61+i*.49,z,.111,.21,.114,black)
@@ -44,7 +44,7 @@ function chainCrew(f: Finishes,p: Bay){
       }
     }
   }
-  equipment.box(p,29.35,.295,28.35,.04,.05,9.144,0xeabc59)
+  equipment.box(p,29.35,.295,18.288,.04,.05,9.144,0xeabc59)
 }
 
 export function buildField(f: Finishes) {

@@ -2,6 +2,7 @@
 // Official order, yard lines and final score from the published play-by-play.
 // https://ohiostatebuckeyes.com/sports/football/stats/2026/michigan/boxscore/22225
 // Individual snap timing and staging are approximations for playback.
+export const finalScore = {ohioState:45,michigan:0} as const
 export const gameLength = 113
 const snaps = [4, 40, 77] as const
 const lineOfScrimmage = [25, 27, 28, 25] as const

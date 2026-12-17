@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { bay, Batch, between, type Point } from './geometry'
 import { horseshoe, last, south } from './bowl'
 import type { Finishes } from './finishes'
+import { northBoard, southBoard, videoBoard } from './scoreboards'
 
 /** Keep the stepped silhouette and illumination from across town without drawing individual rows. */
 export function distantStadium(f: Finishes) {
@@ -62,16 +63,17 @@ export function distantStadium(f: Finishes) {
   }
   const p = bay(0,0,0)
   shell.box(p,0,16,-131,48,32,13,0xb9a996)
-  glass.box(p,0,50,135,63,16,2,0x36313a)
-  glass.box(p,0,59.5,135,29,3,2,0x292636)
+  glass.box(p,0,59,135,29,3,2,0x292636)
   glass.box(p,0,65,135,11,9,2,0x242634)
   ribbon.panel(p,0,65,133.91,7,7,0xc51621)
   ribbon.panel(p,0,65,136.1,7,7,0xc51621)
-  screen.panel(bay(0,133.5,Math.PI),0,50,0,50,15)
-  glass.box(p,0,35,-127,26,8,2,0x36313a)
+  for(const {z,angle,y,width,height} of [southBoard,northBoard]){
+    const frame=bay(0,z,angle)
+    glass.box(frame,0,y,0,width+(z>0?10:2),height+1.1,2,0x36313a)
+    videoBoard(screen,frame,y,1.37,width,height)
+  }
   glass.box(p,0,9,-137,21,18,3,0x73655c)
   halo.panel(p,0,12,-140,64,45,0xf6bd71)
-  screen.panel(p,0,35,-125.5,25,7.5)
   for (const side of [-1,1]) {
     shell.box(p,side*74,19,86,16,38,11,0xcac3b1)
     shell.box(p,side*49,9,83,31,18,6,0xb7b2a8)

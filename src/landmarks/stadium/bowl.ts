@@ -1,6 +1,8 @@
 import { bay, between, type Point } from './geometry'
 import type { Finishes } from './finishes'
 import { gateNumber, signUV, type Sign } from './signage'
+import { ribbonHeight, scoreUV } from './scoreboards'
+import { turfLength } from './artwork'
 
 // Each cross section joins the OSM inside edge of the bowl to the outermost gallery.
 // The upper decks stop short of the last four bays at the north rotunda.
@@ -125,11 +127,13 @@ function seating(f: Finishes, index: number, a: Ray, b: Ray, short: boolean, rev
   const section=reverse
     ? (index<0 ? 31+2*Math.floor((index+8)/2) : 38-2*Math.floor(index/2))
     : (index<0 ? 1+2*Math.floor((-index-1)/2) : 2+2*Math.floor(index/2))
-  const band=(key: Sign,t: number,y: number,h: number,span: number)=>{
+  const band=(key: Sign|'score',t: number,y: number,h: number,span: number)=>{
     const u=(index%span+span)%span/span
     const left=reverse?b:a, right=reverse?a:b
-    const uv=reverse?signUV(key,1-u-1/span,1-u):signUV(key,u,u+1/span)
-    f.lettering.quad(left(t,y),right(t,y),right(t,y+h),left(t,y+h),0xffffff,uv)
+    const start=reverse?1-u-1/span:u
+    const uv=key==='score'?scoreUV(start,start+1/span):signUV(key,start,start+1/span)
+    const batch=key==='score'?f.screen:f.lettering
+    batch.quad(left(t,y),right(t,y),right(t,y+h),left(t,y+h),0xffffff,uv)
   }
   const strip = (batch: typeof stone, t: number, y: number, u: number, Y: number, color: number) => {
     batch.quad(a(t,y),b(t,y),b(u,Y),a(u,Y),color)
@@ -149,20 +153,22 @@ function seating(f: Finishes, index: number, a: Ray, b: Ray, short: boolean, rev
   // The projecting concrete lip and ribbon board shade the last rows below.
   strip(steel,.529,18.7,.534,20.05,0x403940)
   strip(structure,.534,20.05,.462,19.6,0x777476)
-  strip(stone,.462,19.6,.462,20.15,0xb2a4a2)
-  strip(red,.462,20.15,.462,21.29,0xcf1836)
-  band(Math.floor(index/4)%4===1?'score':'ribbon',.461,20.24,.96,4)
+  const ledBase=20.72-ribbonHeight/2
+  strip(stone,.462,19.6,.462,ledBase,0xb2a4a2)
+  strip(red,.462,ledBase,.462,ledBase+ribbonHeight,0xcf1836)
+  const score=Math.floor(Math.abs(index+.5)/4)%3===1
+  band(score?'score':'ribbon',.461,ledBase,ribbonHeight,score?2:4)
   strip(f.glass,.528,18.63,.528,19.97,0x384452)
   strip(f.suites,.527,19.11,.527,19.71,0xffde9c)
   const lip=between(a(.485,19),b(.485,19),.5)
   const down=bay(lip[0],lip[2],Math.atan2(-lip[0],-lip[2]))
   f.suites.box(down,0,19.52,0,1.77,.19,.44,0xffefce)
   f.halo.panel(down,0,19.4,.22,6.9,2.42,0xdf935a)
-  strip(stone,.462,21.29,.462,21.6,0xf7eee5)
+  strip(stone,.462,ledBase+ribbonHeight,.462,21.6,0xf7eee5)
   const [x,,z] = between(a(.46,21),b(.46,21),.5)
   const panel = bay(x,z,Math.atan2(-x,-z*.61))
-  f.halo.panel(panel,0,20.76,.18,21,8,0xfd2f17)
-  if(index%3===0) {
+  if(!score)f.halo.panel(panel,0,20.76,.18,21,8,0xfd2f17)
+  if(!score&&index%3===0) {
     f.halo.panel(panel,0,20.9,.55,41,24,0xa9261c)
   }
   const outer = short ? .715 : .989
@@ -192,11 +198,10 @@ export function buildBowl(f: Finishes) {
         f.structure.quad(r(0,.1),r(0,2.4),r(.53,18.7),r(.53,.1),0x978c7e)
       }
     }
-    // Extend the turf apron under the northern arc without masking the painted pitch.
-    if (j>=-12 && j<12) {
-      const A = a(0,.18), B = b(0,.18)
-      f.structure.quad(A,B,[B[0],.18,0],[A[0],.18,0],0x526047)
-    }
+    // End at the painted turf, since extending the apron across the pitch
+    // makes it compete with the field in the depth buffer at flight altitude.
+    const A=a(0,.18), B=b(0,.18), edge=-turfLength/2
+    if (A[2]<edge||B[2]<edge)f.structure.quad(A,B,[B[0],.18,edge],[A[0],.18,edge],0x526047)
   }
   for (let j=-8; j<8; j++) seating(f,j,south(j),south(j+1),false,true)
   for (const side of [-1,1]) {

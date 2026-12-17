@@ -4,7 +4,7 @@ import { bannerArt } from './signage'
 import { movement } from './motion'
 import { crowdArt, fansArt, displayArt, fieldArt, haloArt, markerArt, pennantArt, stoneArt, washArt } from './artwork'
 
-export function finishes() {
+export function finishes(scoreboard: THREE.Texture) {
   const masonry = (emissive: number, emissiveIntensity = 1, map: THREE.Texture | null = null) => {
     const material = new THREE.MeshLambertMaterial({
       map, emissiveMap: map, emissive, emissiveIntensity, vertexColors: true, side: THREE.DoubleSide
@@ -66,8 +66,9 @@ export function finishes() {
     shadedSeats: masonry(0xffa68e, .45, crowdTexture),
     marker: masonry(0xffe8a4,.86,markerArt()),
     field,
-    sign: masonry(0xfffafa, 1.3, displayArt(true)),
-    screen: masonry(0xffe3df, 1.48, displayArt(false)),
+    sign: masonry(0xfffafa, 1.3, displayArt()),
+    // LED pixels provide their own light, even when the grandstand is in shade.
+    screen: new Batch(new THREE.MeshBasicMaterial({map: scoreboard, side: THREE.DoubleSide})),
     wash: glow(washArt()),
     halo: glow(haloMap)
   }
