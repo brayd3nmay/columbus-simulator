@@ -24,12 +24,7 @@ export function contains({p,holes}:Footprint,x:number,z:number,radius=0){
   return inside
 }
 
-export function onField(x:number,z:number){
-  const a=7.027054*Math.PI/180
-  const dx=x+660.665,dz=z+1850.675
-  const u=dx*Math.cos(a)+dz*Math.sin(a),v=dz*Math.cos(a)-dx*Math.sin(a)
-  return Math.abs(u)<28&&Math.abs(v)<63&&Math.hypot(u,Math.abs(v)-56.8)>.65
-}
+export { onField } from './field.ts'
 
 // The two Iuka wings share one OSM polygon. Its upper storeys span an
 // open driveway. Reserve the side clearance here, keep the roof for flying.

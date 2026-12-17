@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { pitch } from '../field'
 import { distantStadium } from './stadium/distant'
 import { buildField } from './stadium/field'
 import { buildBowl } from './stadium/bowl'
@@ -13,7 +14,7 @@ import { scoreboards } from './stadium/scoreboards'
 export function createStadium(): THREE.Group {
   const group = new THREE.Group()
   group.name = 'Ohio Stadium'
-  group.rotation.y = -THREE.MathUtils.degToRad(7.027054)
+  group.rotation.y = -pitch.angle
   const boards = scoreboards()
   group.userData.updateScore = boards.update
   const f = finishes(boards.map)

@@ -4,7 +4,7 @@
 // Individual snap timing and staging are approximations for playback.
 export const finalScore = {ohioState:45,michigan:0} as const
 export const gameLength = 113
-const snaps = [4, 40, 77] as const
+export const snaps = [4, 40, 77] as const
 const lineOfScrimmage = [25, 27, 28, 25] as const
 
 export function drive(elapsedSeconds: number) {
@@ -15,4 +15,27 @@ export function drive(elapsedSeconds: number) {
   const series = sinceSnap < 5 ? play : play + 1
   const yard = lineOfScrimmage[series]
   return { time, play, sinceSnap, remaining, down: series + 1, toGo: 35 - yard, yard } as const
+}
+
+// There is just one replay clock. Animation samples fractional seconds while
+// the two boards and the score strip only change at whole-second boundaries.
+export function replayClock() {
+  let elapsed = 0, state = drive(0), paused = false
+  function seek(time: number) {
+    elapsed = time % gameLength
+    if (Math.floor(elapsed) !== state.time) state = drive(Math.floor(elapsed))
+  }
+  return {
+    get elapsed() { return elapsed },
+    get state() { return state },
+    get paused() { return paused },
+    toggle() { paused = !paused },
+    tick(dt: number) { if (!paused) seek(elapsed + dt) },
+    reset() { paused = false; seek(0) },
+    next() {
+      const snap = snaps[state.play + 1]
+      seek(snap === undefined ? 0 : snap - 2)
+      paused = false
+    },
+  }
 }
