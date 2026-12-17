@@ -6,8 +6,8 @@ export type Shop = Venue & {front: NonNullable<Venue['front']>}
 
 // Draw a single-channel lettering mask. Keeping ink separate from paint means
 // the same material can light letters independently at sunset.
-export function lettering(shops:Shop[]){
-  const w=256,h=48,columns=16,rows=Math.ceil(shops.length/columns)
+export function lettering(shops:Shop[],offset=0){
+  const w=256,h=48,columns=Math.min(16,Math.max(1,shops.length)),rows=Math.ceil(shops.length/columns)
   const canvas=document.createElement('canvas')
   canvas.width=w*columns
   canvas.height=h*rows
@@ -15,8 +15,11 @@ export function lettering(shops:Shop[]){
   g.fillStyle='white'
   g.textAlign='center'
   g.textBaseline='middle'
-  shops.forEach(({name,kind},i)=>{
-    const x=w*(i%columns),y=h*Math.floor(i/columns)
+  shops.forEach(({name,kind},slot)=>{
+    const x=w*(slot%columns),y=h*Math.floor(slot/columns)
+    // The original citywide layout determines lettering style. Atlas slots
+    // are now local to a tile and can be freed independently of its neighbours.
+    const i=slot+offset
     const serif=i%5===0||name.includes('Inn')
     const script=i%7===0||/buckeye donuts|waffle|Ethyl|Donatos/i.test(name)
     const text=script||i%3===0?name:name.toUpperCase()

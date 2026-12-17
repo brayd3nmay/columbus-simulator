@@ -1,19 +1,21 @@
 import { isNightlifeShop } from './landmarks/nightlife'
 import { elevation } from './elevation'
 import * as T from 'three'
-import type { City, Venue } from './data'
+import type { City } from './data'
+import { detailTiles } from './detailTiles.ts'
 import { atmosphere, type Lighting } from './sky'
 import { lettering, windowDisplays, type Shop } from './stores/graphics'
 import { storefrontColor } from './directory'
 import { isCampusShop } from './landmarks/campusShops'
 
 const kinds = ['Bar','Restaurant','Cafe','Shop']
-const w=16
+const range=355
+type Block={bounds:T.Sphere; shops:Shop[]; offset:number; pageRows:number}
 type Point = [number,number,number]
 
-function displayMaterial(u:Lighting,labels:T.Texture,windows:T.Texture) {
+function displayMaterial(u:Lighting,labels:T.Texture,windows:T.Texture,offset:T.Vector2) {
   return new T.ShaderMaterial({
-    uniforms:{...u,labels:{value:labels},windows:{value:windows}},
+    uniforms:{...u,labels:{value:labels},windows:{value:windows},haloStep:{value:offset}},
     side:T.DoubleSide,
     vertexShader:`
     attribute vec3 paint;
@@ -32,6 +34,7 @@ function displayMaterial(u:Lighting,labels:T.Texture,windows:T.Texture) {
     fragmentShader:`
     uniform vec3 sunColor, ambient, sunDir, horizon, highSky;
     uniform sampler2D labels,windows;
+    uniform vec2 haloStep;
     uniform float darkness;
     varying vec3 pos,base;
     varying vec2 facing;
@@ -49,8 +52,7 @@ function displayMaterial(u:Lighting,labels:T.Texture,windows:T.Texture) {
       }else if(info.z<1.5){
         // Backlit lettering and a subtle warm halo on the paint.
         float ink=texture2D(labels,info.xy).r;
-        vec2 offset=vec2(.00033,.00048);
-        float halo=texture2D(labels,info.xy+offset).r+texture2D(labels,info.xy-offset).r;
+        float halo=texture2D(labels,info.xy+haloStep).r+texture2D(labels,info.xy-haloStep).r;
         c=base*(lit+vec3(.22,.18,.15)+darkness*.16);
         c+=darkness*vec3(.26,.19,.11)*halo*.42;
         c=mix(c,vec3(1.,.92,.77)*(.91+1.13*darkness),ink);
@@ -75,7 +77,7 @@ function displayMaterial(u:Lighting,labels:T.Texture,windows:T.Texture) {
   })
 }
 
-function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]){
+function front(shop:Shop,index:number,slot:number,columns:number,rows:number,vertices:number[],ids:number[]){
   const [x,z,nx,nz,width]=shop.front
   const sx=nz,sz=-nx,grade=elevation(x,z)
   const scale=Math.min(1,((shop.height??4.4)-.02)/4.32)
@@ -97,8 +99,8 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
     for(const [u,v,l] of [a,b,c,d]){
       let p=(k===0||k===3)?0:1,q=(k===0||k===1)?0:1
       if(mode===1){
-        p=(index%w+.01+p*.98)/w
-        q=(Math.floor(index/w)+.985-.97*q)/rows
+        p=(slot%columns+.01+p*.98)/columns
+        q=(Math.floor(slot/columns)+.985-.97*q)/rows
       }
       vertices.push(x+sx*u+nx*l,grade+height(v),z+sz*u+nz*l,paint.r,paint.g,paint.b,p,q,mode,light,nx,nz)
       k++
@@ -168,38 +170,71 @@ function front(shop:Shop,index:number,rows:number,vertices:number[],ids:number[]
 export function storefronts(city:City,lighting:Lighting,excluded:Set<string>){
   const group=new T.Group()
   group.name='Storefronts'
+  group.userData.streamedCasters=true
   const shops=(city.venues??[]).filter((v):v is Shop=>!!v.front&&!excluded.has(v.building!)&&!isCampusShop(v)&&!isNightlifeShop(v))
   // Neighbouring shops share lettering pages and one spatially culled draw.
   const tile=(p:Shop)=>Math.floor(p.x/420)*64+Math.floor(p.z/420)
   shops.sort((a,b)=>tile(a)-tile(b))
-  const windows=windowDisplays()
+  const blocks:Block[]=[]
+  const point=new T.Vector3()
   for(let j=0;j<shops.length;j+=1024){
+    // Preserve the old page splits and indices. A shop's trim, sign, window
+    // layout and awning must never depend on the order we visited the tiles.
     const page=shops.slice(j,j+1024)
-    const {atlas,rows}=lettering(page)
-    const mat=displayMaterial(lighting,atlas,windows)
+    const pageRows=Math.ceil(page.length/16)
     let i=0
     while(i<page.length){
-      const key=tile(page[i])
-      const verts:number[]=[],ids:number[]=[]
+      const key=tile(page[i]),offset=i
+      const box=new T.Box3()
       do{
-        const shop=page[i]
+        const shop=page[i++]
         shop.accent ||= storefrontColor(shop.name)
-        front(shop,i++,rows,verts,ids)
+        const [x,z,,,width]=shop.front
+        const y=elevation(x,z)
+        const r=width/2+2.6
+        box.expandByPoint(point.set(x-r,y-.8,z-r))
+        box.expandByPoint(point.set(x+r,y+4.32,z+r))
       }while(i<page.length&&tile(page[i])===key)
-      const g=new T.BufferGeometry()
-      g.setIndex(ids)
-      const buf=new T.InterleavedBuffer(new Float32Array(verts),12)
-      const attr=(name:string,n:number,start:number)=>g.setAttribute(name,new T.InterleavedBufferAttribute(buf,n,start))
-      attr('position',3,0);attr('paint',3,3);attr('spec',4,6);attr('normalXZ',2,10)
-      g.computeBoundingSphere()
-      group.add(new T.Mesh(g,mat))
+      // This sphere is only a broad-phase test. Include the maximum shift
+      // from a rotated wall to its projecting blade sign and actual mesh center.
+      const bounds=box.getBoundingSphere(new T.Sphere())
+      bounds.radius+=12
+      blocks.push({bounds,shops:page.slice(offset,i),offset,pageRows})
     }
   }
+  let windows:T.CanvasTexture|undefined
+  const nearby=detailTiles(blocks,range,({shops,offset,pageRows})=>{
+    const {atlas,columns,rows}=lettering(shops,offset)
+    // Same 256x48 glyph masks and halo in physical texels, in smaller pages.
+    const step=new T.Vector2(.00033*16/columns,.00048*pageRows/rows)
+    const mat=displayMaterial(lighting,atlas,windows??=windowDisplays(),step)
+    const verts:number[]=[],ids:number[]=[]
+    shops.forEach((shop,i)=>front(shop,i+offset,i,columns,rows,verts,ids))
+    const g=new T.BufferGeometry()
+    g.setIndex(ids)
+    const buf=new T.InterleavedBuffer(new Float32Array(verts),12)
+    const attr=(name:string,n:number,start:number)=>g.setAttribute(name,new T.InterleavedBufferAttribute(buf,n,start))
+    attr('position',3,0);attr('paint',3,3);attr('spec',4,6);attr('normalXZ',2,10)
+    g.computeBoundingSphere()
+    const mesh=new T.Mesh(g,mat)
+    group.add(mesh)
+    return mesh
+  },mesh=>{
+    group.remove(mesh)
+    mesh.geometry.dispose()
+    mesh.material.uniforms.labels.value.dispose()
+    mesh.material.dispose()
+  })
   function update(camera:T.PerspectiveCamera) {
-    for(const obj of group.children){
-      const b=(obj as T.Mesh).geometry.boundingSphere!
-      obj.visible=b.center.distanceToSquared(camera.position)<(b.radius+355)**2
+    for(const obj of nearby.update(camera.position)){
+      const b=obj.geometry.boundingSphere!
+      obj.visible=b.center.distanceToSquared(camera.position)<(b.radius+range)**2
+    }
+    if(windows&&!group.children.length){
+      windows.dispose()
+      windows.image.width=windows.image.height=1
+      windows=undefined
     }
   }
-  return {group,update}
+  return {group,update,preload:nearby.preload}
 }

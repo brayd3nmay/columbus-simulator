@@ -1,23 +1,52 @@
 import * as T from 'three'
-import type { Lighting } from './sky'
-import { elevation } from './elevation'
+import type { Lighting } from './sky.ts'
+import { elevation } from './elevation.ts'
 
 // Cache a sun-facing depth map of the streets around the viewer. The scene
 // below only shares static buffers. It does not advance animations or render
 // the many decorative materials, reflections, particles and point sprites.
-export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,lighting:Lighting,compact:boolean){
+export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,lighting:Lighting,compact:boolean,
+  streamed=objects.find(root=>root.userData.streamedCasters)){
   const scene=new T.Scene()
   const plain=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide})
+  function copyCaster(obj:T.Object3D){
+    if(!(obj instanceof T.Mesh)||obj.material.transparent||obj.material.depthWrite===false||obj.userData.night)return
+    if(obj instanceof T.InstancedMesh)return
+    const mesh=new T.Mesh(obj.geometry,plain)
+    mesh.matrixAutoUpdate=false
+    mesh.matrix.copy(obj.matrixWorld)
+    scene.add(mesh)
+    return mesh
+  }
   for(const root of objects){
+    if(root===streamed)continue
     root.updateMatrixWorld(true)
-    root.traverse(obj=>{
-      if(!(obj instanceof T.Mesh)||obj.material.transparent||obj.material.depthWrite===false||obj.userData.night)return
-      if(obj instanceof T.InstancedMesh)return
-      const mesh=new T.Mesh(obj.geometry,plain)
-      mesh.matrixAutoUpdate=false
-      mesh.matrix.copy(obj.matrixWorld)
-      scene.add(mesh)
-    })
+    root.traverse(copyCaster)
+  }
+  // Mirror only the currently resident street meshes. Sync at render time
+  // rather than mutating a second scene inside Three's shared child events.
+  const copies=new Map<T.Object3D,T.Mesh>()
+  const shadowVolume=new T.Frustum()
+  function syncCasters(group:T.Object3D){
+    let changed=false
+    // A distant preloaded tile should not redraw the current shadow map.
+    function invalidate(mesh:T.Mesh){
+      mesh.updateMatrixWorld(true)
+      changed ||= shadowVolume.intersectsObject(mesh)
+    }
+    for(const [child,mesh] of copies){
+      if(child.parent===group)continue
+      scene.remove(mesh)
+      copies.delete(child)
+      invalidate(mesh)
+    }
+    for(const child of group.children){
+      if(copies.has(child))continue
+      child.updateWorldMatrix(true,false)
+      const mesh=copyCaster(child)
+      if(mesh){copies.set(child,mesh);invalidate(mesh)}
+    }
+    return changed
   }
   const leaves=new T.Mesh(trees.geometry,new T.ShaderMaterial({
     uniforms:{atlas:{value:atlas}},
@@ -60,8 +89,10 @@ export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,light
     lightTexel:{value:0},
   }
   let radius=0
+  let changed=false
   const previousSun=new T.Vector3()
   function update(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera){
+    if(streamed&&syncCasters(streamed))changed=true
     if(lighting.afterDark.value>.99&&radius)return
     const eye=camera.position
     const height=Math.max(0,eye.y-elevation(eye.x,eye.z))
@@ -72,7 +103,8 @@ export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,light
     const direction=lighting.sunDir.value
     const moving=previousSun.distanceToSquared(direction)>.025**2
     const settled=(lighting.dusk.value===1||lighting.darkness.value===0)&&!direction.equals(previousSun)
-    if(r===radius&&!moving&&!settled&&focus.distanceToSquared(center)<(.23*r)**2)return
+    if(!changed&&r===radius&&!moving&&!settled&&focus.distanceToSquared(center)<(.23*r)**2)return
+    changed=false
     previousSun.copy(direction)
     radius=r
     center.copy(focus)
@@ -93,6 +125,7 @@ export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,light
     sun.position.setFromMatrixPosition(sun.matrixWorld)
     sun.updateMatrixWorld()
     lightMatrix.multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)
+    shadowVolume.setFromProjectionMatrix(lightMatrix)
     renderer.setRenderTarget(map)
     renderer.render(scene,sun)
     renderer.setRenderTarget(null)

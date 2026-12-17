@@ -1,13 +1,17 @@
 import * as T from 'three'
-import { random, type Building } from './data'
-import { model } from './traffic/models'
-import { contains } from './navigation'
-import { atmosphere, type Lighting } from './sky'
+import { random, type Building } from './data.ts'
+import { detailTiles } from './detailTiles.ts'
+import { model } from './traffic/models.ts'
+import { contains } from './navigation.ts'
+import { atmosphere, type Lighting } from './sky.ts'
 
 type Corner = [number, number]
 type Edge = [number, number, number, number]
 type Patch = { x:number; z:number; width:number; depth:number }
-type Tile = { bounds:T.Box3; boxes:number[]; shadows:number[]; cars:number[] }
+type Tile = { boxes:number[]; shadows:number[]; cars:number[] }
+type Block = { bounds:T.Box3; lots:{b:Building; area:number}[] }
+type Roof = { bounds:T.Sphere; b:Building; finish:number }
+const range=600
 const tileSize = 140
 const stride = 10
 const parapet = 0, plantRoom = 1, condenser = 2, duct = 3, skylight = 4, vent = 5, deck = 6, lamp = 7
@@ -343,29 +347,57 @@ function batch(source:T.BufferGeometry, capacity:number, lighting:Lighting, ao=f
 export function createRooftops(data:Building[], excluded:Set<string>, lighting:Lighting) {
   const group=new T.Group()
   group.name='Roof plant, skylights and campus rooflines'
-  const tiles=new Map<number,Tile>()
-  const sloped:T.Mesh[]=[]
+  const tiles=new Map<number,Block>()
+  const roofs:Roof[]=[]
+  const point=new T.Vector3()
   for(const b of data) {
     if(b.profile || b.gable || b.h<4 || b.minHeight || excluded.has(b.id)) continue
-    const edges=edgesOf(b)
-    let area=0
-    for (const [x,z,a,c] of edges) area+=x*c-z*a
+    // Scan the original rings without allocating the edge lists or testing
+    // every mechanical unit against its surrounding walls until requested.
+    let area=0, start=0
+    for(let ring=0;ring<=b.holes.length;ring++){
+      const end=2*(b.holes[ring]??b.p.length/2)
+      for(let k=start;k<end;k+=2){
+        const j=k+2===end?start:k+2
+        area+=b.p[k]*b.p[j+1]-b.p[k+1]*b.p[j]
+      }
+      start=end
+    }
     area*=.5
-    if(area<290) continue
+    if(area<290)continue
     const roofY=(b.base??0)+b.h
     const finish=finishes.get(b.id)
-    if(finish) {
-      const roof=pitchedRoof(b,roofY,edges,finish,lighting)
-      sloped.push(roof)
-      group.add(roof)
+    if(finish){
+      const box=new T.Box3()
+      for(let i=0;i<b.p.length;i+=2)box.expandByPoint(point.set(b.p[i],roofY,b.p[i+1]))
+      // Allow for a raised ridge. Once built the original mesh sphere
+      // governs the exact draw distance.
+      const bounds=box.getBoundingSphere(new T.Sphere())
+      bounds.radius+=10
+      roofs.push({bounds,b,finish})
       continue
     }
     const key=Math.floor(b.p[0]/tileSize)*100+Math.floor(b.p[1]/tileSize)
-    if(!tiles.has(key)) tiles.set(key,{bounds:new T.Box3(),boxes:[],shadows:[],cars:[]})
+    if(!tiles.has(key))tiles.set(key,{bounds:new T.Box3(),lots:[]})
     const tile=tiles.get(key)!
-    for(const [x,z] of edges) tile.bounds.expandByPoint(new T.Vector3(x,roofY,z))
-    populate(b,roofY,edges,area,tile)
+    for(let i=0;i<b.p.length;i+=2)tile.bounds.expandByPoint(point.set(b.p[i],roofY,b.p[i+1]))
+    tile.lots.push({b,area})
   }
+  for(const tile of tiles.values())tile.bounds.expandByScalar(9)
+  const blocks=detailTiles([...tiles.values()],range,({bounds,lots})=>{
+    const tile:Tile={boxes:[],shadows:[],cars:[]}
+    for(const {b,area} of lots)populate(b,(b.base??0)+b.h,edgesOf(b),area,tile)
+    return {bounds,boxes:new Float32Array(tile.boxes),shadows:new Float32Array(tile.shadows),cars:tile.cars}
+  })
+  const sloped=detailTiles(roofs,range,({b,finish})=>{
+    const roof=pitchedRoof(b,(b.base??0)+b.h,edgesOf(b),finish,lighting)
+    group.add(roof)
+    return roof
+  },roof=>{
+    group.remove(roof)
+    roof.geometry.dispose()
+    roof.material.dispose()
+  })
   const boxes=batch(new T.BoxGeometry().translate(0,.5,0),9000,lighting)
   const shadows=batch(new T.PlaneGeometry().rotateX(-Math.PI/2),5000,lighting,true)
   const sedan=model(0,false)
@@ -377,15 +409,15 @@ export function createRooftops(data:Building[], excluded:Set<string>, lighting:L
   const paint=[0xeeece5,0xb6c2ca,0x6d767e,0x303e49,0x182331,0xedede9,0x194574,0xad3440].map(c=>new T.Color(c))
   const matrix=new T.Matrix4()
   group.add(cars,glass,boxes.mesh,shadows.mesh)
-  for(const tile of tiles.values())tile.bounds.expandByScalar(9)
   const projection=new T.Matrix4(), frustum=new T.Frustum()
   const last=new T.Vector3(Infinity,Infinity,Infinity), rot=new T.Quaternion()
   let zoom=0
   function update(camera:T.PerspectiveCamera) {
     const eye=camera.position
-    for (const roof of sloped) {
+    const nearby=blocks.update(eye)
+    for (const roof of sloped.update(eye)) {
       const sphere=roof.geometry.boundingSphere!
-      roof.visible=sphere.center.distanceToSquared(eye)<(600+sphere.radius)**2
+      roof.visible=sphere.center.distanceToSquared(eye)<(range+sphere.radius)**2
     }
     if(last.distanceToSquared(eye)<4 && Math.abs(camera.quaternion.dot(rot))>.99994
       && camera.projectionMatrix.elements[0]===zoom) return
@@ -394,8 +426,8 @@ export function createRooftops(data:Building[], excluded:Set<string>, lighting:L
     zoom=camera.projectionMatrix.elements[0]
     frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     let solid=0,ao=0,nCars=0
-    for(const tile of tiles.values()) {
-      if (tile.bounds.distanceToPoint(eye)>600||!frustum.intersectsBox(tile.bounds))continue
+    for(const tile of nearby) {
+      if (tile.bounds.distanceToPoint(eye)>range||!frustum.intersectsBox(tile.bounds))continue
       if (solid+tile.boxes.length>boxes.buffer.array.length || ao+tile.shadows.length>shadows.buffer.array.length) continue
       boxes.buffer.array.set(tile.boxes,solid)
       shadows.buffer.array.set(tile.shadows,ao)
@@ -423,5 +455,9 @@ export function createRooftops(data:Building[], excluded:Set<string>, lighting:L
       target.buffer.needsUpdate=true
     }
   }
-  return {group,update}
+  function preload(x:number,z:number){
+    blocks.preload(x,z)
+    sloped.preload(x,z)
+  }
+  return {group,update,preload}
 }
