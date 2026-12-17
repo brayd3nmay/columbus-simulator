@@ -167,8 +167,16 @@ export const places: Place[] = [
     aliases:'center of science and industry pendulum ocean museum'
   },
   {
+    name:'Columbus Commons',district:'Downtown',eye:[1120,94,3018],target:[1128,4,2898],
+    walk:[1133,2871,1119,2841],aliases:'John F. Wolfe concert pavilion carousel park'
+  },
+  {
+    name:'Bicentennial Park',district:'Downtown',eye:[668,48,3251],target:[692,2,3161],
+    walk:[702,3181,691,3168],aliases:'Scioto Mile fountains pavilion riverfront'
+  },
+  {
     name:'Scioto Mile',district:'Downtown',eye:[391,31,3324],target:[472,1,3214],
-    walk:[593.6,3058.4,597.3,3055.78],aliases:'Main Street bridge deer riverfront'
+    walk:[776.5,2827,774,2857],aliases:'Main Street bridge deer riverfront promenade'
   }
 ]
 export const stadium = places[0]
