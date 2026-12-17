@@ -1,7 +1,8 @@
-import { elevation } from './elevation'
+import { elevation } from './elevation.ts'
 import * as T from 'three'
-import { atmosphere, type Lighting } from './sky'
-import { random } from './data'
+import { atmosphere, type Lighting } from './sky.ts'
+import { random } from './data.ts'
+import { crownGeometry,crownMaterial } from './tree-crowns.ts'
 
 export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
   const group = new T.Group()
@@ -17,12 +18,19 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
       varying vec2 mapUV;
       varying float distanceToEye, coverage;
       uniform vec3 sunDir,sunColor,ambient;
-      uniform float darkness,elapsed;
+      uniform float darkness;
       void main(){
         float size=spec.x;
+        float range=distance(cameraPosition,center-vec3(0.,size*.5,0.));
+        coverage=smoothstep(76.,110.,range);
+        if(coverage==0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         bool cluster=spec.y>=3.;
         vec3 origin=center;
         float gain=1.;
+        float tile=min(3.,spec.y);
+        float seed=fract(center.x*.37+center.z*.61);
+        float angle=seed*6.2831853;
+        float tilt=0.;
         if(cluster){
           // Seven tufts share a tree's transform and color. Vary their
           // radius, shape and height from one stable seed per crown.
@@ -32,27 +40,29 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
           origin+=size*vec3(cos(a)*(.16+r.x*.1),r.y*.32-.02,sin(a)*(.16+r.x*.1));
           size*=.28+.14*r.z;
           gain=.73+r.w*.36;
+          angle+=a;
+          tilt=(r.y-.5)*2.6;
+        }else{
+          // Two intersecting side views and a slightly tilted crown.
+          // The axes are fixed in the world even directly overhead.
+          int plane=gl_InstanceID%3;
+          if(plane==1)angle+=1.5707963;
+          if(plane==2){
+            tile=3.;
+            origin.y+=size*.25;
+            tilt=1.38+seed*.38;
+            size*=.94;
+          }
         }
         vec3 v=cameraPosition-origin;
         distanceToEye=length(v);
-        // A billboard edge should never fill the screen in a low flyby.
-        // Dissolve the nearest leaves only when the viewer enters a crown.
-        vec3 fromCrown=v;
-        if(!cluster)fromCrown.y-=size*.16;
-        coverage=smoothstep(.26,.48,length(fromCrown)/size);
         if(cluster)coverage*=1.-smoothstep(175.,235.,distanceToEye);
         if(coverage==0.){gl_Position=vec4(2.,2.,2.,1.);return;}
-        vec3 x=normalize(vec3(viewMatrix[0].x,0.,viewMatrix[2].x));
-        vec3 y=normalize(cross(normalize(v),x));
+        vec3 x=vec3(cos(angle),0.,sin(angle));
+        vec3 y=vec3(-x.z*sin(tilt),cos(tilt),x.x*sin(tilt));
         vec3 pos=origin+size*(position.x*x+position.y*y);
-        if(!cluster) {
-          float overhead=smoothstep(.1,.98,normalize(v).y);
-          // Keep the trunk fixed on the ground while tilting the crown toward an overhead camera.
-          pos=mix(center+size*(position.x*x+position.y*vec3(0.,1.,0.)),pos,overhead);
-        }
-        pos.x+=size*.006*uv.y*sin(elapsed*1.4+center.z*.3);
-        col=gain*tint*(ambient*.76+sunColor*(.5+.3*dot(sunDir,normalize(v)))*(1.-darkness*.68));
-        mapUV=vec2((uv.x+min(3.,spec.y))*.25,uv.y);
+        col=gain*tint*(ambient*.76+sunColor*.5*(1.-darkness*.68));
+        mapUV=vec2((uv.x+tile)*.25,uv.y);
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader:`
@@ -102,9 +112,9 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
     group.add(mesh)
     return mesh
   }
-  const bark=wood(trees,u)
-  group.add(bark.trunks)
-  const canopy=batch(main)
+  const bark=wood(trees,main,atlas,u)
+  group.add(bark.trunks,bark.crowns)
+  const canopy=batch(main,3)
   const close=Array.from(nearTiles,([id,values])=>({
     x:Math.round(id/50)*320+160,z:(id-50*Math.round(id/50))*320+160,mesh:batch(Float32Array.from(values),7)
   }))
@@ -117,7 +127,7 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
 
 // The crown atlas is inexpensive enough for the skyline. At pedestrian scale
 // a flared trunk with forked branches holds it up from every viewing angle.
-function wood(trees:number[],light:Lighting) {
+function wood(trees:number[],main:Float32Array,atlas:T.Texture,light:Lighting) {
   const rng=random(9182),pts:number[]=[],normals:number[]=[],uv:number[]=[],faces:number[]=[]
   const up=new T.Vector3(0,1,0)
   function taper(a:T.Vector3,b:T.Vector3,r:number,R:number,sides:number,rough=0){
@@ -197,6 +207,15 @@ function wood(trees:number[],light:Lighting) {
   const trunks=new T.InstancedMesh(shape,material,1100)
   trunks.instanceMatrix.setUsage(T.DynamicDrawUsage)
   trunks.frustumCulled=false
+  // Share one instance transform for each crown and trunk. Neither is
+  // rebuilt or reoriented as the eye passes it or nearby tiles change.
+  const crowns=new T.InstancedMesh(crownGeometry(),crownMaterial(atlas,light),0)
+  crowns.name='Leaf clusters'
+  trunks.name='Tree trunks'
+  crowns.instanceMatrix=trunks.instanceMatrix
+  crowns.instanceColor=new T.InstancedBufferAttribute(new Float32Array(trunks.count*3),3)
+  crowns.instanceColor.setUsage(T.DynamicDrawUsage)
+  crowns.frustumCulled=false
   const grid=new Map<number,number[]>()
   const tile=(x:number,z:number)=>Math.floor(x/80)*1024+Math.floor(z/80)
   for(let i=0;i<trees.length;i+=3){
@@ -219,12 +238,15 @@ function wood(trees:number[],light:Lighting) {
         if((eye.x-x)**2+(eye.z-z)**2+(eye.y-base)**2>140**2||count>=trunks.instanceMatrix.count)continue
         const a=i*1.634, s=Math.sin(a)*h,c=Math.cos(a)*h
         matrix.set(c,0,s,x,0,h,0,base,-s,0,c,z,0,0,0,1)
+        const k=i/3*8+3
+        crowns.instanceColor!.setXYZ(count,main[k],main[k+1],main[k+2])
         trunks.setMatrixAt(count++,matrix)
       }
     }
-    trunks.count=count
-    trunks.visible=count>0
+    trunks.count=crowns.count=count
+    trunks.visible=crowns.visible=count>0
+    crowns.instanceColor!.needsUpdate=true
     trunks.instanceMatrix.needsUpdate=true
   }
-  return {trunks,update}
+  return {trunks,crowns,update}
 }

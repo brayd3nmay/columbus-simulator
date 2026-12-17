@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { random } from './data'
-import { sunset } from './solar'
+import { random } from './data.ts'
+import { sunset } from './solar.ts'
 
 export const times = ['Day', 'Sunset', 'Night'] as const
 export type Time = typeof times[number]

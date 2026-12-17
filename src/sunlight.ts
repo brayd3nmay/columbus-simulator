@@ -27,6 +27,8 @@ export function sunlight(objects:T.Object3D[],trees:T.Mesh,atlas:T.Texture,light
       attribute vec2 spec;
       varying vec2 leaf;
       void main(){
+        // The three crossed canopy planes only need one sun-facing shadow.
+        if(gl_InstanceID%3!=0){gl_Position=vec4(2.,2.,2.,1.);return;}
         vec3 across=vec3(viewMatrix[0].x,viewMatrix[1].x,viewMatrix[2].x);
         vec3 rise=vec3(viewMatrix[0].y,viewMatrix[1].y,viewMatrix[2].y);
         vec3 p=center+spec.x*(position.x*across+position.y*rise);
