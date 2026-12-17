@@ -1,22 +1,15 @@
 import * as THREE from 'three'
 import { canvas } from './canvas'
+import { paintField } from './markings'
 
 type Pen = CanvasRenderingContext2D
 
-function label(ctx: Pen, word: string, x: number, y: number, w: number, h: number, outline = false) {
+function label(ctx: Pen, word: string, x: number, y: number, w: number, h: number) {
   ctx.save()
   ctx.font = '900 100px "Arial Black", Arial, sans-serif'
   ctx.textAlign = 'center'
   ctx.translate(x,y)
   ctx.scale(w / ctx.measureText(word).width, h / 74)
-  if (outline) {
-    ctx.strokeStyle = '#3b1a24'
-    ctx.lineWidth = 8
-    ctx.strokeText(word,0,37)
-    ctx.strokeStyle = '#f0f3fa'
-    ctx.lineWidth = 2
-    ctx.strokeText(word,0,37)
-  }
   ctx.fillStyle = '#fffefa'
   ctx.fillText(word,0,37)
   ctx.restore()
@@ -36,74 +29,7 @@ export function fieldArt() {
   return canvas(1024,2048,ctx => {
     ctx.translate(512,1024)
     ctx.scale(1024/turfWidth,2048/turfLength)
-    ctx.fillStyle = '#466347'
-    ctx.fillRect(-38,-67,76,134)
-    const yard = .9144, half = 80 * .3048, end = 60 * yard
-    ctx.fillStyle = '#eef1e6'
-    ctx.fillRect(-half-1.75,-end-1.75,2*half+3.5,2*end+3.5)
-    for (let i=-50; i<50; i+=5) {
-      ctx.fillStyle = i % 10 ? '#519838' : '#448234'
-      ctx.fillRect(-half,i*yard,2*half,5*yard+.01)
-    }
-    ctx.fillStyle = '#fff'
-    for (let i=-50; i<=50; i++) {
-      const z = i*yard
-      if (i % 5 === 0) {
-        ctx.fillRect(-half,z-.081,2*half,.162)
-      } else {
-        for (const side of [-1,1]) {
-          ctx.fillRect(side*6.1-.34,z-.075,.68,.15)
-          ctx.fillRect(side*(half-.82)-.38,z-.075,.76,.15)
-        }
-      }
-      if (i % 10 === 0 && Math.abs(i)<50) {
-        for (const side of [-1,1]) {
-          ctx.save()
-          ctx.translate(side*16.6,z)
-          ctx.rotate(-side*Math.PI/2)
-          label(ctx,String(50-Math.abs(i)),0,0,3.7,2.2)
-          if (i !== 0) {
-            const t = -Math.sign(i)*side
-            ctx.beginPath()
-            ctx.moveTo(2.14*t,-.68)
-            ctx.lineTo(2.9*t,-.35)
-            ctx.lineTo(2.14*t,-.02)
-            ctx.fill()
-          }
-          ctx.restore()
-        }
-      }
-    }
-    for (const side of [-1,1]) {
-      ctx.save()
-      if (side === 1) ctx.rotate(Math.PI)
-      ctx.fillStyle = '#c0092d'
-      ctx.fillRect(-half,-end,half*2,10*yard-.08)
-      label(ctx, side < 0 ? 'OHIO STATE' : 'BUCKEYES',0,-55*yard,40,5.8,true)
-      ctx.fillStyle = '#f2ece0'
-      for (let i=-40;i<=40;i+=2) ctx.fillRect(-28,i,.15,1.35)
-      ctx.fillStyle = '#bb1c37'
-      ctx.fillRect(-32,-24,3,48)
-      ctx.restore()
-    }
-
-    // A simple varsity letter at midfield; no external images or fonts.
-    ctx.rotate(Math.PI/2)
-    function letter(w: number,h: number,r: number,color: string) {
-      ctx.fillStyle = color
-      ctx.beginPath()
-      ctx.moveTo(-w,-h+r)
-      for (const [x,y] of [[-w+r,-h],[w-r,-h],[w,-h+r],[w,h-r],[w-r,h],[-w+r,h],[-w,h-r]]) ctx.lineTo(x,y)
-      ctx.closePath()
-      ctx.fill()
-    }
-    letter(5.4,6.4,1.95,'#f2f3ee')
-    letter(5.12,6.12,1.84,'#232735')
-    letter(4.84,5.84,1.72,'#fcfcfa')
-    letter(4.59,5.59,1.61,'#c20d30')
-    letter(2.15,3.15,.8,'#fcfcfa')
-    letter(1.92,2.92,.73,'#202b2a')
-    letter(1.67,2.67,.65,'#4a8b36')
+    paintField(ctx)
 
     // Two layers of fine turf variation, repeated in texture space.
     const rng = randomSource()

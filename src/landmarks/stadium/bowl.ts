@@ -2,7 +2,7 @@ import { bay, between, type Point } from './geometry'
 import type { Finishes } from './finishes'
 import { gateNumber, signUV, type Sign } from './signage'
 import { ribbonHeight, scoreUV } from './scoreboards'
-import { turfLength } from './artwork'
+import { turfLength, turfWidth } from './artwork'
 
 // Each cross section joins the OSM inside edge of the bowl to the outermost gallery.
 // The upper decks stop short of the last four bays at the north rotunda.
@@ -200,8 +200,12 @@ export function buildBowl(f: Finishes) {
     }
     // End at the painted turf, since extending the apron across the pitch
     // makes it compete with the field in the depth buffer at flight altitude.
-    const A=a(0,.18), B=b(0,.18), edge=-turfLength/2
-    if (A[2]<edge||B[2]<edge)f.structure.quad(A,B,[B[0],.18,edge],[A[0],.18,edge],0x526047)
+    const A=a(0,.26), B=b(0,.26), edge=-turfLength/2
+    if (A[2]<edge||B[2]<edge) {
+      // Reflect the gray run-off beyond the north end line into this curved gap.
+      f.field.quad(A,B,[B[0],.26,edge],[A[0],.26,edge],0xffffff,
+        [.5+A[0]/turfWidth,.952,.5+B[0]/turfWidth,1])
+    }
   }
   for (let j=-8; j<8; j++) seating(f,j,south(j),south(j+1),false,true)
   for (const side of [-1,1]) {
