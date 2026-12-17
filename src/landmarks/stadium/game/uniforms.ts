@@ -73,7 +73,8 @@ class Kit {
     this.xyz.push(...a)
     this.color.setHex(tone)
     this.rgb.push(this.color.r, this.color.g, this.color.b)
-    this.kind.push(this.part, finish)
+    // Keep the hem tucked inside the waistband as the shoulders rotate.
+    this.kind.push(finish === shirt && a[1] < .05 ? 2 : this.part, finish)
     this.uv.push(u, v)
     return i
   }
@@ -139,11 +140,19 @@ function helmet(m: Kit, home: boolean) {
   const shell = home ? 0xc7cbd4 : navy
   const top: Ring[] = [[.027, .15, .166], [.085, .143, .157, -.004],
     [.145, .115, .125, -.007], [.184, .064, .072, -.009], [.196, .001, .001, -.009]]
-  m.section(top, shell, home ? buckeyes : wings, -pi, pi, 24)
+  // The cheek guards and crown meet along the same ring, with an opening
+  // exactly eight segments wide for the visor.
+  const gap = 4 * pi / 13
+  m.section(top, shell, home ? buckeyes : wings, -pi, pi, 26)
   m.section([[-.124, .132, .135, -.005], [-.07, .148, .155], top[0]],
-    shell, home ? buckeyes : wings, .93, 2 * pi - .93, 17)
-  m.section([[-.072, .147, .173], [-.016, .151, .183, .002], [.035, .148, .17]],
-    0x172135, visor, -.96, .96, 10)
+    shell, home ? buckeyes : wings, gap, 2 * pi - gap, 18)
+  // Bow the tinted shield forward while keeping its edges seated in the shell.
+  const shield = (fraction: number, bulge: number): Ring => {
+    const offset = bulge / (1 - Math.cos(gap))
+    return [-.07 + .097 * fraction, .148 + .002 * fraction,
+      .155 + .011 * fraction + offset, bulge - offset]
+  }
+  m.section([shield(0, .018), shield(.55, .024), top[0]], 0x172135, visor, -gap, gap, 8)
   m.ellipsoid([0, -.118, .137], .068, .041, .044, white)
   const mask = home ? 0x41474d : 0x122445
   for (const s of [-1, 1]) {
@@ -199,7 +208,7 @@ function outfit(home: boolean, ref: boolean, detail: boolean) {
   m.sides = detail ? 12 : 6
   const w = ref ? .84 : 1
   const body: Ring[] = [
-    [-.045, .188 * w, .14], [.094, .196 * w, .138], [.26, .213 * w, .15],
+    [.012, .187 * w, .147], [.041, .193 * w, .154], [.11, .196 * w, .138], [.26, .213 * w, .15],
     [.465, .264 * w, .181], [.553, .26 * w, .17], [.611, .18 * w, .126],
     [.633, .108, .094],
   ]
@@ -211,14 +220,12 @@ function outfit(home: boolean, ref: boolean, detail: boolean) {
   if (detail) {
     m.section([[.607, .189 * w, .134], [.63, .12, .112], [.642, .103, .091]], ref ? black : trim)
     m.section([[.623, .141, .125], [.633, .125, .112]], ref ? black : home ? scarlet : maize)
-    // A shallow seam below the pads and narrow belt give a moving torso volume.
-    m.section([[.001, .198 * w, .145], [.036, .2 * w, .149]], ref ? black : jersey, 0, -pi, pi, 12, .73)
   }
   m.part = 2
   m.section([[-.161, .143 * w, .085], [-.104, .193 * w, .151], [-.02, .196 * w, .158],
     [.056, .19 * w, .145], [.083, .12 * w, .1]], pants, 0, -pi, pi, m.sides, .75)
   if (detail) {
-    m.section([[-.018, .201 * w, .163], [.037, .199 * w, .159]], ref ? black : pants,
+    m.section([[-.018, .201 * w, .163], [.037, .199 * w, .159], [.039, .18 * w, .143]], ref ? black : pants,
       0, -pi, pi, 12, .76)
     m.ellipsoid([0, .006, .157], .046, .028, .013, ref ? silver : pants)
     if (ref) m.ellipsoid([-.166, -.046, -.042], .039, .071, .055, 0xf2b828)
@@ -227,7 +234,7 @@ function outfit(home: boolean, ref: boolean, detail: boolean) {
   for (const sign of [-1, 1]) {
     m.part = sign < 0 ? 3 : 9
     const thigh: Ring[] = [[-1.12, .04, .047], [-1, .09, .102], [-.8, .094, .109],
-      [-.46, .116 * w, .127], [-.16, .12 * w, .131], [.09, .089, .108]]
+      [-.46, .116 * w, .127], [-.16, .12 * w, .131], [.04, .09, .108]]
     m.section(thigh, pants)
     if (detail) {
       const outer = sign * pi / 2
@@ -282,7 +289,7 @@ function outfit(home: boolean, ref: boolean, detail: boolean) {
       bands.forEach((tone, j) => {
         const y = -.59 + .092 * j
         const r = .112 + .008 * j
-        m.section([[y, r, r], [y + .09, r + .008, r + .008]], tone)
+        m.section([[y, r, r], [y + .092, r + .008, r + .008]], tone)
       })
     }
 
