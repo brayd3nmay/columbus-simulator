@@ -3,6 +3,7 @@ import type { Road } from './data'
 import { atmosphere, type Lighting } from './sky'
 import { elevation, step } from './elevation'
 import { heightShader, heightUniforms } from './heightMap'
+import { groundShader, type GroundMaps } from './groundMaps'
 
 const lift=.028
 type Tile={vertices:number[],index:number[]}
@@ -44,11 +45,13 @@ function face(tile:Tile,a:number,b:number,c:number,depth=0) {
 }
 
 /** Meter-scale walkways over the baked ground, in tiles so distant detail can be culled. */
-export function paths(roads:Road[],lighting:T.Texture,u:Lighting){
+export function paths(roads:Road[],source:GroundMaps|T.Texture,u:Lighting){
+  const maps=source instanceof T.Texture ? undefined : source
+  const lighting=source instanceof T.Texture ? source : source.lighting
   const tiles = new Map<number,Tile>()
   const group=new T.Group()
   const mat=new T.ShaderMaterial({
-    side:T.DoubleSide,uniforms:{...u,...heightUniforms,lighting:{value:lighting}},
+    side:T.DoubleSide,uniforms:{...u,...heightUniforms,...maps?.uniforms,lighting:{value:lighting}},
     vertexShader:`
       varying vec3 pos;
       varying vec2 coord,depthTerms;
@@ -66,6 +69,7 @@ export function paths(roads:Road[],lighting:T.Texture,u:Lighting){
       varying vec2 coord,depthTerms;
       ${atmosphere}
       ${heightShader}
+      ${groundShader(maps)}
       void main(){
         float d=distance(pos,cameraPosition);
         // Trace the same local relief as the floor. Otherwise broad path
@@ -77,7 +81,8 @@ export function paths(roads:Road[],lighting:T.Texture,u:Lighting){
           t=clamp((groundAt(pos.xz+ray.xz*t)+${lift}-pos.y)/scale,-.075,.075);
         }
         gl_FragDepth=clamp(depthTerms.x+depthTerms.y*gl_FragCoord.w/(1.-t),0.,1.);
-        vec3 l=texture2D(lighting,vec2(.5+pos.x/6144.,.5-pos.z/8192.)).rgb;
+        GroundPoint samplePoint=groundPoint(vec2(.5+pos.x/6144.,.5-pos.z/8192.));
+        vec3 l=mappedLight(lighting,samplePoint).rgb;
         float stain=texture2D(grain,pos.xz*.018).r-.5;
         float grainy=texture2D(grain,pos.xz*.65).r-.5;
         vec3 s=vec3(.52,.47,.39)*(.95+.25*stain+.32*grainy);

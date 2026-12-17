@@ -1,18 +1,20 @@
 import * as T from 'three'
 import type { Lighting } from './sky'
 import { heightShader, heightUniforms } from './heightMap'
+import { groundShader, type GroundMaps } from './groundMaps'
 
 // Seed tufts from integer world cells. Only the window around the viewer
 // moves. The individual blades stay put as the camera advances.
-export function lawn(ground:T.Texture, lighting:T.Texture, light:Lighting) {
+export function lawn(ground:T.Texture, lighting:T.Texture, light:Lighting, maps?:GroundMaps) {
   const group=new T.Group()
-  const uniforms={...light,...heightUniforms,ground:{value:ground},lighting:{value:lighting}}
+  const uniforms={...light,...heightUniforms,...maps?.uniforms,ground:{value:ground},lighting:{value:lighting}}
   const body=`
     uniform sampler2D ground,lighting;
     uniform float darkness,elapsed;
     uniform vec3 ambient,sunColor;
     varying vec3 colorOut;
     ${heightShader}
+    ${groundShader(maps,true)}
     vec3 rand3(vec2 p) {
       vec3 v=fract(p.xyx*vec3(.1031,.103,.0973));
       v+=dot(v,v.yzx+33.33);
@@ -24,12 +26,13 @@ export function lawn(ground:T.Texture, lighting:T.Texture, light:Lighting) {
       vec3 seed=rand3(key);
       vec2 root=(key+seed.xy)*SPACING;
       vec2 uv=.5+root/vec2(6144.,-8192.);
-      vec4 cover=textureLod(ground,uv,0.);
+      GroundPoint samplePoint=groundPoint(uv);
+      vec4 cover=mappedGround(ground,samplePoint);
       float grass=smoothstep(.069,.121,cover.g-cover.r)*smoothstep(.11,.21,cover.g-cover.b)*cover.a;
       if(grass<.12){gl_Position=vec4(2.,2.,2.,1.);return;}
       float y=groundAt(root);
       float d=distance(cameraPosition,vec3(root.x,y,root.y));
-      vec3 l=textureLod(lighting,uv,0.).rgb;
+      vec3 l=mappedLight(lighting,samplePoint).rgb;
       vec3 sun=ambient*.66+sunColor*(1.-l.g*(.92-darkness*.3))*(.72-.57*darkness);
       vec3 base=sun*(1.-l.r*.90);
       float span=grass*(1.-smoothstep(END*.68,END,d));

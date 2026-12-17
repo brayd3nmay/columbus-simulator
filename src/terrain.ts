@@ -6,8 +6,11 @@ import { elevation } from './elevation'
 import { heightUniforms, heightShader } from './heightMap'
 import { waterways } from './waterways'
 import { lawn } from './lawn'
+import { groundShader, type GroundMaps } from './groundMaps'
 
-export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Texture) {
+export function terrain(city:City, u:Lighting, ...source:[GroundMaps]|[T.Texture,T.Texture]) {
+  const maps=source.length===1 ? source[0] : undefined
+  const [ground,lighting]=source.length===1 ? [source[0].ground,source[0].lighting] : source
   const group = new T.Group()
   ground.anisotropy=8
   lighting.anisotropy=4
@@ -15,7 +18,7 @@ export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Text
   const depthTerms=new T.Vector2()
   const water=waterways(city.water,city.roads,city.paths)
   const floor = new T.Mesh(relief(), new T.ShaderMaterial({
-    uniforms:{...u,...heightUniforms,ground:{value:ground},lighting:{value:lighting},depthTerms:{value:depthTerms},
+    uniforms:{...u,...heightUniforms,...maps?.uniforms,ground:{value:ground},lighting:{value:lighting},depthTerms:{value:depthTerms},
       bridgeClearance:{value:water.clearance}},
     vertexShader:`
       ${heightShader}
@@ -34,6 +37,7 @@ export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Text
       varying vec3 pos;
       ${atmosphere}
       ${heightShader}
+      ${groundShader(maps)}
       void main(){
         vec3 normal=normalize(cross(dFdx(pos),dFdy(pos)));
         // The distant grid spans many metres per triangle. Trace back to
@@ -59,12 +63,13 @@ export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Text
         float offsetZ=depthTerms.y*gl_FragCoord.w/(1.-t);
         // Reserve half a pixel of depth for the outermost MSAA samples.
         gl_FragDepth=clamp(depthTerms.x+(offsetZ+.48*fwidth(offsetZ)),0.,1.);
-        vec4 s=texture2D(ground,coord);
+        GroundPoint samplePoint=groundPoint(coord);
+        vec4 s=mappedGround(ground,samplePoint);
         if(s.a<.5||max(abs(coord.x-.5),abs(coord.y-.5))>.5)discard;
         // The one-metre shoulder at a crossing can retain the cyan colour
         // of the filtered water cutout. Expose the actual concrete edge.
         if(max(cutoff,adjusted)>0.&&s.g>max(.091,s.r*1.2)&&s.b>s.r*1.3)discard;
-        vec3 l=texture2D(lighting,coord).rgb;
+        vec3 l=mappedLight(lighting,samplePoint).rgb;
         float detail=texture2D(grain,pos.xz*.41).r-.5;
         float rough=texture2D(grain,pos.xz*.031).r-.5;
         float macro=texture2D(grain,pos.xz*.00061).r-.5;
@@ -79,7 +84,7 @@ export function terrain(city:City, u:Lighting, ground:T.Texture, lighting:T.Text
       }`
   }))
   floor.frustumCulled=false
-  const grass=lawn(ground,lighting,u)
+  const grass=lawn(ground,lighting,u,maps)
   group.add(floor,grass.group)
   // Only the sky, architecture and bridge lights render in the mirrored pass.
   const mirror = new T.PerspectiveCamera()

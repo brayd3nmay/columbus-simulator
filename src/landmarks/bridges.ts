@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import { elevation } from '../elevation'
 import { bronzeBuck } from './bridges/deer'
 import { createCap } from './cap'
+import { groundShader, type GroundMaps } from '../groundMaps'
 
 type Point = [number, number, number]
 type Finish = { color: number, light?: number, intensity?: number }
@@ -170,7 +171,7 @@ class Structure {
     }
   }
 
-  finish(name: string, ground?: THREE.Texture) {
+  finish(name: string, ground?: GroundMaps | THREE.Texture) {
     this.group.name = name
     for (const { positions, colors, offsets, material } of this.batches.values()) {
       const geometry = new THREE.BufferGeometry()
@@ -189,7 +190,16 @@ class Structure {
       geometry.setAttribute('groundOffset', new THREE.Float32BufferAttribute(offsets, 1))
       geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
       geometry.computeVertexNormals()
-      const asphalt = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ map:ground }))
+      const material = new THREE.MeshLambertMaterial({ map:ground instanceof THREE.Texture ? ground : ground.ground })
+      if (!(ground instanceof THREE.Texture)) {
+        material.onBeforeCompile = shader => {
+          Object.assign(shader.uniforms, ground.uniforms)
+          shader.fragmentShader = shader.fragmentShader
+            .replace('void main() {', groundShader(ground)+'\nvoid main() {')
+            .replace('#include <map_fragment>', 'diffuseColor *= mappedGround(map,groundPoint(vMapUv));')
+        }
+      }
+      const asphalt = new THREE.Mesh(geometry, material)
       asphalt.receiveShadow = true
       this.group.add(asphalt)
     }
@@ -433,7 +443,7 @@ function railway(s: Structure, z: number, spans: number, truss: boolean) {
   }
 }
 
-export function createBridges(ground?: THREE.Texture): THREE.Group {
+export function createBridges(ground?: GroundMaps | THREE.Texture): THREE.Group {
   const s = new Structure()
   mainStreet(s)
   s.align(517.3, 3023.6, 669.2, 3103.4)
