@@ -39,6 +39,25 @@ test('walls have thickness, including corners and the edge of a courtyard',()=>{
   assert.ok(!nav.walkable(3072,0))
 })
 
+test('Orbit picks the modeled scoreboard above the roof and the turf inside the seating bowl',()=>{
+  const stadium={...block,h:4,id:'a3278381'}
+  const back={...block,id:'back',name:'Beyond',p:[0,-20,20,-20,20,-10,0,-10],holes:[]}
+  const obstacle=Object.assign(()=>false,{ceiling:(x:number,z:number)=>x>8&&x<12&&z>16&&z<18?14:0})
+  const c=new Controller({...empty,buildings:[stadium,back]},obstacle)
+  function point(x:number,y:number,z:number){
+    c.camera.lookAt(x,y,z)
+    c.camera.updateMatrixWorld()
+    return c.pick(0,0)?.name
+  }
+  c.camera.position.set(10,10,27)
+  assert.equal(point(10,11,17),'Ohio Stadium')
+  assert.notEqual(point(10,20,17),'Ohio Stadium')
+  assert.equal(point(10,21,27.1),undefined)
+  c.camera.position.set(10,140,10)
+  assert.equal(point(10,0,10),'Ohio Stadium')
+  assert.equal(c.nav.walkable(10,10),true)
+})
+
 test('mapped crowns and supplemental trees leave the Alpine storefront passable',()=>{
   const alpine=city.venues!.find(v=>v.name==='Alpine Restaurant & Bar')!
   assert.ok(alpine.front)

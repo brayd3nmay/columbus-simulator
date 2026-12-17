@@ -9,6 +9,7 @@ import type { Time } from './sky'
 import { stadium, type Place } from './places'
 import { createAtlas } from './atlas'
 import { mouseLook } from './mouse-look'
+import { buildingName } from './building-name'
 
 const $=<E extends HTMLElement=HTMLElement>(selector:string)=>document.querySelector<E>(selector)!
 const view=$<HTMLCanvasElement>('#view')
@@ -44,6 +45,7 @@ export function controls(c:Controller,city:City){
   c.onDoor=p=>{queueMicrotask(()=>void enter(p))}
   const atlas=createAtlas(city,c,enter)
   const look=mouseLook(view,c)
+  buildingName(view,c,$('#building-name'))
   const toggleLook=()=>{
     notice(look.toggle()?'Mouse look on · Hold Alt to pause':'Mouse look off · Drag to look')
   }

@@ -111,8 +111,23 @@ export function navigation(city:City, occupied?:Obstacles){
       cells.get(id)!.push(b)
     }
   }
-  function building(x:number,z:number) {
-    return cells.get(key(x,z))?.find(b=>contains(b,x,z))
+  // The field is a hole in the stands for walking and flying but is still
+  // part of the stadium when selecting it from above.
+  const stadium=city.buildings.find(b=>b.id==='a3278381')
+  const bowl=stadium?.holes.length?{p:stadium.p.slice(0,stadium.holes[0]*2),holes:[],i:[]}:undefined
+  function building(x:number,z:number,y?:number,ground=0) {
+    const candidates=cells.get(key(x,z))
+    if(!candidates)return
+    if(y===undefined)return candidates.find(b=>contains(b,x,z))
+    // Baked heights describe ordinary roofs. Also sample the same 1 m
+    // height field as flight to catch towers, upper decks and scoreboards.
+    const detail=ground+(occupied?.ceiling?.(x,z,0)??0)
+    for(const b of candidates){
+      const bottom=b.base??ground
+      if(b.minHeight&&y<bottom+b.minHeight)continue
+      if(y<=Math.max(bottom+b.h,detail)&&contains(b,x,z))return b
+      if(b===stadium&&bowl&&y<=Math.max(ground+.5,detail)&&contains(bowl,x,z))return b
+    }
   }
   function airspace(x:number,z:number,radius=1.2){
     const ground=elevation(x,z)

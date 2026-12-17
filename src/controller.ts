@@ -399,17 +399,23 @@ export class Controller {
     if(this.mode!=='Orbit'||this.flight||this.tour)return null
     const ray=new T.Vector3(ndcX,ndcY,.4).unproject(this.camera).sub(this.camera.position).normalize()
     const eye=this.camera.position
-    if(ray.y>=-.01)return null
-    for(let d=Math.max(0,(eye.y-300)/-ray.y);d<Math.min(5000,eye.y/-ray.y);d+=2.6){
-      const x=eye.x+ray.x*d,z=eye.z+ray.z*d,b=this.nav.building(x,z)
-      if(eye.y+ray.y*d<elevation(x,z))break
-      if(b&&b.h+(b.base??0)>=eye.y+ray.y*d){
+    // A low orbit can see the upper floors above the horizon. Start at
+    // the top of the city and march more finely across nearby facades.
+    const start=eye.y>300&&ray.y<0?(300-eye.y)/ray.y:0
+    for(let d=start;d<5000;){
+      const x=eye.x+ray.x*d,z=eye.z+ray.z*d,y=eye.y+ray.y*d
+      if(y>300.01||Math.abs(x)>halfWidth||Math.abs(z)>halfLength)break
+      const ground=elevation(x,z)
+      if(y<ground-.1)break
+      const b=this.nav.building(x,z,y,ground)
+      if(b){
         const hit=places.find(p=>p.building===b.id)
         if(hit)return hit
         const candidates=[...this.directory.greek,...this.directory.venues,...this.directory.other].filter(p=>p.building===b.id)
         const distance=(p:Place)=>Math.hypot(x-p.target[0],z-p.target[2])
         return candidates.sort((a,b)=>distance(a)-distance(b))[0]??null
       }
+      d+=d<640||y-ground<3?.6:1.8
     }
     return null
   }
