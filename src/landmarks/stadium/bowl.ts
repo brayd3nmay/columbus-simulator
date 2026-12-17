@@ -3,6 +3,7 @@ import type { Finishes } from './finishes'
 import { gateNumber, signUV, type Sign } from './signage'
 import { ribbonHeight, scoreUV } from './scoreboards'
 import { turfLength, turfWidth } from './artwork'
+import { southSuites } from './southSuites'
 
 // Each cross section joins the OSM inside edge of the bowl to the outermost gallery.
 // The upper decks stop short of the last four bays at the north rotunda.
@@ -208,6 +209,7 @@ export function buildBowl(f: Finishes) {
     }
   }
   for (let j=-8; j<8; j++) seating(f,j,south(j),south(j+1),false,true)
+  southSuites(f)
   for (const side of [-1,1]) {
     const r = south(side*8)
     f.structure.quad(r(0,.1),r(0,2.4),r(.53,18.7),r(.53,.1),0x978c7e)
