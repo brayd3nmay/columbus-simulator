@@ -5,8 +5,10 @@ import { Batch, bay, between, type Bay, type Point } from './geometry'
 type UV = [number,number,number,number]
 type Role = 'player' | 'coach' | 'camera'
 
-const white=0xfbfbf7, scarlet=0xc4192a, navy=0x23344e
-const black=0x24232c, silver=0xc8cbd1
+// November 28, 2026. Michigan wore white on white in Columbus.
+// https://www.colorwaysports.com/stories/ohio-state-michigan-the-game-uniforms-2026
+const white=0xfbfbf7, scarlet=0xc4192a, navy=0x102743, maize=0xffcb05
+const black=0x232632, silver=0xc8cbd1, shellSilver=0xc7cbd4
 const plain: UV=[.002,.004,.007,.009]
 
 function jerseys(){
@@ -20,9 +22,24 @@ function jerseys(){
       const home=i<32
       p.fillStyle=home?'#c4192a':'#fbfbf7'
       p.fillRect(x,y,64,128)
-      p.fillStyle=home?'#ffffff':'#23344e'
+      p.fillStyle=home?'#ffffff':'#102743'
       p.fillText(String(1+(i%32)*13%97),x+32,y+97,57)
-      p.fillRect(x+22,y+29,20,4)
+      if(home){
+        p.beginPath()
+        const x0=x+32,y0=y+21
+        for(let j=0;j<8;j++){
+          const theta=(j*2+1)*Math.PI/8
+          p.lineTo(x0+6*Math.cos(theta),y0+7*Math.sin(theta))
+        }
+        p.closePath()
+        p.fill()
+        p.fillStyle='#c4192a'
+        p.fillRect(x+30,y+18,4,6)
+      }else{
+        p.fillRect(x+24,y+19,16,5)
+        p.fillStyle='#ffcb05'
+        p.fillRect(x+24,y+20,16,2)
+      }
     }
   })
 }
@@ -93,7 +110,7 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
   const player=role==='player', coach=role==='coach'
   const skin=[0x9c5a3e,0xe6aa7c,0xbe7753,0x713e31,0xedae87][id%5]
   const shirt=player ? (home?scarlet:white) : (coach?(home?0x781126:navy):0x4c5964)
-  const pants=player ? (home?silver:navy) : (coach?0xb69d80:0x32303b)
+  const pants=player ? (home?silver:white) : (coach?0xb69d80:0x32303b)
   const trim=home?scarlet:navy
   const hip=seated ? .66 : (player ? .968 : .912)
   const height=hip+.8, broad=player?1:.86
@@ -139,7 +156,8 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
   // The far model preserves the jersey and helmet colors while the players
   // occupy only a few pixels in an aerial view.
   low.box(p,0,hip+.31,0,.53*broad,.63,.32,shirt)
-  low.box(p,0,height,0,.27,.32,.28,player?(home?silver:navy):skin)
+  low.box(p,0,height,0,.27,.32,.28,player?(home?shellSilver:navy):skin)
+  if(player&&!home)low.box(p,0,height+.102,.14,.28,.091,.035,maize)
   for(const s of [-1,1]){
     const knee: Point=[s*(seated ? .185 : .15),.486,seated ? .44 : .032]
     const shoe: Point=[s*(seated ? .19 : .15+(id%4)*.018),.088,seated ? .48 : s*(id%3-1)*.115]
@@ -152,7 +170,17 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
       const band=between(knee,shoe,.38)
       limb(band,shoe,.079,.058,white)
       limb(band,between(knee,shoe,.46),.081,.078,trim)
-      limb([thigh[0]+s*.122,thigh[1]-.03,thigh[2]],[knee[0]+s*.075,knee[1]+.02,knee[2]],.019,.017,home?scarlet:white)
+      // The stripes follow the thigh even when the player is on the bench.
+      const incline=Math.atan2(knee[2]-thigh[2],thigh[1]-knee[1])
+      const trimPoint=(joint: Point,r: number,w: number)=>
+        p(joint[0]+s*r,joint[1]+w*Math.sin(incline),joint[2]+w*Math.cos(incline))
+      const bands=home?[black,white,scarlet,white,black]:[navy,maize,navy]
+      const widths=home?[-.041,-.032,-.017,.017,.032,.041]:[-.035,-.014,.014,.035]
+      for(const [j,tone] of bands.entries()){
+        const a=widths[j],b=widths[j+1]
+        body.quad(trimPoint(thigh,.13,a),trimPoint(thigh,.13,b),
+          trimPoint(knee,.091,b),trimPoint(knee,.091,a),tone)
+      }
     }
     const outsole=ring(.04,.078,.153,shoe[0],shoe[2]+.064)
     const heel=ring(.135,.065,.111,shoe[0],shoe[2]+.021)
@@ -197,8 +225,12 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
     joint(shoulder,player ? .142 : .109,shirt)
     limb(shoulder,cuff,player ? .132 : .091,.086,shirt)
     if(player){
-      limb(between(shoulder,elbow,.38),between(shoulder,elbow,.5),.116,.106,home?white:navy)
-      limb(between(shoulder,elbow,.52),between(shoulder,elbow,.58),.103,.098,home?black:scarlet)
+      const bands=home?[black,white,scarlet,white,black]:[maize,navy,maize]
+      const stops=home?[.32,.355,.441,.536,.622,.657]:[.342,.42,.56,.638]
+      for(const [j,tone] of bands.entries()){
+        const a=stops[j],b=stops[j+1]
+        limb(between(shoulder,elbow,a),between(shoulder,elbow,b),.135-.067*a,.135-.067*b,tone)
+      }
     }
     limb(cuff,elbow,.079,.066,skin)
     const forearm=player&&id%4===2?white:skin
@@ -224,7 +256,7 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
   box(0,height-.032,.135,.032,.044,.026,skin)
   box(0,height-.071,.124,.058,.012,.016,0x5c322b)
   if(player){
-    const helmet=home?silver:navy
+    const helmet=home?shellSilver:navy
     const lower=ring(height-.119,.142,.146)
     const visor=ring(height+.046,.153,.162)
     const shell=ring(height+.141,.126,.137)
@@ -236,18 +268,38 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
     strip(visor,shell,helmet)
     strip(shell,top,helmet)
     cap(top,p(0,height+.19,0),helmet)
-    const points=[[.048,.166],[.144,.14],[.194,.076],[.194,-.076],[.144,-.14],[.048,-.166]]
-    for(let j=1;j<points.length;j++){
-      const [y,z]=points[j-1], [Y,Z]=points[j]
-      for(const [w,tone] of [[.034,home?black:white],[.02,scarlet]]){
-        const lift=w===.02 ? .002 : 0
-        body.quad(p(-w,height+y+lift,z),p(w,height+y+lift,z),
-          p(w,height+Y+lift,Z),p(-w,height+Y+lift,Z),tone)
+    // Paint directly along the facets to keep the colors distinct even at
+    // grazing angles. The wing tips bend down over both Michigan ear guards.
+    const crown=[[.046,.165],[.144,.14],[.193,.075],[.193,-.075],[.144,-.14],[.046,-.165]]
+    const stripe=(a: number,b: number,tone: number,side=1)=>{
+      const at=(i: number,w: number)=>{
+        const [y,z]=crown[i]
+        const taper=i===2||i===3 ? .54 : i===1||i===4 ? .84 : 1
+        return p(side*w*(home?1:taper),height+y,z)
+      }
+      for(let i=1;i<crown.length;i++)body.quad(at(i-1,a),at(i-1,b),at(i,b),at(i,a),tone)
+    }
+    const width=home ? .017 : .013
+    stripe(-width,width,home?scarlet:maize)
+    for(const s of [-1,1]){
+      if(home){
+        stripe(.017,.028,white,s)
+        stripe(.028,.036,black,s)
+      }else{
+        stripe(.061,.084,maize,s)
+        const tip=(x:number,y:number,z:number)=>p(s*x,height+y,z)
+        const front=tip(.104,.046,.165),a=tip(.088,.143,.14)
+        const temple=tip(.157,.046,.092),b=tip(.131,.142,.078)
+        const end=tip(.155,.046,.012),c=tip(.145,.093,.042)
+        body.quad(tip(0,.045,.165),front,a,tip(0,.093,.154),maize)
+        body.quad(front,temple,b,a,maize)
+        body.quad(temple,end,c,b,maize)
+        body.quad(end,tip(.151,.01,-.038),tip(.154,.078,-.006),c,maize)
       }
     }
     box(0,height+.012,.133,.186,.061,.028,0x2d3441)
     for(const s of [-1,1]){
-      limb([s*.135,height,.081],[s*.119,height-.09,.194],.012,.011,0x414454)
+      limb([s*.135,height,.081],[s*.119,height-.09,.194],.012,.011,home?0x414454:black)
       box(s*.145,height-.04,.039,.015,.052,.056,white)
       if(home)for(let n=0;n<5;n++){
         const y=height+.003+.026*Math.floor(n/3)
@@ -256,7 +308,7 @@ function figure(body: Roster,low: Batch,p: Bay,home: boolean,id: number,role: Ro
         body.quad(p(x,y-.011,z),p(x,y,z-.011),p(x,y+.011,z),p(x,y,z+.011),0x344637)
       }
     }
-    for(const y of [-.038,-.09])box(0,height+y,.19,.245,.016,.018,0x454a55)
+    for(const y of [-.038,-.09])box(0,height+y,.19,.245,.016,.018,home?0x454a55:black)
     box(0,height-.117,.14,.097,.043,.049,white)
   }else{
     const brim=ring(height+.042,.116,.127)
