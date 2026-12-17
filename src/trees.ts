@@ -20,26 +20,39 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
       uniform float darkness,elapsed;
       void main(){
         float size=spec.x;
-        vec3 v=cameraPosition-center;
-        distanceToEye=length(v);
         bool cluster=spec.y>=3.;
+        vec3 origin=center;
+        float gain=1.;
+        if(cluster){
+          // Seven tufts share a tree's transform and color. Vary their
+          // radius, shape and height from one stable seed per crown.
+          float i=float(gl_InstanceID%7);
+          vec4 r=fract((fract(spec.y)+i)*vec4(27.127,31.413,15.791,11.653));
+          float a=.8975979*i+fract(spec.y)*.88;
+          origin+=size*vec3(cos(a)*(.16+r.x*.1),r.y*.32-.02,sin(a)*(.16+r.x*.1));
+          size*=.28+.14*r.z;
+          gain=.73+r.w*.36;
+        }
+        vec3 v=cameraPosition-origin;
+        distanceToEye=length(v);
         // A billboard edge should never fill the screen in a low flyby.
         // Dissolve the nearest leaves only when the viewer enters a crown.
         vec3 fromCrown=v;
         if(!cluster)fromCrown.y-=size*.16;
         coverage=smoothstep(.26,.48,length(fromCrown)/size);
+        if(cluster)coverage*=1.-smoothstep(175.,235.,distanceToEye);
         if(coverage==0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         vec3 x=normalize(vec3(viewMatrix[0].x,0.,viewMatrix[2].x));
         vec3 y=normalize(cross(normalize(v),x));
-        vec3 pos=center+size*(position.x*x+position.y*y);
+        vec3 pos=origin+size*(position.x*x+position.y*y);
         if(!cluster) {
           float overhead=smoothstep(.1,.98,normalize(v).y);
           // Keep the trunk fixed on the ground while tilting the crown toward an overhead camera.
           pos=mix(center+size*(position.x*x+position.y*vec3(0.,1.,0.)),pos,overhead);
         }
         pos.x+=size*.006*uv.y*sin(elapsed*1.4+center.z*.3);
-        col=tint*(ambient*.76+sunColor*(.5+.3*dot(sunDir,normalize(v)))*(1.-darkness*.68));
-        mapUV=vec2((uv.x+spec.y)*.25,uv.y);
+        col=gain*tint*(ambient*.76+sunColor*(.5+.3*dot(sunDir,normalize(v)))*(1.-darkness*.68));
+        mapUV=vec2((uv.x+min(3.,spec.y))*.25,uv.y);
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader:`
@@ -61,33 +74,29 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
       }`
   })
   const colors=[0x5f8a33,0x658543,0x477239,0x4d7633,0x87a445,0x738e34,0x45784d,0xa0a543,0xca6729,0xb23823]
-  const nearTiles = new Map<number,number[]>()
-  const main:number[]=[]
+  const palette=colors.map(c=>new T.Color(c))
+  const nearTiles=new Map<number,number[]>()
+  const main=new Float32Array(trees.length/3*8)
   for(let j=0;j<trees.length;j+=3) {
     const x=trees[j],z=trees[j+1],h=trees[j+2]
-    const c=new T.Color(colors[Math.floor(rng()*colors.length)])
+    const c=palette[Math.floor(rng()*palette.length)]
     const tile=Math.floor(x/320)*50+Math.floor(z/320)
     if(!nearTiles.has(tile))nearTiles.set(tile,[])
     const base=elevation(x,z)
-    main.push(x,base+h*.5,z,c.r,c.g,c.b,h,Math.floor(rng()*3))
-    for(let i=0;i<7;i++){
-      const a=2*Math.PI*i/7, radius=h*(.16+rng()*.1)
-      const gain=.73+rng()*.36
-      nearTiles.get(tile)!.push(x+Math.sin(a)*radius,base+(.48+rng()*.32)*h,z+Math.cos(a)*radius,
-        c.r*gain,c.g*gain,c.b*gain,h*(.28+.14*rng()),3)
-    }
+    main.set([x,base+h*.5,z,c.r,c.g,c.b,h,Math.floor(rng()*3)],j/3*8)
+    nearTiles.get(tile)!.push(x,base+h*.5,z,c.r,c.g,c.b,h,3+rng())
   }
   const plane=new T.PlaneGeometry(1,1)
-  function batch(values:number[]) {
+  function batch(values:Float32Array,copies=1) {
     const g=new T.InstancedBufferGeometry()
     g.setIndex(plane.index)
     g.setAttribute('position',plane.attributes.position)
     g.setAttribute('uv',plane.attributes.uv)
-    const buffer=new T.InstancedInterleavedBuffer(Float32Array.from(values),8)
+    const buffer=new T.InstancedInterleavedBuffer(values,8,copies)
     g.setAttribute('center',new T.InterleavedBufferAttribute(buffer,3,0))
     g.setAttribute('tint',new T.InterleavedBufferAttribute(buffer,3,3))
     g.setAttribute('spec',new T.InterleavedBufferAttribute(buffer,2,6))
-    g.instanceCount=values.length/8
+    g.instanceCount=values.length/8*copies
     const mesh=new T.Mesh(g,material)
     mesh.frustumCulled=false
     group.add(mesh)
@@ -97,7 +106,7 @@ export function foliage(trees:number[], atlas:T.Texture, u:Lighting) {
   group.add(bark.trunks)
   const canopy=batch(main)
   const close=Array.from(nearTiles,([id,values])=>({
-    x:Math.round(id/50)*320+160,z:(id-50*Math.round(id/50))*320+160,mesh:batch(values)
+    x:Math.round(id/50)*320+160,z:(id-50*Math.round(id/50))*320+160,mesh:batch(Float32Array.from(values),7)
   }))
   function update(eye:T.Vector3){
     bark.update(eye)
