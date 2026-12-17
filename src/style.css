@@ -160,7 +160,7 @@ body.inside #minimap, body.inside #camera,body.indoor #time,body.inside #modes{d
   #panel{bottom:calc(var(--bottom) + 32px)}
   body:not(.orbit) #stick{display:flex;align-items:center;justify-content:center;position:absolute;width:108px;height:108px;border:1px solid #ffffff88;border-radius:50%;background:#151a2666;left:var(--edge);bottom:calc(var(--bottom) + 117px);touch-action:none}
   #stick div{width:44px;height:44px;border-radius:50%;background:#ffffffad;box-shadow:0 0 12px #0002}
-  body:not(.orbit) #minimap,body:not(.orbit) #camera{display:none}
+  body:not(.orbit) #minimap,body.fly #camera,body:not(.orbit) #zoom,body:not(.orbit) #compass{display:none}
   body.fly #altitude{display:flex;flex-direction:column;position:absolute;bottom:calc(var(--bottom) + 117px);right:var(--edge)}
   #altitude button{touch-action:none}
 }

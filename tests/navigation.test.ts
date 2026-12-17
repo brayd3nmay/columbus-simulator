@@ -46,6 +46,39 @@ test('a bridge allows crossing a water polygon and goals have clearance on the f
   assert.ok(!onField(-700,-1850))
 })
 
+test('switching from Fly and dropping on Page Hall cannot enter the gap beneath its steps',()=>{
+  const c=new Controller(city), nav=navigation(city)
+  for(const [x,z] of [[189.17,-1584.63],[189.2,-1586.7],[190.4,-1587.55],[187.36,-1587.38]]){
+    assert.ok(!nav.walkable(x,z),'the solid stair base must block movement')
+    c.change('Fly',true)
+    c.camera.position.set(x,68,z)
+    c.change('Walk',true)
+    const eye=c.camera.position
+    assert.ok(nav.canArrive(eye.x,eye.z,true))
+    assert.ok(Math.hypot(x-eye.x,z-eye.z)<20)
+    const old=eye.clone()
+    c.keys.add('KeyW')
+    c.recover()
+    assert.equal(c.mode,'Walk')
+    assert.ok(nav.canArrive(eye.x,eye.z,true))
+    assert.ok(eye.distanceTo(old)>3.9 && eye.distanceTo(old)<24)
+    assert.equal(c.keys.size,0)
+  }
+})
+
+test('landing rejects isolated pockets and low roofs but permits walking through public arcades',()=>{
+  const barrier=Object.assign((x:number,z:number)=>Math.abs(Math.max(Math.abs(x),Math.abs(z))-1.9)<.19,
+    {ceiling:(x:number,z:number)=>Math.abs(x-12)<3&&Math.abs(z)<3?9:0})
+  const nav=navigation(empty,barrier)
+  assert.ok(nav.walkable(0,0))
+  assert.ok(!nav.canArrive(0,0,false))
+  const p=nav.landing(0,0)
+  assert.ok(nav.canArrive(p.x,p.z,true))
+  assert.ok(Math.hypot(p.x,p.z)>2)
+  assert.ok(nav.canArrive(12,0,false))
+  assert.ok(!nav.canArrive(12,0,true))
+})
+
 test('a custom facade beyond its map footprint blocks a walker and the camera',()=>{
   const g=new Group()
   const wall=new Mesh(new BoxGeometry(8,4,.2))

@@ -225,22 +225,39 @@ export class Controller {
     this.distance=260
     this.travel(this.pose(),reset)
   }
-  private sidewalk(x:number,z:number){
+  private sidewalk(x:number,z:number,outside=false){
     const front=this.place?.business&&shopEntrance(this.place.business)
-    if(front&&this.vehicle){
+    if(front&&!outside){
       const [a,b,nx,nz]=front
       const end=(x-a)*nx+(z-b)*nz
       // Land on the door side of a passing vehicle. A radial search from
       // the lane can displace the player in front of a neighbouring shop.
       if(end>1.6&&end<7&&Math.abs((x-a)*nz-(z-b)*nx)<.12){
-        for(let d=1.68;d<end+.08;d+=.08){
+        let limit=end
+        if(this.vehicle)for(let d=1.68;d<end+.08;d+=.08){
           if(!this.vehicle(a+nx*d,b+nz*d))continue
-          const t=Math.max(1.65,d-.2)
-          return this.nav.landing(a+nx*t,b+nz*t,this.vehicle)
+          limit=Math.max(1.65,d-.2)
+          break
+        }
+        // A tree or a railing can narrow the last part of the sidewalk.
+        // Preserve the line to this door when moving closer to find room.
+        for(let d=limit;d>=1.6;d-=.16){
+          const u=a+nx*d,v=b+nz*d
+          if(this.nav.canArrive(u,v,false,this.vehicle))return {x:u,z:v}
         }
       }
     }
-    return this.nav.landing(x,z,this.vehicle)
+    return this.nav.landing(x,z,this.vehicle,outside)
+  }
+  recover(){
+    if(this.busy||this.mode!=='Walk'||this.inside)return
+    const eye=this.camera.position
+    const {x,z}=this.nav.landing(eye.x,eye.z,this.vehicle,true,true)
+    this.yaw=Math.atan2(x-eye.x,z-eye.z)
+    this.pitch=.04
+    this.floor=0
+    this.place=null
+    this.travel(new T.Vector3(x,1.68+elevation(x,z),z),true)
   }
   change(mode:Mode,instant=false){
     if(this.inside||this.busy)return
@@ -258,7 +275,7 @@ export class Controller {
         x=a;z=b
         this.yaw=Math.atan2(a-c,b-d)
       }
-      const land=this.sidewalk(x,z)
+      const land=this.sidewalk(x,z,!this.place||this.mode!=='Orbit')
       eye.set(land.x,1.68+elevation(land.x,land.z),land.z)
       this.pitch=this.place?.name==='Mirror Lake'?-.12:this.place?.room ? .18 : .045
       if(this.place?.category==='Greek'){

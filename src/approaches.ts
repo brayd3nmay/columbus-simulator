@@ -10,6 +10,7 @@ type View=Pick<Place,'eye'|'target'>
 // These sight lines were checked against the modelled stairs, arcades and
 // foyers. Coordinates are in the same X (east), Z (south) frame as OSM.
 const walks:Record<string,Walk>={
+  a308409246:[177.1,-1596.3,189.6,-1584.7],
   a663865190:[-81,-2005,-99,-2011], a308408714:[20,-1917,16,-1944],
   a17327319:[-343,-2061,-351.5,-2079.6],
   a308409648:[-905,-3062,-963,-3064], a1143408296:[-1181,-2760,-1223,-2713],
@@ -30,6 +31,7 @@ const walks:Record<string,Walk>={
   a721878236:[-664.4,-3762,-653.9,-3767.2], a721878246:[-623,-3904,-581,-3904],
 }
 const views:Record<string,View>={
+  a308409246:{eye:[137,21,-1623],target:[201,7,-1573]},
   a663865190:{eye:[-68,16,-1991],target:[-107,12,-2038]},
   a17327319:{eye:[-305,20,-2020],target:[-361,10,-2064]},
   a308408714:{eye:[20,2.35,-1917],target:[21,9,-1947]},

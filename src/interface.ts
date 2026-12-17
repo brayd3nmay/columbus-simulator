@@ -1,5 +1,5 @@
 import { duration } from './tour'
-import { Volume2, VolumeX, Play, Pause, createElement, ArrowDown, ArrowUp, ChevronDown, CircleHelp, DoorOpen, Expand, Footprints, LocateFixed,
+import { LifeBuoy, Volume2, VolumeX, Play, Pause, createElement, ArrowDown, ArrowUp, ChevronDown, CircleHelp, DoorOpen, Expand, Footprints, LocateFixed,
   LogOut, MapPin, Maximize, Minus, Moon, Navigation, Orbit, Plus, Rotate3d, Search, Sun, Sunset, X, createIcons } from 'lucide'
 import type { City } from './data'
 import type { Controller, Mode } from './controller'
@@ -25,7 +25,7 @@ function notice(text:string) {
 }
 
 export function controls(c:Controller,city:City){
-  createIcons({icons:{VolumeX,Play,Pause,ArrowDown,ArrowUp,ChevronDown,CircleHelp,DoorOpen,Expand,Footprints,LocateFixed,
+  createIcons({icons:{LifeBuoy,VolumeX,Play,Pause,ArrowDown,ArrowUp,ChevronDown,CircleHelp,DoorOpen,Expand,Footprints,LocateFixed,
     LogOut,MapPin,Maximize,Minus,Moon,Navigation,Orbit,Plus,Rotate3d,Search,Sun,Sunset,X}})
   if(city.date)$('#snapshot').textContent=new Date(city.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
   let time:Time='Sunset'
@@ -40,6 +40,13 @@ export function controls(c:Controller,city:City){
   }
   c.onDoor=p=>{queueMicrotask(()=>void enter(p))}
   const atlas=createAtlas(city,c,enter)
+  function recover(){
+    if(c.mode!=='Walk'||c.inside)return
+    c.recover()
+    view.focus()
+    notice('Back on clear ground')
+  }
+  $('#recover').onclick=recover
   const timeline=$<HTMLInputElement>('#transport input')
   const clock=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
   timeline.oninput=()=>{if(c.tour)c.tour.progress=Number(timeline.value)}
@@ -171,6 +178,7 @@ export function controls(c:Controller,city:City){
       case 'Digit3':c.change('Walk');return
       case 'KeyR':spin();return
       case 'KeyN':c.north();return
+      case 'KeyU':recover();return
       case 'KeyF':void full();return
       case 'KeyM':atlas.open();return
       case 'KeyH':document.body.classList.toggle('clean');return
@@ -216,13 +224,14 @@ export function controls(c:Controller,city:City){
       body.classList.toggle('fly',c.mode==='Fly')
       const orbit=c.mode==='Orbit'
       $('#spin').hidden=!orbit
+      $('#recover').hidden=c.mode!=='Walk'||c.inside
       $('#more').title=c.mode==='Fly'?'Fly faster':'Zoom in'
       $('#less').title=c.mode==='Fly'?'Fly slower':'Zoom out'
       press($('#spin'),c.auto)
       modeButtons.forEach(b=>press(b,c.mode===b.dataset.mode))
       hint.innerHTML=orbit?'Drag to rotate <b></b> Scroll to zoom <b></b> Right-drag to pan':
         c.mode==='Fly'?'WASD to fly <b></b> E / Q to rise and descend <b></b> Shift to boost':
-        'WASD to walk <b></b> Drag to look <b></b> Shift to run'
+        'WASD to walk <b></b> Drag to look <b></b> Shift to run'+(c.inside?'':' <b></b> U to get unstuck')
     }
     if(now-radarAt>50&&!c.inside&&!c.suspended){
       turn.style.transform='rotate('+(-c.camera.rotation.y)+'rad)'

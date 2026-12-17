@@ -1,9 +1,10 @@
 import type { Building, City, Footprint } from './data.ts'
 import { halfLength,halfWidth } from './data.ts'
-import { stadium } from './places.ts'
+import { landingSites } from './landing.ts'
 import { elevation } from './elevation.ts'
 import { knowltonArcade, masonArcade } from './landmarks/fisher/arcades.ts'
 import { transitIds } from './landmarks/transit/sites.ts'
+import { riverParkIds } from './landmarks/riverParks/sites.ts'
 
 export function contains({p,holes}:Footprint,x:number,z:number,radius=0){
   let inside=false, start=0
@@ -40,8 +41,16 @@ function iukaPassage(x:number,z:number){
 
 // Keep the upper-floor silhouette for orbit and flight. At walking height,
 // walls and piers in covered public spaces are indexed from the 3D models.
-const openStructures=new Set(['a347698436','a325765420','a325765422','a1077194156','a308408944','a1108709138','a1108709140','a308408894','a1382867942',...transitIds])
+const openStructures=new Set(['a347698436','a325765420','a325765422','a1077194156','a308408944','a1108709138','a1108709140','a308408894','a1382867942',...transitIds,...riverParkIds])
 const c=Math.cos(.1487),s=Math.sin(.1487)
+const pageCos=Math.cos(.78643),pageSin=Math.sin(.78643)
+// Page Hall's raised entry and College Road stair are outside the OSM
+// facade. Their underside is solid, even between the mesh's vertical faces.
+function pageStairs(x:number,z:number){
+  const dx=x-201.255,dz=z+1573.126
+  const u=-dx*pageCos+dz*pageSin+.56,v=-dx*pageSin-dz*pageCos
+  return Math.abs(u)<7.3&&v>14.8&&v<25.82
+}
 const chemistryUtility:Footprint={p:[50.9,-1962.6,49.8,-1969.8,57.4,-1971,59.3,-1967.7,52.9,-1959.7],i:[],holes:[]}
 function throughPassage(id:string,x:number,z:number){
   if(openStructures.has(id))return true
@@ -137,19 +146,10 @@ export function navigation(city:City, occupied?:Obstacles){
   })
   function walkable(x:number,z:number) {
     if(Math.abs(x)>halfWidth-2||Math.abs(z)>halfLength-2)return false
+    if(x>175&&x<197&&z> -1598&&z< -1577&&pageStairs(x,z))return false
     if(x>49&&x<60&&z> -1972&&z< -1959&&contains(chemistryUtility,x,z,.46))return false
     if(cells.get(key(x,z))?.some(b=>(b.minHeight??0)<2.2&&contains(b,x,z,.48)&&!throughPassage(b.id,x,z))||occupied?.(x,z)||Math.hypot(x+165.72,z+1596.54)<1.6)return false
     return !waters.some(w=>x>w.left&&x<w.right&&z>w.top&&z<w.bottom&&contains(w.f,x,z))||overBridge(x,z)
   }
-  function landing(x:number,z:number,vehicle?:(x:number,z:number)=>boolean) {
-    if(walkable(x,z)&&!vehicle?.(x,z))return {x,z}
-    for(let radius=1;radius<=180;radius+=2){
-      for(let j=0;j<32;j++){
-        const a=x+radius*Math.cos(j*Math.PI/16),b=z+radius*Math.sin(j*Math.PI/16)
-        if(walkable(a,b)&&!vehicle?.(a,b))return {x:a,z:b}
-      }
-    }
-    return {x:stadium.walk[0],z:stadium.walk[1]}
-  }
-  return {building,walkable,landing,airspace}
+  return {building,walkable,airspace,...landingSites(city.paths,walkable,airspace)}
 }
