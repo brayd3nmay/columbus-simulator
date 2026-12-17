@@ -10,8 +10,7 @@ const unlit=6
 const unit:Rect=[0,0,1,1]
 const white=0xffffff
 
-export function surfaces() {
-  const atlas=lettering()
+export function surfaces(atlas=lettering()) {
   const paint=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
   const clear=new T.MeshPhongMaterial({
     side:T.DoubleSide,vertexColors:true,transparent:true,depthWrite:false,
@@ -61,7 +60,7 @@ export class Builder {
   private cross=0
   private signLayer=print
 
-  align(s:Site){
+  align(s:Pick<Site,'x'|'z'|'angle'|'width'|'depth'|'lit'>){
     this.x=s.x
     this.z=s.z
     this.signLayer=s.lit?print:unlit
