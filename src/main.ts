@@ -13,7 +13,7 @@ async function start() {
   report(14)
   const compact=matchMedia('(pointer:coarse)').matches||renderer.capabilities.maxTextureSize<8192
   const world=await createWorld(report,compact)
-  const controls3d=new Controller(world.city,world.occupied,world.vehicle)
+  const controls3d=new Controller(world.city,world.occupied,world.vehicle,world.match)
   const params=new URLSearchParams(location.search)
   const selection=params.get('place')
   if(selection){
@@ -46,6 +46,7 @@ async function start() {
   const render=(now:number)=>{
     const dt=last?Math.min(.06,(now-last)/1000):0
     last=now
+    if(!controls3d.suspended)world.match.clock.tick(dt)
     const time=ui(now)
     controls3d.update(dt)
     if(controls3d.room){

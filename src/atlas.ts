@@ -178,7 +178,7 @@ export function createAtlas(city:City,c:Controller,enter:(p:Place)=>void) {
       text.textContent=p.name
       const record=p.building&&!p.category?c.directory.campus.get(p.building):undefined
       district.textContent=inside&&p.room?({
-        field:'Walk on the field',sel:'Terra Byte Café & Research Commons',union:'Great Hall',
+        field:'Ohio State vs. Michigan',sel:'Terra Byte Café & Research Commons',union:'Great Hall',
         thompson:'Grand Reading Room',orton:'Geological Museum',rotunda:'Rotunda',market:'Market Hall',
         convention:'South Café & Marketplace',theatre:'Auditorium',cosi:'Atrium & Ocean',
         shop:p.venueRoom?venueRooms[p.venueRoom]:'Illustrative interior',

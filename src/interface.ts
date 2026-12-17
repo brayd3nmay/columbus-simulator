@@ -1,4 +1,6 @@
 import { duration } from './tour'
+import { finalScore } from './landmarks/stadium/drive'
+import { SkipForward, RotateCcw } from 'lucide'
 import { LifeBuoy, Volume2, VolumeX, Play, Pause, createElement, ArrowDown, ArrowUp, ChevronDown, CircleHelp, DoorOpen, Expand, Footprints, LocateFixed,
   LogOut, MapPin, Maximize, Minus, Moon, Navigation, Orbit, Plus, Rotate3d, Search, Sun, Sunset, X, createIcons } from 'lucide'
 import type { City } from './data'
@@ -26,7 +28,7 @@ function notice(text:string) {
 }
 
 export function controls(c:Controller,city:City){
-  createIcons({icons:{LifeBuoy,VolumeX,Play,Pause,ArrowDown,ArrowUp,ChevronDown,CircleHelp,DoorOpen,Expand,Footprints,LocateFixed,
+  createIcons({icons:{LifeBuoy,VolumeX,Play,Pause,SkipForward,ArrowDown,ArrowUp,ChevronDown,CircleHelp,DoorOpen,Expand,Footprints,LocateFixed,
     LogOut,MapPin,Maximize,Minus,Moon,Navigation,Orbit,Plus,Rotate3d,Search,Sun,Sunset,X}})
   if(city.date)$('#snapshot').textContent=new Date(city.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
   let time:Time='Sunset'
@@ -55,6 +57,36 @@ export function controls(c:Controller,city:City){
   $('#recover').onclick=recover
   const timeline=$<HTMLInputElement>('#transport input')
   const clock=(t:number)=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+  const game=c.match?.clock
+  const freeze=$('#freeze'), nextSnap=$('#next-snap')
+  $('.home-score b').textContent=String(finalScore.ohioState)
+  $('.away-score b').textContent=String(finalScore.michigan)
+  freeze.onclick=()=>{game?.toggle();view.focus()}
+  nextSnap.onclick=()=>{game?.next();view.focus()}
+  let previousSecond=-1, paused:boolean|undefined, lastSnap:boolean|undefined
+  function showScore(){
+    if(!game)return
+    const {time,remaining,down,toGo,play}=game.state
+    if(time!==previousSecond){
+      previousSecond=time
+      $('.game-time strong').textContent=remaining?'Q4  '+clock(remaining):'FINAL'
+      $('.game-time small').textContent=remaining?down+['','st','nd','rd','th'][down]+' & '+toGo:'0:00'
+    }
+    if(game.paused!==paused){
+      paused=game.paused
+      const label=paused?'Resume play':'Pause play'
+      freeze.replaceChildren(createElement(paused?Play:Pause))
+      freeze.setAttribute('aria-label',label)
+      freeze.title=label+' (Space)'
+    }
+    if(lastSnap!==(play===2)){
+      lastSnap=play===2
+      const label=lastSnap?'Replay':'Next play'
+      nextSnap.querySelector('svg')!.replaceWith(createElement(lastSnap?RotateCcw:SkipForward))
+      $('#next-snap span').textContent=label
+      nextSnap.title=label+' (J)'
+    }
+  }
   timeline.oninput=()=>{if(c.tour)c.tour.progress=Number(timeline.value)}
   $('#tour').onclick=$('#stop').onclick=()=>c.toggleTour()
   $('#play').onclick=()=>{if(c.tour)c.tour.paused=!c.tour.paused}
@@ -96,7 +128,7 @@ export function controls(c:Controller,city:City){
   $('#more').onclick=()=>zoom(-190)
   $('#less').onclick=()=>zoom(190)
   $('#exit').onclick=()=>c.leave()
-  $('#enter').onclick=()=>{if(c.entrance)void enter(c.entrance)}
+  $('#enter').onclick=()=>{if(c.entrance){void enter(c.entrance);view.focus()}}
   document.querySelectorAll('dialog').forEach(dialog=>{
     dialog.querySelector<HTMLButtonElement>('.close')!.onclick=()=>dialog.close()
     dialog.onclose=()=>{c.clear();view.focus()}
@@ -171,6 +203,8 @@ export function controls(c:Controller,city:City){
     if(e.repeat)return
     if(e.code==='KeyT'){c.toggleTour();return}
     if(c.tour&&e.code==='Space'){c.tour.paused=!c.tour.paused;return}
+    if(c.field&&e.code==='Space'){game?.toggle();return}
+    if(c.field&&e.code==='KeyJ'){game?.next();return}
     if(c.tour&&!['Escape','KeyF','KeyM','KeyH','Slash'].includes(e.code))return
     switch(e.code) {
       case 'Escape':
@@ -203,6 +237,7 @@ export function controls(c:Controller,city:City){
     c.suspended=!!modal()||c.busy
     const following=look.tick(now)
     const body=document.body
+    if(c.field)showScore()
     if(c.room!==activeRoom){
       activeRoom=c.room
       showSound(false)
@@ -221,11 +256,13 @@ export function controls(c:Controller,city:City){
       $('#play').setAttribute('aria-label',c.tour?.paused?'Resume tour':'Pause tour')
       label.textContent=c.location
       $('#zone').textContent=c.zone
-      $('#exit').hidden=!c.inside
+      $('#inside-actions').hidden=$('#exit').hidden=!c.inside
+      $('#score').hidden=$('#replay').hidden=!c.field
       $('#exit span').textContent=c.field?'Leave field':'Exit building'
       $('#enter').hidden=!entrance
       if(entrance)$('#enter span').textContent=entrance.room==='field'?'Step onto the field':'Enter '+entrance.name
       body.classList.toggle('inside',c.inside)
+      body.classList.toggle('field',c.field)
       sound.hidden=!c.room?.setAudio
       body.classList.toggle('indoor',!!c.room&&c.place?.venueRoom!=='donuts')
       body.classList.toggle('orbit',c.mode==='Orbit')

@@ -12,6 +12,8 @@ import { Tour } from '../src/tour.ts'
 import { searchIndex } from '../src/search.ts'
 import { alignEntrances } from '../src/entrances.ts'
 import { clearTrees } from '../src/siteTrees.ts'
+import { replayClock } from '../src/landmarks/stadium/drive.ts'
+import { fieldSpawn } from '../src/field.ts'
 
 function read(name:string){
   const file=readFileSync(new URL('../public/'+name+'.bin',import.meta.url))
@@ -57,6 +59,34 @@ test('a bridge allows crossing a water polygon and goals have clearance on the f
   assert.ok(!nav.walkable(3,7))
   assert.ok(onField(-660.665,-1850.675))
   assert.ok(!onField(-700,-1850))
+})
+
+test('stepping onto the field starts the drive and running respects moving obstacles',async()=>{
+  const clock=replayClock()
+  clock.tick(83)
+  clock.toggle()
+  let attempts=0
+  const c=new Controller(empty,undefined,undefined,{clock,occupied:(_u,v)=>{
+    if(v<18)return false
+    attempts++
+    return true
+  }})
+  await c.enter(places[0])
+  assert.equal(clock.elapsed,0)
+  assert.ok(!clock.paused)
+  assert.ok(c.field)
+  const eye=c.camera.position
+  assert.ok(Math.abs(eye.y-1.94)<1e-5)
+  assert.equal(eye.x,fieldSpawn.x)
+  assert.equal(eye.z,fieldSpawn.z)
+  c.keys.add('KeyW')
+  c.keys.add('ShiftLeft')
+  for(let i=0;i<10;i++)c.update(.06)
+  assert.ok(attempts>0)
+  assert.ok(eye.z>fieldSpawn.z+.7&&eye.z<fieldSpawn.z+1.2)
+  clock.toggle()
+  c.leave()
+  assert.ok(!c.inside&&!clock.paused)
 })
 
 test('switching from Fly and dropping on Page Hall cannot enter the gap beneath its steps',()=>{

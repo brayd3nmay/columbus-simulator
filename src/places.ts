@@ -25,7 +25,7 @@ export const places: Place[] = [
   {
     name:'Ohio Stadium', district:campus, eye:[-834,167,-2162],target:[-660.7,34,-1850.7],
     walk:[-639,-2031,-645,-1990],doors:[[-645,-1990],[-678,-1707]],room:'field',
-    building:'a3278381', aliases:'football horseshoe buckeyes osu the shoe'
+    building:'a3278381', aliases:'football horseshoe buckeyes osu the shoe michigan wolverines the game 2026'
   },
   {
     name:'The Oval', district:campus, eye:[180,101,-1505], target:[-79,9,-1604],

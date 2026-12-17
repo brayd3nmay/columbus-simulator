@@ -1,6 +1,7 @@
 import { approachOrbit, clearOrbit, storefrontView, route, travelAlong, type Route } from './camera-path.ts'
 import { directory, streetDoors, shopEntrance, isBuckeyeDonuts } from './directory.ts'
 import { elevation } from './elevation.ts'
+import { fieldSpawn, type Match } from './field.ts'
 import { Tour } from './tour.ts'
 import * as T from 'three'
 import type { City } from './data.ts'
@@ -70,7 +71,9 @@ export class Controller {
   private walkBob=0
   private returnPoint?:{x:number;z:number;yaw:number}
   private vehicle?:(x:number,z:number)=>boolean
-  constructor(data:City,occupied?:Obstacles,vehicle?:(x:number,z:number)=>boolean) {
+  readonly match?:Match
+  constructor(data:City,occupied?:Obstacles,vehicle?:(x:number,z:number)=>boolean,match?:Match) {
+    this.match=match
     this.vehicle=vehicle
     this.nav=navigation(data,occupied)
     const sites=approaches(data,this.nav)
@@ -89,7 +92,7 @@ export class Controller {
   get zone(){
     const {x,z}=this.camera.position
     if(this.place?.room==='shop'&&this.room&&!this.place.venueRoom)return 'Illustrative interior'
-    return this.room?.zone(x,z,this.floor)??(this.field?'On the field':this.place?.category?this.place.district:'')
+    return this.room?.zone(x,z,this.floor)??(this.field?'The Game · November 28, 2026':this.place?.category?this.place.district:'')
   }
   get entrance(){
     if(this.tour||this.inside||this.flight||this.busy||this.mode==='Fly')return null
@@ -195,6 +198,7 @@ export class Controller {
       for(const item of disposable)item.dispose()
     }
     this.room=null
+    if(this.field&&this.match?.clock.paused)this.match.clock.toggle()
     this.field=false
   }
   go(place:Place,instant=false){
@@ -327,10 +331,11 @@ export class Controller {
       this.field=room==='field'
       this.mode='Walk'
       this.place=p
-      const spawn=interior?.spawn??{x:-658,z:-1870,yaw:Math.PI-.1226,pitch:.093}
+      if(this.field)this.match?.clock.reset()
+      const spawn=interior?.spawn??fieldSpawn
       this.pitch=spawn.pitch??0
       this.yaw=spawn.yaw
-      this.floor=this.field?.26:interior?.floor?.(spawn.x,spawn.z,spawn.floor??0)??spawn.floor??0
+      this.floor=interior?.floor?.(spawn.x,spawn.z,spawn.floor??0)??spawn.floor??0
       this.travel(new T.Vector3(spawn.x,1.68+this.floor+(this.field?elevation(spawn.x,spawn.z):0),spawn.z),true)
     }finally{
       this.busy=false
@@ -443,7 +448,7 @@ export class Controller {
   }
   private step(x:number,z:number){
     const p=this.camera.position
-    const valid=this.field?onField(x,z):this.room?this.room.canWalk(x,z,this.floor):this.nav.walkable(x,z)&&!this.vehicle?.(x,z)
+    const valid=this.field?onField(x,z,this.match?.occupied):this.room?this.room.canWalk(x,z,this.floor):this.nav.walkable(x,z)&&!this.vehicle?.(x,z)
     if(valid){
       p.x=x;p.z=z
       if(this.room?.floor)this.floor=this.room.floor(x,z,this.floor)

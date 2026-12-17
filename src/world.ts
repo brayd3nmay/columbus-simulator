@@ -34,6 +34,9 @@ import { foliage } from './trees'
 import { clearTrees } from './siteTrees'
 import { createTraffic } from './traffic'
 import { createStadium } from './landmarks/stadium'
+import { createGame } from './landmarks/stadium/game'
+import { replayClock } from './landmarks/stadium/drive'
+import { pitch } from './field'
 import { createBridges, createShortNorth } from './landmarks/bridges'
 import { createOval } from './landmarks/oval'
 import { createUnion } from './landmarks/union'
@@ -72,7 +75,7 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   const traffic=createTraffic(city.roads,city.signals)
   scene.add(traffic.group,parking.group)
   const stadium=createStadium()
-  stadium.position.set(-660.665,0,-1850.675)
+  stadium.position.set(pitch.x,0,pitch.z)
   stadium.userData.elevationAnchor=[stadium.position.x,stadium.position.z]
   const models=[stadium,createGreekHouses(city),createWexner(),createPlaza(),createRPAC(),createTowers(),
     createArenaDistrict(),createMarket(),createOval(),createNorthOval(),createSouthOval(),createNorthCampus(),createUnion(),
@@ -84,6 +87,12 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   const pedestrians=createPedestrians(city,occupied)
   scene.add(pedestrians.group)
   await stage(82)
+  // Animated players use dynamic collision. Keep them out of the static
+  // obstruction geometry but include their uniforms under the stadium lights.
+  const game=createGame()
+  stadium.add(game.group)
+  const match={clock:replayClock(),occupied:game.occupied}
+  let lastPlay:typeof match.clock.state|undefined
   const emissions=new Map<T.MeshLambertMaterial,number>()
   const glowing:T.Object3D[]=[]
   scene.children.forEach(obj=>{
@@ -107,6 +116,11 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
     walks.update(camera.position)
     woods.update(camera.position)
     camera.updateMatrixWorld()
+    game.update(match.clock.elapsed,camera)
+    if(match.clock.state!==lastPlay && camera.position.distanceToSquared(stadium.position)<1450**2){
+      lastPlay=match.clock.state
+      stadium.userData.updateScore(lastPlay.remaining,lastPlay.down,lastPlay.toGo,lastPlay.yard)
+    }
     pedestrians.update(camera,dt,night,isWalking)
     roofs.update(camera)
     shops.update(camera)
@@ -117,5 +131,5 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
     effects ??= optics(renderer,uniforms,shadows.uniforms,compact)
     effects(scene,camera)
   }
-  return {scene,city,render,occupied,vehicle:traffic.occupied}
+  return {scene,city,render,occupied,vehicle:traffic.occupied,match}
 }

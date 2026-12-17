@@ -1,3 +1,10 @@
+import type { replayClock } from './landmarks/stadium/drive.ts'
+
+export type Match = {
+  clock: ReturnType<typeof replayClock>
+  occupied: (u: number, v: number) => boolean
+}
+
 // The rotunda faces just east of north. Keep rendering, field-level movement
 // and the players' collision checks in the same metre-based coordinate frame.
 export const pitch = { x: -660.665, z: -1850.675, angle: 7.027054 * Math.PI / 180 } as const

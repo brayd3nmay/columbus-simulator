@@ -55,7 +55,18 @@
           <button data-mode="Fly" title="Fly (2)"><i data-lucide="navigation"></i>Fly</button>
           <button data-mode="Walk" title="Walk (3)"><i data-lucide="footprints"></i>Walk</button>
         </div>
-        <button id="exit" class="glass" hidden><i data-lucide="log-out"></i><span>Exit building</span><kbd>Esc</kbd></button>
+        <div id="inside-actions" hidden>
+          <div id="score" class="glass" hidden aria-label="Game score">
+            <span class="home-score">Ohio State <b></b></span>
+            <span class="away-score">Michigan <b></b></span>
+            <span class="game-time"><strong></strong><small></small></span>
+          </div>
+          <div id="replay" hidden class="glass segmented" role="group" aria-label="Last possession">
+            <button id="freeze" aria-label="Pause play" title="Pause play (Space)"><i data-lucide="pause"></i></button>
+            <button id="next-snap" title="Next play (J)"><i data-lucide="skip-forward"></i><span>Next play</span><kbd>J</kbd></button>
+          </div>
+          <button id="exit" class="glass" hidden><i data-lucide="log-out"></i><span>Exit building</span><kbd>Esc</kbd></button>
+        </div>
         <div id="hint"></div>
       </div>
       <div class="glass" id="transport" hidden>
@@ -115,12 +126,14 @@
         <dt>Orbit</dt><dd>Drag to rotate or press V to follow the mouse. Scroll to zoom. Right-drag or use WASD to pan. Press R to orbit automatically.</dd>
         <dt>Fly</dt><dd>Use WASD to move, E to climb and Q to descend. Scroll to change speed.</dd>
         <dt>Walk</dt><dd>Use WASD or the arrow keys to move and Shift to run. Walk through a doorway or press E nearby to enter. Press Esc to leave. Outside, press U or tap the life ring to return to a nearby path.</dd>
+        <dt>The Shoe</dt><dd>Step onto the field to watch the final drive of Ohio State vs. Michigan. Space pauses the play. J skips to the next snap or restarts the drive. You can walk around while play is paused.</dd>
         <dt>Touch</dt><dd>Drag to look around. Pinch to zoom. Use the joystick to walk or fly.</dd>
         <dt>Shortcuts</dt><dd>1 / 2 / 3 change mode. T starts a city tour, M opens places, F toggles fullscreen, H hides the controls, and N faces north.</dd>
       </dl>
       <details>
         <summary>About this simulation</summary>
         <p>An independent project. Not affiliated with The Ohio State University. This is a simplified 3D reconstruction of central Columbus. Traffic, lighting and some architecture are simulated. Featured interiors are artistic reconstructions. Shop and bar interiors are illustrative. Residential buildings are exterior models only.</p>
+        <p>The stadium shows a re-creation of the final possession from <a href="https://ohiostatebuckeyes.com/sports/football/stats/2026/michigan/boxscore/22225" target="_blank" rel="noopener">November 28, 2026</a>. The score, sequence of rushes and yard lines come from the box score. Player movements and timing are approximate.</p>
         <p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>, via Geofabrik. The terrain uses <a href="https://gis.franklincountyohio.gov/hosting/rest/services/Elevation/Contours/FeatureServer/layers" target="_blank" rel="noopener">Franklin County’s 2025 LiDAR contours</a> with adjustments for water, roads and foundations. Additional building heights come from the <a href="https://gis.franklincountyohio.gov/hosting/rest/services/BaseMap/Reference_Data/FeatureServer/1" target="_blank" rel="noopener">Franklin County Auditor</a>.</p>
         <p>Business names combine OpenStreetMap with the <a href="https://maps2.columbus.gov/arcgis/rest/services/Schemas/Health/MapServer/3" target="_blank" rel="noopener">City of Columbus restaurant and market directory</a> and local venue listings. Chapter houses use the <a href="https://sfl.osu.edu/housing/" target="_blank" rel="noopener">2026–27 housing list</a> and public chapter sources. Data snapshot <time id="snapshot"></time>. Names, locations and openings may change.</p>
         <p>Interior models draw on visitor materials from <a href="https://library.osu.edu/building-maps" target="_blank" rel="noopener">Thompson Library</a>, <a href="https://ohiounion.osu.edu/whats-inside/building-maps/" target="_blank" rel="noopener">Ohio Union</a>, the <a href="https://ortonmuseum.osu.edu/about-museum" target="_blank" rel="noopener">Orton Geological Museum</a>, <a href="https://northmarket.org/downtown-merchants/" target="_blank" rel="noopener">North Market</a>, the <a href="https://www.capa.com/ohio-theatre/" target="_blank" rel="noopener">Ohio Theatre</a>, <a href="https://cosi.org/exhibits/" target="_blank" rel="noopener">COSI</a> and the <a href="https://www.ohiostatehouse.org/visit/self-guided-tours" target="_blank" rel="noopener">Ohio Statehouse</a>.</p>
