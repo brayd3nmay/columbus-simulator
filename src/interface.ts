@@ -6,6 +6,7 @@ import type { Controller, Mode } from './controller'
 import type { Time } from './sky'
 import { stadium, type Place } from './places'
 import { createAtlas } from './atlas'
+import { mouseLook } from './mouse-look'
 
 const $=<E extends HTMLElement=HTMLElement>(selector:string)=>document.querySelector<E>(selector)!
 const view=$<HTMLCanvasElement>('#view')
@@ -40,6 +41,11 @@ export function controls(c:Controller,city:City){
   }
   c.onDoor=p=>{queueMicrotask(()=>void enter(p))}
   const atlas=createAtlas(city,c,enter)
+  const look=mouseLook(view,c)
+  const toggleLook=()=>{
+    notice(look.toggle()?'Mouse look on · Hold Alt to pause':'Mouse look off · Drag to look')
+  }
+  $('#look-toggle').onclick=toggleLook
   function recover(){
     if(c.mode!=='Walk'||c.inside)return
     c.recover()
@@ -117,7 +123,7 @@ export function controls(c:Controller,city:City){
   }
   view.onpointermove=e=>{
     const p=fingers.get(e.pointerId)
-    if(!p)return
+    if(!p){look.move(e);return}
     const d=fingers.size>1?span():0
     const dx=e.clientX-p.x,dy=e.clientY-p.y
     dragged+=Math.hypot(dx,dy)
@@ -179,6 +185,7 @@ export function controls(c:Controller,city:City){
       case 'KeyR':spin();return
       case 'KeyN':c.north();return
       case 'KeyU':recover();return
+      case 'KeyV':toggleLook();return
       case 'KeyF':void full();return
       case 'KeyM':atlas.open();return
       case 'KeyH':document.body.classList.toggle('clean');return
@@ -194,6 +201,7 @@ export function controls(c:Controller,city:City){
   const hint=$('#hint')
   function frame(now:number){
     c.suspended=!!modal()||c.busy
+    const following=look.tick(now)
     const body=document.body
     if(c.room!==activeRoom){
       activeRoom=c.room
@@ -204,7 +212,7 @@ export function controls(c:Controller,city:City){
       timeline.value=String(c.tour.progress)
       $('#counter').textContent=clock(duration*c.tour.progress)+' / '+clock(duration)
     }
-    const key=[!!c.tour,c.tour?.paused,c.mode,c.location,c.zone,c.auto,c.field,c.room!==null,entrance?.name].join('|')
+    const key=[!!c.tour,c.tour?.paused,c.mode,c.location,c.zone,c.auto,c.field,c.room!==null,entrance?.name,following].join('|')
     if(key!==last){
       last=key
       body.classList.toggle('touring',!!c.tour)
@@ -229,9 +237,12 @@ export function controls(c:Controller,city:City){
       $('#less').title=c.mode==='Fly'?'Fly slower':'Zoom out'
       press($('#spin'),c.auto)
       modeButtons.forEach(b=>press(b,c.mode===b.dataset.mode))
-      hint.innerHTML=orbit?'Drag to rotate <b></b> Scroll to zoom <b></b> Right-drag to pan':
-        c.mode==='Fly'?'WASD to fly <b></b> E / Q to rise and descend <b></b> Shift to boost':
-        'WASD to walk <b></b> Drag to look <b></b> Shift to run'+(c.inside?'':' <b></b> U to get unstuck')
+      const cursor=following?'Move mouse to look':'Drag to '+(orbit?'rotate':'look')
+      press($('#look-toggle'),following)
+      $('#look-toggle span').textContent=c.mode+' mouse look '+(following?'on':'off')
+      hint.innerHTML=orbit?cursor+' <b></b> Scroll to zoom <b></b> Right-drag to pan':
+        c.mode==='Fly'?'WASD to fly <b></b> '+cursor+' <b></b> E / Q for height <b></b> Shift to boost':
+        'WASD to walk <b></b> '+cursor+' <b></b> Shift to run'+(c.inside?'':' <b></b> U to get unstuck')
     }
     if(now-radarAt>50&&!c.inside&&!c.suspended){
       turn.style.transform='rotate('+(-c.camera.rotation.y)+'rad)'

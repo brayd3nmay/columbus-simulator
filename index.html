@@ -109,9 +109,11 @@
       <button class="close round" aria-label="Close help"><i data-lucide="x"></i></button>
       <h2 id="help-title">Explore the city</h2>
       <p>Pick a place on the map, fly over Columbus, or walk through a featured doorway to step inside.</p>
+      <button id="look-toggle" aria-pressed="false"><span>Mouse look</span><kbd>V</kbd></button>
       <dl>
-        <dt>Orbit</dt><dd>Drag to rotate, scroll to zoom. Right-drag or use WASD to pan. Press R to orbit automatically.</dd>
-        <dt>Fly</dt><dd>Drag to look. Use WASD to move, E to climb and Q to descend. Scroll to change speed.</dd>
+        <dt class="mouse-guide">Mouse</dt><dd class="mouse-guide">Move the pointer to look around in Walk and Fly. Hold Alt to pause or press V to switch between mouse look and dragging in the current mode.</dd>
+        <dt>Orbit</dt><dd>Drag to rotate or press V to follow the mouse. Scroll to zoom. Right-drag or use WASD to pan. Press R to orbit automatically.</dd>
+        <dt>Fly</dt><dd>Use WASD to move, E to climb and Q to descend. Scroll to change speed.</dd>
         <dt>Walk</dt><dd>Use WASD or the arrow keys to move and Shift to run. Walk through a doorway or press E nearby to enter. Press Esc to leave. Outside, press U or tap the life ring to return to a nearby path.</dd>
         <dt>Touch</dt><dd>Drag to look around. Pinch to zoom. Use the joystick to walk or fly.</dd>
         <dt>Shortcuts</dt><dd>1 / 2 / 3 change mode. T starts a city tour, M opens places, F toggles fullscreen, H hides the controls, and N faces north.</dd>

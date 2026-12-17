@@ -18,6 +18,7 @@ body {margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;overscr
 #view,#hud,#loading,#shade{position:fixed;inset:0;width:100%;height:100%}
 #view{display:block;touch-action:none;cursor:grab;outline:none}
 #view:active{cursor:grabbing}
+#view.looking{cursor:crosshair}
 #hud,#shade{pointer-events:none}
 #shade{background:linear-gradient(180deg,#090c1c73,transparent 17%,transparent 75%,#05081288 100%)}
 .clean #shade,.clean #hud>*:not(footer){display:none}
@@ -92,6 +93,8 @@ h2{font:650 25px 'Space Grotesk Variable',sans-serif;letter-spacing:-.85px;margi
 #guide{max-width:min(470px,94vw);overflow:auto;padding:26px}
 #guide p,dd{font-size:13px;color:#c6c9d0;line-height:1.58;margin:0}
 #guide p{margin-top:12px}
+#look-toggle{margin-top:14px;padding:6px 10px;border:1px solid #ffffff30;border-radius:4px;font-size:13px}
+#look-toggle[aria-pressed=true]{background:#ec2b471a;border-color:#ff617866}
 dl{display:grid;grid-template-columns:80px 1fr;gap:16px 10px;padding-block:20px;border-block:1px solid #ffffff24;margin:18px 0}
 dt,summary{font-weight:600;line-height:1.55}
 summary{cursor:pointer}
@@ -156,6 +159,7 @@ body.inside #minimap, body.inside #camera,body.indoor #time,body.inside #modes{d
   #maptools{bottom:22px;right:12px}
 }
 @media(pointer:coarse) {
+  #look-toggle,.mouse-guide{display:none}
   #hint,kbd{display:none}
   #panel{bottom:calc(var(--bottom) + 32px)}
   body:not(.orbit) #stick{display:flex;align-items:center;justify-content:center;position:absolute;width:108px;height:108px;border:1px solid #ffffff88;border-radius:50%;background:#151a2666;left:var(--edge);bottom:calc(var(--bottom) + 117px);touch-action:none}
