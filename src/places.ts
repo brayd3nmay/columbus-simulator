@@ -113,6 +113,10 @@ export const places: Place[] = [
     walk:[220,-1642,216,-1674],building:'a1075077694',aliases:'art gallery museum wex arts district mershon auditorium 15th high whispering wall'
   },
   {
+    name:'15th & High',district:'University District',eye:[313.5,17,-1699.1],target:[315.4,1,-1674.2],
+    walk:[322.4,-1678.5,279,-1665.5],aliases:'15th High East 15th Avenue gateway campus entrance limestone piers'
+  },
+  {
     name:'Greek Row',district:'University District',eye:[592,8,-1655],target:[648,6,-1684],
     walk:[535,-1665,620,-1652],aliases:'Greek Life fraternities frat houses sororities east 15th avenue'
   },
