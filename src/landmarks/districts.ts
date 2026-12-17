@@ -47,6 +47,26 @@ export function prepareDistricts(city: City) {
   prepareSouthHalls(city)
 }
 
-export function createDistricts(city: City, uniforms: Lighting) {
-  return [createSouthHalls(city), createNorthHalls(city), createFisher(city), createAthletics(city), createMedical(city,uniforms), createSciences(city), createEngineering(city), createArts(city), createNightlife(city), createWestCampus(city),createInnovation(city,uniforms),createHealthCampus(city),createTransit(city,uniforms),createChurches(city,uniforms),createAnnex(city),createConstruction(city,uniforms),createRiverParks(city,uniforms),createClinics(city,uniforms),createSupport(city),createGateway(city,uniforms),createLaneCampus(city)]
+export function* createDistricts(city: City, uniforms: Lighting) {
+  yield createSouthHalls(city)
+  yield createNorthHalls(city)
+  yield createFisher(city)
+  yield createAthletics(city)
+  yield createMedical(city, uniforms)
+  yield createSciences(city)
+  yield createEngineering(city)
+  yield createArts(city)
+  yield createNightlife(city)
+  yield createWestCampus(city)
+  yield createInnovation(city, uniforms)
+  yield createHealthCampus(city)
+  yield createTransit(city, uniforms)
+  yield createChurches(city, uniforms)
+  yield createAnnex(city)
+  yield createConstruction(city, uniforms)
+  yield createRiverParks(city, uniforms)
+  yield createClinics(city, uniforms)
+  yield createSupport(city)
+  yield createGateway(city, uniforms)
+  yield createLaneCampus(city)
 }

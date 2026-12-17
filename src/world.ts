@@ -1,3 +1,5 @@
+import { ExteriorStream } from './exterior-stream'
+import { loadGroundMaps, type GroundMaps } from './groundMaps'
 import { createGreekHouses,addGreekRow } from './landmarks/greek'
 import { createNorthOval } from './landmarks/northOval'
 import { createSouthOval } from './landmarks/southOval'
@@ -23,11 +25,11 @@ import { paths } from './paths'
 import { retainingWall } from './waterways'
 import { createDowntown } from './landmarks/downtown'
 import * as T from 'three'
-import { loadCity } from './data'
+import { loadCity, type City } from './data'
 import { loadHeights,setFoundations } from './elevation'
 import { uploadHeights } from './heightMap'
 import { placeModels } from './siteLevels'
-import { createSky, type Time } from './sky'
+import { createSky, type Lighting, type Time } from './sky'
 import { buildings, modeled } from './buildings'
 import { terrain } from './terrain'
 import { foliage } from './trees'
@@ -42,12 +44,35 @@ import { createBridges, createShortNorth } from './landmarks/bridges'
 import { createOval } from './landmarks/oval'
 import { createUnion } from './landmarks/union'
 
-export async function createWorld(progress: (percent: number)=>void, compact=false) {
+function* exteriors(city: City, uniforms: Lighting, maps: GroundMaps) {
+  yield createGreekHouses(city)
+  yield createWexner()
+  yield createPlaza()
+  yield createRPAC()
+  yield createTowers()
+  yield createArenaDistrict()
+  yield createMarket()
+  yield createOval()
+  yield createNorthOval()
+  yield createSouthOval()
+  yield createNorthCampus()
+  yield createUnion()
+  yield createBridges(maps)
+  yield createShortNorth()
+  yield createDowntown(uniforms)
+  yield createHighStreet(city)
+  yield createCampusShops(city)
+  yield* createDistricts(city, uniforms)
+}
+
+export async function createWorld(progress: (percent: number)=>void, compact=false, arrival?: readonly number[]) {
   const scene=new T.Scene()
   const {uniforms,update}=createSky(scene)
   const textures=new T.TextureLoader().setPath(import.meta.env.BASE_URL)
-  const suffix=compact?'-small.webp':'.webp'
-  const [city,ground,light,leaves,parking,heights]=await Promise.all([loadCity(),textures.loadAsync('ground'+suffix),textures.loadAsync('lighting'+suffix),textures.loadAsync('trees.webp'),createParking(),loadHeights()])
+  const [city,maps,leaves,parking,heights]=await Promise.all([
+    loadCity(),loadGroundMaps(compact),textures.loadAsync('trees.webp'),createParking(),loadHeights()
+  ])
+  if(arrival)maps.preload(arrival[0],arrival[2])
   uploadHeights(heights)
   setFoundations(city)
   // Let the loading meter paint between expensive geometry batches.
@@ -62,8 +87,8 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   const excluded=alignEntrances(city,modeled)
   clearTrees(city)
   parking.clearEntrances(city)
-  const land=terrain(city,uniforms,ground,light)
-  const walks=paths(city.paths,light,uniforms)
+  const land=terrain(city,uniforms,maps)
+  const walks=paths(city.paths,maps,uniforms)
   scene.add(walks.group)
   const woods=foliage(city.trees,leaves,uniforms)
   const roofs=createRooftops(city.buildings,modeled,uniforms)
@@ -78,11 +103,22 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
   const stadium=createStadium()
   stadium.position.set(pitch.x,0,pitch.z)
   stadium.userData.elevationAnchor=[stadium.position.x,stadium.position.z]
-  const models=[stadium,createGreekHouses(city),createWexner(),createPlaza(),createRPAC(),createTowers(),
-    createArenaDistrict(),createMarket(),createOval(),createNorthOval(),createSouthOval(),createNorthCampus(),createUnion(),
-    createBridges(ground),createShortNorth(),createDowntown(uniforms),createHighStreet(city),createCampusShops(city),...createDistricts(city,uniforms)]
+  const exteriorsInView=new ExteriorStream(compact)
+  if(arrival)exteriorsInView.preload(arrival[0],arrival[2])
+  const models=[stadium]
+  packSurfaces([stadium])
+  let nextYield=performance.now()+100
+  for(const model of exteriors(city,uniforms,maps)){
+    packSurfaces([model])
+    await exteriorsInView.register(model)
+    models.push(model)
+    if(performance.now()>=nextYield){
+      await stage(64+Math.min(9,Math.floor(models.length/4)))
+      nextYield=performance.now()+100
+    }
+  }
+  exteriorsInView.seal()
   scene.add(...models)
-  packSurfaces([...models,shops.group])
   await stage(74)
   const blocked=barriers(models,city)
   placeModels(models)
@@ -109,7 +145,7 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
       if(m.userData.night && m.emissiveIntensity!==undefined)emissions.set(m,m.emissiveIntensity)
     }
   })
-  const shadows=sunlight([...models,blocks,shops.group],woods.canopy,leaves,uniforms,compact)
+  const shadows=sunlight([...models,blocks],woods.canopy,leaves,uniforms,compact,shops.group)
   let effects:ReturnType<typeof optics>
   function render(renderer:T.WebGLRenderer,camera:T.PerspectiveCamera,time:Time,dt:number,isWalking=false) {
     update(time,dt)
@@ -118,7 +154,9 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
     for(const obj of glowing)obj.visible=night>.15
     walks.update(camera.position)
     woods.update(camera.position)
+    exteriorsInView.update(camera.position,dt)
     camera.updateMatrixWorld()
+    maps.update(renderer,camera,dt)
     game.update(match.clock.elapsed,camera)
     if(match.clock.state!==lastPlay && camera.position.distanceToSquared(stadium.position)<1450**2){
       lastPlay=match.clock.state
@@ -134,5 +172,11 @@ export async function createWorld(progress: (percent: number)=>void, compact=fal
     effects ??= optics(renderer,uniforms,shadows.uniforms,compact)
     effects(scene,camera)
   }
-  return {scene,city,render,occupied,vehicle:traffic.occupied,match}
+  function preload(x:number,z:number) {
+    maps.preload(x,z)
+    shops.preload(x,z)
+    roofs.preload(x,z)
+    exteriorsInView.preload(x,z)
+  }
+  return {scene,city,render,occupied,vehicle:traffic.occupied,match,preload}
 }

@@ -1,4 +1,5 @@
 import { searchIndex } from './search'
+import { places, stadium } from './places'
 import * as T from 'three'
 import { Controller } from './controller'
 import { createWorld } from './world'
@@ -13,10 +14,11 @@ async function start() {
   const report=(value:number)=>progress.value=value
   report(14)
   const compact=matchMedia('(pointer:coarse)').matches||renderer.capabilities.maxTextureSize<8192
-  const world=await createWorld(report,compact)
-  const controls3d=new Controller(world.city,world.occupied,world.vehicle,world.match)
   const params=new URLSearchParams(location.search)
   const selection=params.get('place')
+  const arrival=selection?places.find(p=>p.name===selection):stadium
+  const world=await createWorld(report,compact,arrival?.target)
+  const controls3d=new Controller(world.city,world.occupied,world.vehicle,world.match)
   if(selection){
     const [place]=searchIndex(controls3d.directory)('all',selection,0,-1550)
     if(place){
@@ -26,6 +28,8 @@ async function start() {
       if(mode==='inside'&&(place.room||place.parent))await controls3d.enter(place)
     }
   }
+  controls3d.onTravel=world.preload
+  if(!controls3d.room)world.preload(controls3d.anchor.x,controls3d.anchor.z)
   const ui=controls(controls3d,world.city)
   let windows:ReturnType<typeof campusView>|undefined
   const lighting=params.get('time')

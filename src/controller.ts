@@ -47,6 +47,7 @@ export class Controller {
   field=false
   busy=false
   onDoor?:(p:Place)=>void
+  onTravel?:(x:number,z:number)=>void
   auto=false
   tour?:Tour
   suspended=false
@@ -153,6 +154,10 @@ export class Controller {
     this.boom=Infinity
     if(this.mode==='Orbit')clearOrbit(this.focus,destination,this.nav.airspace)
     if(this.mode==='Fly')destination.y=Math.max(destination.y,this.nav.airspace(destination.x,destination.z))
+    if(!this.room){
+      const target=this.mode==='Orbit'?this.focus:destination
+      this.onTravel?.(target.x,target.z)
+    }
     const previous=this.camera.position.clone()
     const d=previous.distanceTo(destination)
     const underRoof=previous.y+.1<this.nav.airspace(previous.x,previous.z,.4)
