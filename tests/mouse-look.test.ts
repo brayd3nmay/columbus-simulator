@@ -9,7 +9,7 @@ function setup() {
   const view = Object.assign(new EventTarget(), { classList: { add() {}, remove() {} } })
   const turns: number[][] = []
   const camera = {
-    mode: 'Walk' as Mode, suspended: false, busy: false, moving: false, tour: null,
+    mode: 'Walk' as Mode, suspended: false, busy: false, moving: false, auto: false, tour: null,
     turn(dx: number, dy: number) { turns.push([dx, dy]) },
   }
   const look = mouseLook(view as HTMLCanvasElement, camera as Controller)
@@ -30,15 +30,15 @@ test('Walk and Fly follow the mouse without a click and remember separate toggle
   move(420)
   move(425, 410)
   camera.mode = 'Orbit'
-  assert.equal(look.tick(30), false)
+  assert.ok(look.tick(30))
   move(300)
-  move(330)
-  assert.ok(look.toggle())
+  move(350)
+  assert.equal(look.toggle(), false)
   move(405)
   move(410)
   camera.mode = 'Walk'
   assert.equal(look.tick(40), false)
-  assert.deepEqual(turns, [[30, -19], [5, 10], [5, 0]])
+  assert.deepEqual(turns, [[30, -19], [5, 10], [8, 0]])
 })
 
 test('Alt, focus changes, drags, menus and touch never jump the view on return', () => {
@@ -56,7 +56,7 @@ test('Alt, focus changes, drags, menus and touch never jump the view on return',
   move(490)
   move(620, 400, { pointerType: 'touch' })
   move(480)
-  for (const key of ['suspended', 'busy', 'moving'] as const) {
+  for (const key of ['suspended', 'busy', 'moving', 'auto'] as const) {
     camera[key] = true
     look.tick(10)
     move(500)

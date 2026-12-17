@@ -288,7 +288,7 @@ export function controls(c:Controller,city:City){
       $('#less').title=c.mode==='Fly'?'Fly slower':'Zoom out'
       press($('#spin'),c.auto)
       modeButtons.forEach(b=>press(b,c.mode===b.dataset.mode))
-      const cursor=following?'Move mouse to look':'Drag to '+(orbit?'rotate':'look')
+      const cursor=c.auto?'R to stop orbit':following?'Move mouse to look <b></b> Hold Alt to pause':'Drag to '+(orbit?'rotate':'look')
       press($('#look-toggle'),following)
       $('#look-toggle span').textContent=c.mode+' mouse look '+(following?'on':'off')
       hint.innerHTML=orbit?cursor+' <b></b> Scroll to zoom <b></b> Right-drag to pan':

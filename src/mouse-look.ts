@@ -3,7 +3,7 @@ import type { Controller, Mode } from './controller'
 // Desktop free look works before the first click. It uses a regular pointer
 // so the map, menus, browser chrome and accessibility tools stay available.
 export function mouseLook(view: HTMLCanvasElement, c: Controller) {
-  const enabled: Record<Mode,boolean> = { Walk: true, Fly: true, Orbit: false }
+  const enabled: Record<Mode,boolean> = { Walk: true, Fly: true, Orbit: true }
   let x = 0, y = 0, edge = 0, last = 0, tracking = false, alt = false
   let mode = c.mode
   function pause() {
@@ -17,7 +17,7 @@ export function mouseLook(view: HTMLCanvasElement, c: Controller) {
     return enabled[c.mode]
   }
   function available() {
-    return enabled[c.mode] && !alt && !c.busy && !c.moving && !c.suspended && !c.tour
+    return enabled[c.mode] && !alt && !c.auto && !c.busy && !c.moving && !c.suspended && !c.tour
   }
   function move(e: PointerEvent) {
     if (e.pointerType !== 'mouse' || e.buttons || e.altKey || e.ctrlKey || e.metaKey || !available()) {
@@ -35,7 +35,11 @@ export function mouseLook(view: HTMLCanvasElement, c: Controller) {
     // recenters the pointer after switching desktops or monitors.
     edge=0
     if (!wasTracking || Math.abs(dx)>innerWidth*.44 || Math.abs(dy)>innerHeight*.44) return
-    if (dx || dy) c.turn(dx,dy)
+    // In the aerial view the pointer also picks buildings. A gentler orbit
+    // keeps a facade under the mouse during fine positioning. Dragging the
+    // view directly still uses the full rate, as does steering at the edges.
+    const gain=c.mode==='Orbit'?.16:1
+    if (dx || dy) c.turn(dx*gain,dy*gain)
     // At the edge of a fullscreen window there are no further mouse events.
     // Allow a full turn without obliging the player to capture the pointer.
     const width=Math.min(24,innerWidth*.025)
