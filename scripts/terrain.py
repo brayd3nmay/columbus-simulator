@@ -247,10 +247,53 @@ def fit_walks(ground, protection, water, open_water, pavement):
         target=np.clip(grade[k],high,low)
         ground[z,x]+=(target-local)*alpha*alpha*(3-2*alpha)
 
+def high_street_cap(ground, water):
+    # Franklin County contours follow the interstate trench here. USGS 3DEP
+    # returns along High, Goodale and Poplar give the deck at street level.
+    # The highway tunnel gap is intentionally absent from city['roads'].
+    x,z=np.meshgrid(np.arange(676,882,2),np.arange(1066,1326,2))
+    area=(z//2+offset[1],x//2+offset[0])
+    def blend(value,start,end):
+        t=np.clip((value-start)/(end-start),0,1)
+        return t*t*(3-2*t)
+
+    # Preserve the entire motorway carriageway including the wheel tracks
+    # nearest each portal. Transition between levels inside the retail wings.
+    lower=np.ones(x.shape,np.uint8)
+    for road in city['roads']:
+        if road['kind'] not in ('motorway','motorway_link'): continue
+        p=np.asarray(road['p']).reshape(-1,2)-[676,1066]
+        cv2.polylines(lower,[np.rint(p*8).astype(np.int32)],False,0,
+            round(road['w']/2+2.7),shift=4)
+    clearance=cv2.distanceTransform(lower,cv2.DIST_L2,cv2.DIST_MASK_PRECISE)*2
+    available=blend(clearance,.25,5.55)*(water[area]==0)
+    def apply(grade,weight):
+        ground[area]+=(210+grade-ground[area])*weight*available
+
+    high=x-(766+.146*(z-1158.4))
+    cross=z-(1158.4-.148*(x-766))
+    grade=np.interp(x,[686,720,760,782],[19.78,19.79,19.81,19.8])
+    apply(grade,blend(x,677,699)*blend(x,788,774)*blend(np.abs(cross),22,8))
+
+    width=np.interp(z,[1080,1120,1142,1158,1180,1228,1252,1298],[13,15,17,19,19,20,16,11])
+    extent=blend(z,1076,1107)*blend(z,1307,1273)
+    grade=np.interp(z,[1080,1116,1156,1184,1211,1242,1274,1304],
+                     [19.61,19.69,19.81,19.89,19.74,19.5,19.26,19.13])
+    curb=np.clip((np.abs(high)-6)*.018,0,.17)
+    apply(grade+curb,extent*blend(np.abs(high),width+8,width-2))
+
+    cross=z-np.interp(x,[728,778,810,838,879],[1257,1241,1231,1225,1219])
+    grade=np.interp(x,[720,732,748,760,775,798,821,857],
+                      [17.16,17.76,18.55,19.12,19.51,19.45,19.33,18.95])
+    # Follow the elevated sidewalk to the western end of the Goodale
+    # approach without changing the carriageways at the tunnel mouth.
+    apply(grade,blend(x,709,728)*blend(x,858,824)*blend(np.abs(cross),19,11))
+
+
 def terraces(ground,protection,water,lanes):
     # Upper walks by Pressey and South Front Street adjoin lower parking and
     # service drives. Reserve the vertical change for the retaining walls.
-    def shelf(outline,level,fade=5):
+    def shelf(outline,level,fade=5,include_road=False):
         p=grid(outline)
         low=np.floor(p.min(axis=0)-fade/2-2).astype(int)
         high=np.ceil(p.max(axis=0)+fade/2+2).astype(int)
@@ -260,7 +303,7 @@ def terraces(ground,protection,water,lanes):
         cv2.fillPoly(mask,[np.rint((p-low)*16).astype(np.int32)],0,shift=4)
         dist=cv2.distanceTransform(mask,cv2.DIST_L2,cv2.DIST_MASK_PRECISE)*2
         t=np.clip(dist/fade,0,1)
-        mobile=(water[area]==0)&(lanes[area]==0)
+        mobile=(water[area]==0)&((lanes[area]==0)|include_road)
         if callable(level):
             # Modelled entrances extend below their original OSM podiums.
             x,z=np.meshgrid(np.arange(low[0],high[0]),np.arange(low[1],high[1]))
@@ -326,6 +369,52 @@ def terraces(ground,protection,water,lanes):
         [796,802,810,816],[12.35,11.4,9.6,9.4],6)
     frontage([[818,2868],[843,2868],[845,2876],[818,2880]],0,
         [818,828,845],[15.52,15.52,15.62],2)
+
+    # North Front climbs along the east edge of the parking deck.
+    def front(x,z):
+        curb=np.interp(z,[1811,1824,1836,1846,1856,1866,1877],
+                         [19.48,19.79,19.87,19.97,19.87,19.48,19.15])
+        return 210+curb-.056*np.clip(698+.15*(z-1834)-x,0,21)
+    shelf([[677,1816],[703,1813],[711,1874],[702,1877],[689,1827],[677,1827]],front,6)
+
+    # Maple and Ludlow meet at the raised northeast corner of Nationwide
+    # Arena. The level bowl obscures this rise in the contour interpolation.
+    # Match the pedestrian passage, both retail wings and Naghten Street
+    # to USGS ground returns around the perimeter of the Ice Haus.
+    def ludlow(x,z):
+        along=np.interp(z,[1631,1645,1662,1674,1685,1713,1726,1748,1760,1781,1799,1811],
+                          [15.31,16.47,17.91,18.9,18.76,18.55,18.65,18.3,18.11,18.05,17.59,17.01])
+        west=np.interp(x,[579,590,605,615,625],[-1.35,-.98,-.32,-.04,0])
+        east=np.interp(z,[1660,1681,1695,1707,1717,1727,1735,1750,1760],
+                         [18.17,18.89,19,18.92,18.72,18.53,18.62,19.17,19.44])
+        return 210+along+west*np.clip((1759-z)/41,0,1)+(east-along)*np.clip((x-625)/43,0,1)
+    shelf([[569,1670],[609,1665],[610,1648],[630,1648],[651,1668],
+           [676,1687],[692,1715],[695,1737],[645,1743],[637,1763],
+           [629,1796],[589,1794],[589,1750],[600,1708],[569,1705]],ludlow,12,True)
+
+    shelf([[615,1634],[626,1634],[626,1656],[615,1656]],
+        lambda x,z:210+np.interp(z,[1634,1656],[15.34,17.37])+.026*(x-621)*np.clip((1656-z)/17,0,1),5,True)
+
+    # South apron of the arena and the restaurant fronts across
+    # Nationwide Boulevard. The walk climbs east toward North Front.
+    def apron(x,z):
+        side=z-1820+.148*(x-600)
+        lower=np.interp(x,[515,534,557,582,600,617,634,655],[12.53,13.26,14.22,15.13,15.8,16.45,17.1,17.91])
+        upper=np.clip((-side-12)/20,0,1)
+        return 210+lower+.12*np.clip((np.abs(side)-6)/6,0,1)+upper*(17.93-lower)
+    shelf([[524,1812],[581,1800],[590,1787],[636,1779],[636,1807],[596,1819],[524,1823]],apron,9)
+    shelf([[586,1831],[628,1824],[630,1836],[586,1842]],apron,6)
+
+    # The west door of Smith Brothers faces 4th St immediately south of
+    # the I-670 interchange. Ease into the single-level flyover farther
+    # north while retaining the surveyed street grade at the entrance.
+    def fourth(x,z):
+        return 210+np.interp(z,[1068,1083,1096,1101,1108,1116,1128,1139,1148,1160,1173,1186],
+            [27.26,27.8,27.91,27.59,27.19,26.75,26.08,25.49,25.25,25.24,25.34,25.39])
+    shelf([[1169,1074],[1175,1074],[1173,1098],[1192,1110],[1194,1148],
+           [1189,1162],[1189,1172],[1167,1170],[1169,1106]],fourth,7,True)
+
+    high_street_cap(ground,water)
 
     # Grandview Crossing's garage backs into a slope. The north wall
     # exposes all three levels while the south drive meets level two.
